@@ -548,7 +548,7 @@
           <div class="work-header">
             <div class="work-title-wrap">
               <label class="work-title" for="includeOwnershipToggle">Учитывать годовое владение в итоге</label>
-              <span class="work-sub">Расход топлива (или кВт⋅ч) и страховка за 1 год</span>
+              <span class="work-sub">Топливо, страховка и транспортный налог за 1 год</span>
             </div>
             <label class="switch" aria-label="Учитывать годовое владение в итоговой стоимости">
               <input type="checkbox" id="includeOwnershipToggle" />
@@ -607,18 +607,12 @@
             <span id="meterRatioBadge">—</span>
           </div>
           <svg class="meter-svg" viewBox="0 0 240 135" aria-label="Смыслометр целесообразности покупки">
-            <!-- Фоновая дуга -->
             <path d="M 28 118 A 92 92 0 0 1 212 118" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
-            <!-- Зелёная зона: 0% - 10% от цены авто -->
             <path d="M 28 118 A 92 92 0 0 1 37.11 78.08" fill="none" stroke="#22c55e" stroke-width="18" />
-            <!-- Жёлтая зона: 10% - 35% от цены авто -->
             <path d="M 37.11 78.08 A 92 92 0 0 1 120 26" fill="none" stroke="#f59e0b" stroke-width="18" />
-            <!-- Красная зона: 35%+ от цены авто -->
             <path d="M 120 26 A 92 92 0 0 1 212 118" fill="none" stroke="#ef4444" stroke-width="18" />
-            <!-- Риски границ -->
             <line x1="29.00" y1="74.18" x2="45.22" y2="81.99" stroke="#0b1220" stroke-width="2.5" />
             <line x1="120" y1="17" x2="120" y2="35" stroke="#0b1220" stroke-width="2.5" />
-            <!-- Стрелка -->
             <g id="gaugeNeedle" transform="translate(120, 118) rotate(-90)">
               <polygon points="-4,0 0,-78 4,0" fill="#f8fafc" />
               <circle cx="0" cy="0" r="8" fill="#f8fafc" />
@@ -640,7 +634,7 @@
     </div>
   </div>
 
-  <!-- Подключение всех 4 локальных баз данных -->
+  <!-- Подключение всех локальных баз данных -->
   <script src="car_specs_db.js"></script>
   <script src="parts_db.js"></script>
   <script src="regions_db.js"></script>
@@ -777,6 +771,39 @@
       expensive: { min: 65000, max: 140000, label: 'дорогой сервис / сложная сварка' }
     };
 
+    /* Ставки транспортного налога по л.с. (2026 год: Москва и МО по региональным ставкам, остальные — базовая ставка НК РФ) */
+    function getTaxRatePerHp(hp, regionStr) {
+      const nHp = Math.max(0, Number(hp) || 0);
+      if (nHp <= 0) return { rate: 0, note: 'мощность не указана' };
+
+      const reg = (regionStr || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const isMoscow = reg.includes('москва') && !reg.includes('област') && !reg.includes('московская');
+      const isMo = reg.includes('московская область') || reg === 'московская обл' || reg === 'московская обл.';
+
+      if (isMoscow) {
+        if (nHp <= 100) return { rate: 14, note: 'Москва, до 100 л.с.' };
+        if (nHp <= 125) return { rate: 31, note: 'Москва, 100–125 л.с.' };
+        if (nHp <= 150) return { rate: 35, note: 'Москва, 125–150 л.с.' };
+        if (nHp <= 200) return { rate: 50, note: 'Москва, 150–200 л.с.' };
+        if (nHp <= 250) return { rate: 75, note: 'Москва, 200–250 л.с.' };
+        return { rate: 150, note: 'Москва, свыше 250 л.с.' };
+      }
+
+      if (isMo) {
+        if (nHp <= 100) return { rate: 14, note: 'МО, до 100 л.с.' };
+        if (nHp <= 150) return { rate: 35, note: 'МО, 100–150 л.с.' };
+        if (nHp <= 200) return { rate: 50, note: 'МО, 150–200 л.с.' };
+        if (nHp <= 250) return { rate: 75, note: 'МО, 200–250 л.с.' };
+        return { rate: 150, note: 'МО, свыше 250 л.с.' };
+      }
+
+      if (nHp <= 100) return { rate: 2.5, note: 'базовая ставка НК, до 100 л.с.' };
+      if (nHp <= 150) return { rate: 3.5, note: 'базовая ставка НК, 100–150 л.с.' };
+      if (nHp <= 200) return { rate: 5, note: 'базовая ставка НК, 150–200 л.с.' };
+      if (nHp <= 250) return { rate: 7.5, note: 'базовая ставка НК, 200–250 л.с.' };
+      return { rate: 15, note: 'базовая ставка НК, свыше 250 л.с.' };
+    }
+
     let selectedMake = '';
     let selectedModel = '';
     let selectedRegion = '';
@@ -849,13 +876,19 @@
       const mileage = Math.max(0, parseFloat(el('annualMileage').value) || 0);
       const fuelPrice = Math.max(0, parseFloat(el('fuelPrice').value) || 0);
       const fuelPer100 = Math.max(0, parseFloat(el('specFuel').value) || 0);
+      const hp = Math.max(0, parseFloat(el('specHp').value) || 0);
 
       const annualFuel = (mileage / 100) * fuelPer100 * fuelPrice;
-      const annualTotal = annualFuel + insuranceYear;
+      const taxInfo = getTaxRatePerHp(hp, selectedRegion);
+      const annualTax = Math.round(hp * taxInfo.rate);
+      const annualTotal = annualFuel + insuranceYear + annualTax;
 
       return {
         insuranceYear,
         annualFuel,
+        annualTax,
+        taxRate: taxInfo.rate,
+        taxNote: taxInfo.note,
         annualTotal
       };
     }
@@ -864,7 +897,7 @@
       el('includeOwnershipToggle').checked = includeOwnership;
       const own = calculateAnnualOwnership();
       el('ownershipEstimateNote').textContent =
-        `В год: ${formatRub(own.annualTotal)} (топливо ~${formatRub(own.annualFuel)} + страховка ${formatRub(own.insuranceYear)})`;
+        `В год: ${formatRub(own.annualTotal)} (топливо ~${formatRub(own.annualFuel)} + страховка ${formatRub(own.insuranceYear)} + налог ${formatRub(own.annualTax)} · ${own.taxNote}, ${own.taxRate} ₽/л.с.)`;
     }
 
     function updateMarketPriceLink() {
@@ -930,7 +963,6 @@
       }
     }
 
-    /* Логика тумблеров покраски и сварки */
     function buildManualPaintItem() {
       const seg = detectSegmentMultiplier(selectedMake, selectedModel);
       const base = (PAINT_PRICING[paintScope] && PAINT_PRICING[paintScope][paintTier]) || PAINT_PRICING.local.medium;
@@ -1052,7 +1084,6 @@
       }
     }
 
-    /* Живой поиск для Марки, Модели и Региона */
     function getAllMakes() {
       return Object.keys(CATALOG).sort((a, b) => a.localeCompare(b, 'ru'));
     }
@@ -1154,6 +1185,7 @@
       closeDropdowns();
       updateClearButtons();
       updateMarketPriceLink();
+      refreshOwnershipUI();
       saveState();
       render();
     }
@@ -1812,7 +1844,7 @@
       const subLineEl = el('ownershipSummaryLine');
       if (includeOwnership) {
         subLineEl.style.display = 'block';
-        subLineEl.textContent = `В т.ч. вложения: ${formatRub(repairMin)} – ${formatRub(repairMax)} · Год владения: ${formatRub(ownershipAdd)}`;
+        subLineEl.textContent = `В т.ч. вложения: ${formatRub(repairMin)} – ${formatRub(repairMax)} · Год владения: ${formatRub(ownershipAdd)} (налог ${formatRub(own.annualTax)})`;
       } else {
         subLineEl.style.display = 'none';
         subLineEl.textContent = '';
@@ -1901,7 +1933,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem('car_calc_state_v25', JSON.stringify({
+        localStorage.setItem('car_calc_state_v26', JSON.stringify({
           make: selectedMake,
           model: selectedModel,
           gen: el('carGen').value,
@@ -1930,6 +1962,7 @@
     function loadState() {
       try {
         const raw =
+          localStorage.getItem('car_calc_state_v26') ||
           localStorage.getItem('car_calc_state_v25') ||
           localStorage.getItem('car_calc_state_v24') ||
           localStorage.getItem('car_calc_state_v23') ||
@@ -1997,7 +2030,6 @@
       btn.disabled = false;
     }
 
-    /* События владения */
     el('includeOwnershipToggle').addEventListener('change', (e) => {
       includeOwnership = Boolean(e.target.checked);
       refreshOwnershipUI();
@@ -2013,7 +2045,6 @@
       });
     });
 
-    /* События тумблера покраски */
     el('paintToggle').addEventListener('change', (e) => {
       paintEnabled = Boolean(e.target.checked);
       syncManualWorksInItems();
@@ -2053,7 +2084,6 @@
       render();
     });
 
-    /* События тумблера сварки */
     el('weldToggle').addEventListener('change', (e) => {
       weldEnabled = Boolean(e.target.checked);
       syncManualWorksInItems();
@@ -2080,7 +2110,6 @@
       render();
     });
 
-    /* События живого поиска: Марка */
     el('carMake').addEventListener('focus', () => {
       const filterStr = el('carMake').value === selectedMake ? '' : el('carMake').value;
       renderDropdown('make', filterStr);
@@ -2141,7 +2170,6 @@
       el('carMake').focus();
     });
 
-    /* События живого поиска: Модель */
     el('carModel').addEventListener('focus', () => {
       if (el('carModel').disabled) return;
       const filterStr = el('carModel').value === selectedModel ? '' : el('carModel').value;
@@ -2205,7 +2233,6 @@
       el('carModel').focus();
     });
 
-    /* События живого поиска: Регион / Город РФ */
     el('carRegion').addEventListener('focus', () => {
       const filterStr = el('carRegion').value === selectedRegion ? '' : el('carRegion').value;
       renderDropdown('region', filterStr);
