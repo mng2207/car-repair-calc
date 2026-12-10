@@ -95,7 +95,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
-      max-width: 155px;
+      max-width: 210px;
     }
     .market-hint-link:hover { text-decoration: underline; }
     select, input[type="text"], input[type="number"], textarea {
@@ -707,6 +707,131 @@
       ? REGIONS_DATA.avitoSlugs
       : {};
 
+    const FALLBACK_AVITO_SLUGS = {
+      'москва': 'moskva',
+      'санкт-петербург': 'sankt-peterburg',
+      'спб': 'sankt-peterburg',
+      'московская область': 'moskovskaya_oblast',
+      'ленинградская область': 'leningradskaya_oblast',
+      'краснодар': 'krasnodar',
+      'краснодарский край': 'krasnodarskiy_kray',
+      'екатеринбург': 'ekaterinburg',
+      'свердловская область': 'sverdlovskaya_oblast',
+      'новосибирск': 'novosibirsk',
+      'новосибирская область': 'novosibirskaya_oblast',
+      'казань': 'kazan',
+      'татарстан': 'tatarstan',
+      'республика татарстан': 'tatarstan',
+      'нижний новгород': 'nizhniy_novgorod',
+      'нижегородская область': 'nizhegorodskaya_oblast',
+      'челябинск': 'chelyabinsk',
+      'челябинская область': 'chelyabinskaya_oblast',
+      'самара': 'samara',
+      'самарская область': 'samarskaya_oblast',
+      'ростов-на-дону': 'rostov-na-donu',
+      'ростовская область': 'rostovskaya_oblast',
+      'уфа': 'ufa',
+      'башкортостан': 'bashkortostan',
+      'республика башкортостан': 'bashkortostan',
+      'красноярск': 'krasnoyarsk',
+      'красноярский край': 'krasnoyarskiy_kray',
+      'воронеж': 'voronezh',
+      'воронежская область': 'voronezhskaya_oblast',
+      'пермь': 'perm',
+      'пермский край': 'permskiy_kray',
+      'волгоград': 'volgograd',
+      'волгоградская область': 'volgogradskaya_oblast',
+      'саратов': 'saratov',
+      'саратовская область': 'saratovskaya_oblast',
+      'тюмень': 'tyumen',
+      'тюменская область': 'tyumenskaya_oblast',
+      'тольятти': 'tolyatti',
+      'ижевск': 'izhevsk',
+      'удмуртия': 'udmurtiya',
+      'барнаул': 'barnaul',
+      'алтайский край': 'altayskiy_kray',
+      'ульяновск': 'ulyanovsk',
+      'иркутск': 'irkutsk',
+      'иркутская область': 'irkutskaya_oblast',
+      'хабаровск': 'khabarovsk',
+      'хабаровский край': 'khabarovskiy_kray',
+      'ярославль': 'yaroslavl',
+      'ярославская область': 'yaroslavskaya_oblast',
+      'владивосток': 'vladivostok',
+      'приморский край': 'primorskiy_kray',
+      'махачкала': 'mahachkala',
+      'дагестан': 'dagestan',
+      'томск': 'tomsk',
+      'оренбург': 'orenburg',
+      'кемерово': 'kemerovo',
+      'кемеровская область': 'kemerovskaya_oblast',
+      'новокузнецк': 'novokuznetsk',
+      'рязань': 'ryazan',
+      'астрахань': 'astrahan',
+      'набережные челны': 'naberezhnye_chelny',
+      'пенза': 'penza',
+      'липецк': 'lipetsk',
+      'киров': 'kirov',
+      'чебоксары': 'cheboksary',
+      'тула': 'tula',
+      'тульская область': 'tulskaya_oblast',
+      'калининград': 'kaliningrad',
+      'калининградская область': 'kaliningradskaya_oblast',
+      'балашиха': 'balashiha',
+      'курск': 'kursk',
+      'ставрополь': 'stavropol',
+      'ставропольский край': 'stavropolskiy_kray',
+      'улан-удэ': 'ulan-ude',
+      'тверь': 'tver',
+      'тверская область': 'tverskaya_oblast',
+      'магнитогорск': 'magnitogorsk',
+      'сочи': 'sochi',
+      'иваново': 'ivanovo',
+      'брянск': 'bryansk',
+      'белгород': 'belgorod',
+      'сургут': 'surgut',
+      'владимир': 'vladimir',
+      'чита': 'chita',
+      'архангельск': 'arhangelsk',
+      'калуга': 'kaluga',
+      'смоленск': 'smolensk',
+      'волжский': 'volzhskiy',
+      'якутск': 'yakutsk',
+      'саранск': 'saransk',
+      'череповец': 'cherepovets',
+      'вологда': 'vologda',
+      'владикавказ': 'vladikavkaz',
+      'орёл': 'orel',
+      'орел': 'orel',
+      'грозный': 'groznyy',
+      'мурманск': 'murmansk',
+      'тамбов': 'tambov',
+      'петрозаводск': 'petrozavodsk',
+      'кострома': 'kostroma',
+      'нижневартовск': 'nizhnevartovsk',
+      'новороссийск': 'novorossiysk',
+      'йошкар-ола': 'yoshkar-ola',
+      'химки': 'himki',
+      'подольск': 'podolsk',
+      'мытищи': 'mytischi',
+      'королёв': 'korolev',
+      'королев': 'korolev',
+      'люберцы': 'lyubertsy',
+      'красногорск': 'krasnogorsk',
+      'одинцово': 'odintsovo',
+      'домодедово': 'domodedovo',
+      'щёлково': 'schelkovo',
+      'щелково': 'schelkovo',
+      'серпухов': 'serpuhov',
+      'раменское': 'ramenskoe',
+      'орехово-зуево': 'orehovo-zuevo',
+      'пушкино': 'pushkino',
+      'жуковский': 'zhukovskiy',
+      'ногинск': 'noginsk',
+      'электросталь': 'elektrostal',
+      'коломна': 'kolomna'
+    };
+
     function buildCatalog(specsDb, existingCatalog) {
       const merged = {};
       if (existingCatalog && typeof existingCatalog === 'object') {
@@ -875,7 +1000,8 @@
 
     function getAvitoRegionSlug(regionStr) {
       const norm = (regionStr || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      return AVITO_REGION_SLUGS[norm] || '';
+      if (!norm) return '';
+      return AVITO_REGION_SLUGS[norm] || FALLBACK_AVITO_SLUGS[norm] || '';
     }
 
     function autoResizeTextarea(textarea, minH, maxH) {
@@ -949,22 +1075,51 @@
         `В год: ${formatRub(own.annualTotal)} (топливо ~${formatRub(own.annualFuel)} + страховка ${formatRub(own.insuranceYear)} + налог ${formatRub(own.annualTax)} · ${own.taxNote}, ${own.taxRate} ₽/л.с.)`;
     }
 
+    function formatCarForMarketLink(make, model, gen) {
+      const cleanMake = (make || '').replace(/\([^)]*\)/g, '').split('/')[0].trim();
+      const cleanModel = (model || '').replace(/\([^)]*\)/g, '').split('/')[0].trim();
+
+      let cleanGen = '';
+      if (gen) {
+        const rawGen = gen.replace(/\([^)]*\)/g, '').split('/')[0].trim();
+        const meaningfulGen = rawGen
+          .replace(/\b(?:поколение|рестайлинг|рест|дорест)\b/gi, '')
+          .replace(/\b(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\b/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const modelLower = cleanModel.toLowerCase();
+        const genLower = meaningfulGen.toLowerCase();
+        if (meaningfulGen && genLower !== modelLower && !modelLower.includes(genLower)) {
+          cleanGen = meaningfulGen;
+        }
+      }
+
+      const parts = [];
+      if (cleanMake) parts.push(cleanMake);
+      if (cleanModel && cleanModel.toLowerCase() !== cleanMake.toLowerCase()) parts.push(cleanModel);
+      if (cleanGen) parts.push(cleanGen);
+
+      return parts.join(' ').trim();
+    }
+
     function updateMarketPriceLink() {
       const link = el('marketPriceLink');
-      const query = formatCarForQuery(selectedMake, selectedModel, el('carGen').value);
+      const query = formatCarForMarketLink(selectedMake, selectedModel, el('carGen').value);
       const region = (selectedRegion || '').trim();
       const slug = getAvitoRegionSlug(region);
+      const targetRegionSlug = slug || 'all';
+      const qPart = query ? `?q=${encodeURIComponent(query)}` : '';
 
-      if (slug) {
-        const qPart = query ? `?q=${encodeURIComponent(query)}` : '';
-        link.href = `https://www.avito.ru/${slug}/avtomobili${qPart}`;
-        link.textContent = query ? `Цены на Авито (${region}) ↗` : `Авто на Авито (${region}) ↗`;
-      } else if (query || region) {
-        const fullQ = [query, region].filter(Boolean).join(' ');
-        link.href = `https://www.avito.ru/all/avtomobili?q=${encodeURIComponent(fullQ)}`;
-        link.textContent = region ? `Цены на Авито (${region}) ↗` : `Цены на ${query} ↗`;
+      link.href = `https://www.avito.ru/${targetRegionSlug}/avtomobili${qPart}`;
+
+      if (query && region) {
+        link.textContent = `Цены на ${query} (${region}) ↗`;
+      } else if (query) {
+        link.textContent = `Цены на ${query} ↗`;
+      } else if (region) {
+        link.textContent = `Авто на Авито (${region}) ↗`;
       } else {
-        link.href = 'https://www.avito.ru/all/avtomobili';
         link.textContent = 'Цены на Авито ↗';
       }
     }
