@@ -49,25 +49,72 @@
       line-height: 1.5;
       padding: 16px;
     }
-    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* Трёхколоночная сетка: боковая реклама слева + широкий центр + боковая реклама справа */
+    .page-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 160px minmax(0, 820px) 160px;
+      justify-content: center;
+      align-items: start;
+      gap: 24px;
+    }
+    .ad-rail {
+      position: sticky;
+      top: 16px;
+      width: 160px;
+    }
+    .ad-slot {
+      width: 160px;
+      min-height: 600px;
+      border: 1px dashed rgba(51, 65, 85, 0.75);
+      border-radius: 12px;
+      background: rgba(11, 18, 32, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: rgba(148, 163, 184, 0.45);
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+    .main-column {
+      width: 100%;
+      min-width: 0;
+    }
+    @media (max-width: 1220px) {
+      .page-layout {
+        grid-template-columns: minmax(0, 820px);
+      }
+      .ad-rail {
+        display: none;
+      }
+    }
+
     header { margin-bottom: 18px; }
     h1 { margin: 0 0 6px; font-size: 1.55rem; }
     .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 860px) {
-      .grid { grid-template-columns: 1.04fr 0.96fr; align-items: start; }
+
+    .stack-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 20px;
+      width: 100%;
     }
-    .panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
-    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 10px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) {
       .row-3, .row-2 { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
     }
     .field {
       margin-bottom: 12px;
@@ -95,7 +142,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
-      max-width: 210px;
+      max-width: 260px;
     }
     .market-hint-link:hover { text-decoration: underline; }
     select, input[type="text"], input[type="number"], textarea {
@@ -126,7 +173,7 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 12px 14px;
       margin-bottom: 12px;
     }
     .work-header {
@@ -202,7 +249,7 @@
     .paint-grid {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
-      gap: 10px;
+      gap: 12px;
     }
     @media (max-width: 560px) {
       .paint-grid { grid-template-columns: 1fr; }
@@ -329,11 +376,11 @@
       color: var(--muted);
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     button {
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 10px 16px;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
@@ -350,33 +397,33 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .total-range { font-size: 1.4rem; font-weight: 700; color: var(--accent-2); margin: 4px 0; }
+    .total-range { font-size: 1.5rem; font-weight: 700; color: var(--accent-2); margin: 4px 0; }
     .summary-subline { font-size: 0.86rem; color: var(--text); margin-top: 4px; }
-    .note { font-size: 0.82rem; color: var(--muted); }
+    .note { font-size: 0.83rem; color: var(--muted); }
 
     /* Смыслометр-спидометр */
     .meter-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px 14px;
-      margin-bottom: 14px;
+      padding: 14px 16px 16px;
+      margin-bottom: 16px;
       text-align: center;
     }
     .meter-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-bottom: 4px;
     }
     .meter-svg {
       width: 100%;
-      max-width: 245px;
+      max-width: 260px;
       height: auto;
       display: block;
       margin: 0 auto;
@@ -385,7 +432,7 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .meter-verdict {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       margin-top: 2px;
     }
@@ -394,7 +441,7 @@
     .meter-verdict.yellow { color: var(--warn); }
     .meter-verdict.red { color: var(--danger); }
     .meter-sub {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 3px;
     }
@@ -403,12 +450,12 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       margin-bottom: 10px;
     }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .item-title { font-weight: 700; font-size: 0.98rem; }
-    .item-price { font-weight: 700; color: var(--warn); white-space: nowrap; font-size: 0.92rem; }
+    .item-price { font-weight: 700; color: var(--warn); white-space: nowrap; font-size: 0.94rem; }
     .item-reason { font-size: 0.85rem; color: var(--muted); margin: 6px 0 10px; }
     .edit-row { display: none; grid-template-columns: 1fr 1fr auto; gap: 6px; margin: 8px 0 10px; }
     .edit-row.active { display: grid; }
@@ -425,17 +472,17 @@
     }
     .custom-add {
       display: grid;
-      grid-template-columns: minmax(140px, 1.4fr) minmax(85px, 0.75fr) minmax(85px, 0.75fr) auto;
+      grid-template-columns: minmax(160px, 1.6fr) minmax(95px, 0.75fr) minmax(95px, 0.75fr) auto;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     @media (max-width: 600px) {
       .custom-add { grid-template-columns: 1fr 1fr; }
       .custom-add input:first-child, .custom-add button { grid-column: 1 / -1; }
     }
     .seo-footer {
-      margin-top: 20px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 18px 20px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -456,231 +503,248 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Анализатор объявлений авто с пробегом</h1>
-      <p class="subtitle">Выбери автомобиль, регион поиска, вставь описание из объявления и добавь свой комментарий — прикинем бюджет и соберём ссылки по площадкам.</p>
-    </header>
+  <div class="page-layout">
+    <!-- Место для левого рекламного блока (160x600) -->
+    <aside class="ad-rail" id="ad-left-rail" aria-label="Рекламный блок слева">
+      <div class="ad-slot" id="ad-slot-left">
+        <span>Рекламный блок<br>160×600</span>
+      </div>
+    </aside>
 
-    <div class="grid">
-      <section class="panel">
-        <h2>Данные об авто</h2>
-        <div class="row-3">
-          <div class="field">
-            <label for="carMake">Марка</label>
-            <div class="combo-wrap" id="makeCombo">
-              <input id="carMake" type="text" autocomplete="off" placeholder="" />
-              <button type="button" class="combo-clear" id="clearMakeBtn" title="Очистить марку">×</button>
-              <div class="combo-list" id="carMakeList"></div>
+    <!-- Центральная колонка сайта -->
+    <div class="main-column">
+      <header>
+        <h1>Анализатор объявлений авто с пробегом</h1>
+        <p class="subtitle">Выбери автомобиль, регион поиска, вставь описание из объявления и добавь свой комментарий — прикинем бюджет и соберём ссылки по площадкам.</p>
+      </header>
+
+      <div class="stack-panels">
+        <section class="panel">
+          <h2>Данные об авто</h2>
+          <div class="row-3">
+            <div class="field">
+              <label for="carMake">Марка</label>
+              <div class="combo-wrap" id="makeCombo">
+                <input id="carMake" type="text" autocomplete="off" placeholder="" />
+                <button type="button" class="combo-clear" id="clearMakeBtn" title="Очистить марку">×</button>
+                <div class="combo-list" id="carMakeList"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="carModel">Модель</label>
+              <div class="combo-wrap" id="modelCombo">
+                <input id="carModel" type="text" autocomplete="off" placeholder="" disabled />
+                <button type="button" class="combo-clear" id="clearModelBtn" title="Очистить модель">×</button>
+                <div class="combo-list" id="carModelList"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="carGen">Поколение</label>
+              <select id="carGen" disabled></select>
             </div>
           </div>
-          <div class="field">
-            <label for="carModel">Модель</label>
-            <div class="combo-wrap" id="modelCombo">
-              <input id="carModel" type="text" autocomplete="off" placeholder="" disabled />
-              <button type="button" class="combo-clear" id="clearModelBtn" title="Очистить модель">×</button>
-              <div class="combo-list" id="carModelList"></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="carRegion">Город или область РФ</label>
+              <div class="combo-wrap" id="regionCombo">
+                <input id="carRegion" type="text" autocomplete="off" placeholder="Вся Россия (или введи город/область)" />
+                <button type="button" class="combo-clear" id="clearRegionBtn" title="Очистить регион">×</button>
+                <div class="combo-list" id="carRegionList"></div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="carPrice">Цена авто, ₽</label>
+                <a class="market-hint-link" id="marketPriceLink" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="noopener noreferrer">Цены на Авито ↗</a>
+              </div>
+              <input id="carPrice" type="text" inputmode="numeric" placeholder="" />
             </div>
           </div>
-          <div class="field">
-            <label for="carGen">Поколение</label>
-            <select id="carGen" disabled></select>
-          </div>
-        </div>
 
-        <div class="row-2">
           <div class="field">
-            <label for="carRegion">Город или область РФ</label>
-            <div class="combo-wrap" id="regionCombo">
-              <input id="carRegion" type="text" autocomplete="off" placeholder="Вся Россия (или введи город/область)" />
-              <button type="button" class="combo-clear" id="clearRegionBtn" title="Очистить регион">×</button>
-              <div class="combo-list" id="carRegionList"></div>
-            </div>
+            <label for="listingText">Текст объявления</label>
+            <textarea id="listingText" placeholder=""></textarea>
           </div>
           <div class="field">
-            <div class="label-row">
-              <label for="carPrice">Цена авто, ₽</label>
-              <a class="market-hint-link" id="marketPriceLink" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="noopener noreferrer">Цены на Авито ↗</a>
-            </div>
-            <input id="carPrice" type="text" inputmode="numeric" placeholder="" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="listingText">Текст объявления</label>
-          <textarea id="listingText" placeholder=""></textarea>
-        </div>
-        <div class="field">
-          <label for="userComment">Твой комментарий</label>
-          <textarea id="userComment" placeholder=""></textarea>
-        </div>
-
-        <!-- Тумблер покраски -->
-        <div class="work-box">
-          <div class="work-header">
-            <div class="work-title-wrap">
-              <label class="work-title" for="paintToggle">Покраска кузова</label>
-              <span class="work-sub">Включи, если по фото или вживую видно, что нужен окрас</span>
-            </div>
-            <label class="switch" aria-label="Включить расчёт покраски">
-              <input type="checkbox" id="paintToggle" />
-              <span class="slider"></span>
-            </label>
+            <label for="userComment">Твой комментарий</label>
+            <textarea id="userComment" placeholder=""></textarea>
           </div>
 
-          <div class="work-controls" id="paintControls">
-            <div class="paint-grid">
-              <div>
-                <label>Тип покраски</label>
-                <div class="seg-group" id="paintScopeGroup">
-                  <button type="button" class="seg-btn active" data-scope="local">Локальная</button>
-                  <button type="button" class="seg-btn" data-scope="full">Общая</button>
+          <!-- Тумблер покраски -->
+          <div class="work-box">
+            <div class="work-header">
+              <div class="work-title-wrap">
+                <label class="work-title" for="paintToggle">Покраска кузова</label>
+                <span class="work-sub">Включи, если по фото или вживую видно, что нужен окрас</span>
+              </div>
+              <label class="switch" aria-label="Включить расчёт покраски">
+                <input type="checkbox" id="paintToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="work-controls" id="paintControls">
+              <div class="paint-grid">
+                <div>
+                  <label>Тип покраски</label>
+                  <div class="seg-group" id="paintScopeGroup">
+                    <button type="button" class="seg-btn active" data-scope="local">Локальная</button>
+                    <button type="button" class="seg-btn" data-scope="full">Общая</button>
+                  </div>
+                </div>
+                <div>
+                  <label>Ценовой сегмент</label>
+                  <div class="seg-group" id="paintTierGroup">
+                    <button type="button" class="seg-btn" data-tier="budget">Бюджетно</button>
+                    <button type="button" class="seg-btn active" data-tier="medium">Средне</button>
+                    <button type="button" class="seg-btn" data-tier="expensive">Дорого</button>
+                  </div>
                 </div>
               </div>
+              <div class="work-estimate-note" id="paintEstimateNote"></div>
+            </div>
+
+            <div class="work-alert" id="paintAlertBox">
+              <div class="work-alert-text" id="paintAlertText"></div>
+              <button type="button" class="btn-alert-enable" id="paintAlertEnableBtn">Включить покраску</button>
+            </div>
+          </div>
+
+          <!-- Тумблер сварочных работ -->
+          <div class="work-box">
+            <div class="work-header">
+              <div class="work-title-wrap">
+                <label class="work-title" for="weldToggle">Сварочные работы</label>
+                <span class="work-sub">Включи, если нужна сварка кузова, порогов, арок или есть гниль</span>
+              </div>
+              <label class="switch" aria-label="Включить расчёт сварочных работ">
+                <input type="checkbox" id="weldToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="work-controls" id="weldControls">
               <div>
                 <label>Ценовой сегмент</label>
-                <div class="seg-group" id="paintTierGroup">
+                <div class="seg-group" id="weldTierGroup">
                   <button type="button" class="seg-btn" data-tier="budget">Бюджетно</button>
                   <button type="button" class="seg-btn active" data-tier="medium">Средне</button>
                   <button type="button" class="seg-btn" data-tier="expensive">Дорого</button>
                 </div>
               </div>
+              <div class="work-estimate-note" id="weldEstimateNote"></div>
             </div>
-            <div class="work-estimate-note" id="paintEstimateNote"></div>
-          </div>
 
-          <div class="work-alert" id="paintAlertBox">
-            <div class="work-alert-text" id="paintAlertText"></div>
-            <button type="button" class="btn-alert-enable" id="paintAlertEnableBtn">Включить покраску</button>
-          </div>
-        </div>
-
-        <!-- Тумблер сварочных работ -->
-        <div class="work-box">
-          <div class="work-header">
-            <div class="work-title-wrap">
-              <label class="work-title" for="weldToggle">Сварочные работы</label>
-              <span class="work-sub">Включи, если нужна сварка кузова, порогов, арок или есть гниль</span>
+            <div class="work-alert" id="weldAlertBox">
+              <div class="work-alert-text" id="weldAlertText"></div>
+              <button type="button" class="btn-alert-enable" id="weldAlertEnableBtn">Включить сварку</button>
             </div>
-            <label class="switch" aria-label="Включить расчёт сварочных работ">
-              <input type="checkbox" id="weldToggle" />
-              <span class="slider"></span>
-            </label>
           </div>
 
-          <div class="work-controls" id="weldControls">
-            <div>
-              <label>Ценовой сегмент</label>
-              <div class="seg-group" id="weldTierGroup">
-                <button type="button" class="seg-btn" data-tier="budget">Бюджетно</button>
-                <button type="button" class="seg-btn active" data-tier="medium">Средне</button>
-                <button type="button" class="seg-btn" data-tier="expensive">Дорого</button>
+          <!-- Блок годового владения -->
+          <div class="work-box">
+            <div class="work-header">
+              <div class="work-title-wrap">
+                <label class="work-title" for="includeOwnershipToggle">Учитывать годовое владение в итоге</label>
+                <span class="work-sub">Топливо, страховка и транспортный налог за 1 год</span>
               </div>
+              <label class="switch" aria-label="Учитывать годовое владение в итоговой стоимости">
+                <input type="checkbox" id="includeOwnershipToggle" />
+                <span class="slider"></span>
+              </label>
             </div>
-            <div class="work-estimate-note" id="weldEstimateNote"></div>
-          </div>
 
-          <div class="work-alert" id="weldAlertBox">
-            <div class="work-alert-text" id="weldAlertText"></div>
-            <button type="button" class="btn-alert-enable" id="weldAlertEnableBtn">Включить сварку</button>
-          </div>
-        </div>
-
-        <!-- Блок годового владения -->
-        <div class="work-box">
-          <div class="work-header">
-            <div class="work-title-wrap">
-              <label class="work-title" for="includeOwnershipToggle">Учитывать годовое владение в итоге</label>
-              <span class="work-sub">Топливо, страховка и транспортный налог за 1 год</span>
+            <div class="work-controls open" id="ownershipControls">
+              <div class="row-3">
+                <div class="field">
+                  <label for="insuranceYear">Страховка в год, ₽</label>
+                  <input id="insuranceYear" type="number" min="0" step="500" value="15000" />
+                </div>
+                <div class="field">
+                  <label for="annualMileage">Пробег в год, км</label>
+                  <input id="annualMileage" type="number" min="0" step="1000" value="15000" />
+                </div>
+                <div class="field">
+                  <label for="fuelPrice">Цена топлива / кВт⋅ч, ₽</label>
+                  <input id="fuelPrice" type="number" min="0" step="0.5" value="60" />
+                </div>
+              </div>
+              <div class="row-2" style="margin-bottom: 0;">
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="specFuel">Расход (л/100 км или кВт⋅ч)</label>
+                  <input id="specFuel" type="number" min="0" step="0.1" value="8.0" />
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="specHp">Мощность, л.с.</label>
+                  <input id="specHp" type="number" min="0" step="1" value="120" />
+                </div>
+              </div>
+              <div class="work-estimate-note" id="ownershipEstimateNote"></div>
             </div>
-            <label class="switch" aria-label="Учитывать годовое владение в итоговой стоимости">
-              <input type="checkbox" id="includeOwnershipToggle" />
-              <span class="slider"></span>
-            </label>
           </div>
 
-          <div class="work-controls open" id="ownershipControls">
-            <div class="row-3">
-              <div class="field">
-                <label for="insuranceYear">Страховка в год, ₽</label>
-                <input id="insuranceYear" type="number" min="0" step="500" value="15000" />
-              </div>
-              <div class="field">
-                <label for="annualMileage">Пробег в год, км</label>
-                <input id="annualMileage" type="number" min="0" step="1000" value="15000" />
-              </div>
-              <div class="field">
-                <label for="fuelPrice">Цена топлива / кВт⋅ч, ₽</label>
-                <input id="fuelPrice" type="number" min="0" step="0.5" value="60" />
-              </div>
+          <div class="actions">
+            <button class="btn-primary" id="calcBtn" type="button">Рассчитать вложения</button>
+            <button class="btn-secondary" id="clearBtn" type="button">Очистить</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Ориентировочная оценка</h2>
+          <div class="summary-box">
+            <div class="note" id="totalRangeLabel">Примерная вилка затрат на доведение до ума</div>
+            <div class="total-range" id="totalRange">0 – 0 ₽</div>
+            <div class="summary-subline" id="ownershipSummaryLine" style="display: none;"></div>
+            <div class="note" id="carSummaryText">Авто: —</div>
+            <div class="note" style="margin-top: 6px;">Цену любой позиции можно уточнить вручную по кнопке «Изменить сумму» после проверки по ссылкам.</div>
+          </div>
+
+          <div class="meter-box">
+            <div class="meter-header">
+              <span>Смыслометр покупки</span>
+              <span id="meterRatioBadge">—</span>
             </div>
-            <div class="row-2" style="margin-bottom: 0;">
-              <div class="field" style="margin-bottom: 0;">
-                <label for="specFuel">Расход (л/100 км или кВт⋅ч)</label>
-                <input id="specFuel" type="number" min="0" step="0.1" value="8.0" />
-              </div>
-              <div class="field" style="margin-bottom: 0;">
-                <label for="specHp">Мощность, л.с.</label>
-                <input id="specHp" type="number" min="0" step="1" value="120" />
-              </div>
-            </div>
-            <div class="work-estimate-note" id="ownershipEstimateNote"></div>
+            <svg class="meter-svg" viewBox="0 0 240 135" aria-label="Смыслометр целесообразности покупки">
+              <path d="M 28 118 A 92 92 0 0 1 212 118" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
+              <path d="M 28 118 A 92 92 0 0 1 37.11 78.08" fill="none" stroke="#22c55e" stroke-width="18" />
+              <path d="M 37.11 78.08 A 92 92 0 0 1 120 26" fill="none" stroke="#f59e0b" stroke-width="18" />
+              <path d="M 120 26 A 92 92 0 0 1 212 118" fill="none" stroke="#ef4444" stroke-width="18" />
+              <line x1="29.00" y1="74.18" x2="45.22" y2="81.99" stroke="#0b1220" stroke-width="2.5" />
+              <line x1="120" y1="17" x2="120" y2="35" stroke="#0b1220" stroke-width="2.5" />
+              <g id="gaugeNeedle" transform="translate(120, 118) rotate(-90)">
+                <polygon points="-4,0 0,-78 4,0" fill="#f8fafc" />
+                <circle cx="0" cy="0" r="8" fill="#f8fafc" />
+                <circle cx="0" cy="0" r="3.5" fill="#0b1220" />
+              </g>
+            </svg>
+            <div class="meter-verdict idle" id="meterVerdict">Укажи цену авто слева</div>
+            <div class="meter-sub" id="meterSub">Сравним среднюю сумму вложений со стоимостью машины на рынке</div>
           </div>
-        </div>
 
-        <div class="actions">
-          <button class="btn-primary" id="calcBtn" type="button">Рассчитать вложения</button>
-          <button class="btn-secondary" id="clearBtn" type="button">Очистить</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Ориентировочная оценка</h2>
-        <div class="summary-box">
-          <div class="note" id="totalRangeLabel">Примерная вилка затрат на доведение до ума</div>
-          <div class="total-range" id="totalRange">0 – 0 ₽</div>
-          <div class="summary-subline" id="ownershipSummaryLine" style="display: none;"></div>
-          <div class="note" id="carSummaryText">Авто: —</div>
-          <div class="note" style="margin-top: 6px;">Цену любой позиции можно уточнить вручную по кнопке «Изменить сумму» после проверки по ссылкам.</div>
-        </div>
-
-        <div class="meter-box">
-          <div class="meter-header">
-            <span>Смыслометр покупки</span>
-            <span id="meterRatioBadge">—</span>
+          <div id="itemsList"></div>
+          <div class="custom-add">
+            <input id="customTitle" type="text" placeholder="Своя позиция" />
+            <input id="customMin" type="number" min="0" step="500" placeholder="Мин, ₽" />
+            <input id="customMax" type="number" min="0" step="500" placeholder="Макс, ₽" />
+            <button class="btn-secondary" id="addCustomBtn" type="button">+ Добавить</button>
           </div>
-          <svg class="meter-svg" viewBox="0 0 240 135" aria-label="Смыслометр целесообразности покупки">
-            <path d="M 28 118 A 92 92 0 0 1 212 118" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
-            <path d="M 28 118 A 92 92 0 0 1 37.11 78.08" fill="none" stroke="#22c55e" stroke-width="18" />
-            <path d="M 37.11 78.08 A 92 92 0 0 1 120 26" fill="none" stroke="#f59e0b" stroke-width="18" />
-            <path d="M 120 26 A 92 92 0 0 1 212 118" fill="none" stroke="#ef4444" stroke-width="18" />
-            <line x1="29.00" y1="74.18" x2="45.22" y2="81.99" stroke="#0b1220" stroke-width="2.5" />
-            <line x1="120" y1="17" x2="120" y2="35" stroke="#0b1220" stroke-width="2.5" />
-            <g id="gaugeNeedle" transform="translate(120, 118) rotate(-90)">
-              <polygon points="-4,0 0,-78 4,0" fill="#f8fafc" />
-              <circle cx="0" cy="0" r="8" fill="#f8fafc" />
-              <circle cx="0" cy="0" r="3.5" fill="#0b1220" />
-            </g>
-          </svg>
-          <div class="meter-verdict idle" id="meterVerdict">Укажи цену авто слева</div>
-          <div class="meter-sub" id="meterSub">Сравним среднюю сумму вложений со стоимостью машины на рынке</div>
-        </div>
+        </section>
+      </div>
 
-        <div id="itemsList"></div>
-        <div class="custom-add">
-          <input id="customTitle" type="text" placeholder="Своя позиция" />
-          <input id="customMin" type="number" min="0" step="500" placeholder="Мин, ₽" />
-          <input id="customMax" type="number" min="0" step="500" placeholder="Макс, ₽" />
-          <button class="btn-secondary" id="addCustomBtn" type="button">+ Добавить</button>
-        </div>
-      </section>
+      <footer class="seo-footer">
+        <h2>Как работает анализатор объявлений авто с пробегом</h2>
+        <p>Инструмент автоматически разбирает текст объявления и комментарий покупателя, находит упоминания неисправностей по кузову, ходовой, двигателю и электрике, после чего рассчитывает ориентировочную вилку затрат с учётом сегмента автомобиля и региона поиска.</p>
+        <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
+      </footer>
     </div>
 
-    <footer class="seo-footer">
-      <h2>Как работает анализатор объявлений авто с пробегом</h2>
-      <p>Инструмент автоматически разбирает текст объявления и комментарий покупателя, находит упоминания неисправностей по кузову, ходовой, двигателю и электрике, после чего рассчитывает ориентировочную вилку затрат с учётом сегмента автомобиля и региона поиска.</p>
-      <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
-    </footer>
+    <!-- Место для правого рекламного блока (160x600) -->
+    <aside class="ad-rail" id="ad-right-rail" aria-label="Рекламный блок справа">
+      <div class="ad-slot" id="ad-slot-right">
+        <span>Рекламный блок<br>160×600</span>
+      </div>
+    </aside>
   </div>
 
   <!-- Подключение всех локальных баз данных -->
@@ -2064,7 +2128,7 @@
       listEl.innerHTML = '';
 
       if (stateItems.length === 0) {
-        listEl.innerHTML = '<p class="note">Дефектов или требуемых вложений пока не найдено — вставь описание объявления или комментарий слева и нажми «Рассчитать вложения».</p>';
+        listEl.innerHTML = '<p class="note">Дефектов или требуемых вложений пока не найдено — вставь описание объявления или комментарий выше и нажми «Рассчитать вложения».</p>';
         return;
       }
 
