@@ -111,6 +111,24 @@
     }
     .panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
 
+    /* Верхний информационный блок над фотографиями */
+    .info-top-panel {
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .info-top-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .info-top-panel p {
+      margin: 0 0 8px;
+    }
+    .info-top-panel p:last-child {
+      margin-bottom: 0;
+    }
+
     /* Верхняя панель загрузки и разбора фотографий */
     .photo-panel {
       border-color: rgba(56, 189, 248, 0.45);
@@ -407,8 +425,8 @@
       resize: vertical;
       overflow-y: auto;
     }
-    #userComment {
-      min-height: 92px;
+    #userComment, #aiPhotoComment {
+      min-height: 86px;
       max-height: 320px;
     }
 
@@ -724,26 +742,6 @@
       .custom-add { grid-template-columns: 1fr 1fr; }
       .custom-add input:first-child, .custom-add button { grid-column: 1 / -1; }
     }
-    .seo-footer {
-      margin-top: 18px;
-      padding: 18px 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .seo-footer h2 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      color: var(--text);
-    }
-    .seo-footer p {
-      margin: 0 0 8px;
-    }
-    .seo-footer p:last-child {
-      margin-bottom: 0;
-    }
   </style>
 </head>
 <body>
@@ -763,6 +761,13 @@
       </header>
 
       <div class="stack-panels">
+        <!-- Блок описания работы инструмента наверху -->
+        <section class="panel info-top-panel" aria-label="Как работает анализатор объявлений авто с пробегом">
+          <h2>Как работает анализатор объявлений авто с пробегом</h2>
+          <p>Инструмент разбирает фотографии автомобиля и текст объявления продавца, определяет состояние кузова и салона, находит упоминания неисправностей и рассчитывает ориентировочную вилку затрат на запчасти и работу.</p>
+          <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
+        </section>
+
         <!-- Окно загрузки, просмотра и удаления фотографий -->
         <section class="panel photo-panel" aria-label="Фотографии автомобиля">
           <div class="photo-panel-head">
@@ -859,8 +864,12 @@
             <textarea id="listingText" placeholder=""></textarea>
           </div>
           <div class="field">
-            <label for="userComment">Твой комментарий (или вывод нейросети по фото)</label>
+            <label for="userComment">Твой комментарий</label>
             <textarea id="userComment" placeholder=""></textarea>
+          </div>
+          <div class="field">
+            <label for="aiPhotoComment">Вывод нейросети по фото</label>
+            <textarea id="aiPhotoComment" placeholder=""></textarea>
           </div>
 
           <!-- Тумблер покраски -->
@@ -1023,12 +1032,6 @@
           </div>
         </section>
       </div>
-
-      <footer class="seo-footer">
-        <h2>Как работает анализатор объявлений авто с пробегом</h2>
-        <p>Инструмент разбирает фотографии автомобиля и текст объявления продавца, определяет состояние кузова и салона, находит упоминания неисправностей и рассчитывает ориентировочную вилку затрат на запчасти и работу.</p>
-        <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
-      </footer>
     </div>
 
     <!-- Место для правого рекламного блока (160x600) -->
@@ -1563,7 +1566,7 @@
 
       if (addedCount > 0) {
         setPhotoStatus(
-          `Добавлено фото: ${addedCount}${duplicateCount ? ` (пропущено дублей: ${duplicateCount})` : ''}. Нажми «Разобрать фото», чтобы получить вывод в комментарии.`,
+          `Добавлено фото: ${addedCount}${duplicateCount ? ` (пропущено дублей: ${duplicateCount})` : ''}. Нажми «Разобрать фото», чтобы получить вывод нейросети.`,
           'ok'
         );
       } else if (duplicateCount > 0) {
@@ -1676,7 +1679,6 @@
         return JSON.parse(jsonMatch[0]);
       }
 
-      // Если модель вернула обычный текст вместо JSON — используем его напрямую как комментарий
       return {
         make: '',
         model: '',
@@ -1888,7 +1890,7 @@
         }
       }
 
-      el('userComment').value = String(result.visualComment || '').trim();
+      el('aiPhotoComment').value = String(result.visualComment || '').trim();
       refreshAllTextareas();
 
       await handleCalculate();
@@ -1907,7 +1909,7 @@
         refreshWeldUI();
       }
 
-      setPhotoStatus(`Готово (${usedMode}): вывод по фотографиям записан в поле комментария ниже.`, 'ok');
+      setPhotoStatus(`Готово (${usedMode}): результат записан в поле «Вывод нейросети по фото».`, 'ok');
       btn.disabled = false;
     }
 
@@ -1926,7 +1928,8 @@
 
     function refreshAllTextareas() {
       autoResizeTextarea(el('listingText'), 120, 460);
-      autoResizeTextarea(el('userComment'), 92, 320);
+      autoResizeTextarea(el('userComment'), 86, 320);
+      autoResizeTextarea(el('aiPhotoComment'), 86, 320);
     }
 
     function parseCarPrice() {
@@ -2890,10 +2893,11 @@
       if (!apiKey) return localItems;
 
       const prompt = [
-        'Ты опытный автоподборщик и мастер СТО в России. Выдели ТОЛЬКО реальные неисправности, повреждения и пожелания покупателя из текста объявления и комментария.',
+        'Ты опытный автоподборщик и мастер СТО в России. Выдели ТОЛЬКО реальные неисправности, повреждения и пожелания покупателя из текста объявления и комментариев.',
+        'Объединяй в одну позицию ТОЛЬКО детали одного узла, которые меняются одним комплектом при разборе (например, комплект ГРМ: ремень/цепь, натяжитель, ролики; или комплект сцепления). НЕ объединяй разные системы и мелочи в одну позицию (например, дворники и омыватель, фары и бампер, аккумулятор и генератор всегда выводи отдельными позициями).',
         'НЕ добавляй покраску кузова и сварочные работы (они регулируются отдельными тумблерами в интерфейсе), НЕ дублируй одну и ту же проблему разными позициями и НЕ добавляй то, что уже починили.',
         `Автомобиль: ${make || 'не указана'} ${model || ''} ${gen || ''}.`,
-        `Текст объявления и комментарий:\n${combinedText}`,
+        `Текст объявления и комментарии:\n${combinedText}`,
         'Верни строго JSON-массив без markdown: [{"title":"Название позиции","min":5000,"max":12000,"type":"part или service","querySuffix":"короткий запрос 1-2 слова для поиска запчасти","reason":"коротко из чего сложилась цена"}]'
       ].join('\n');
 
@@ -3058,7 +3062,7 @@
       } catch (_) {}
 
       try {
-        localStorage.setItem('car_calc_state_v27', JSON.stringify({
+        localStorage.setItem('car_calc_state_v28', JSON.stringify({
           make: selectedMake,
           model: selectedModel,
           gen: el('carGen').value,
@@ -3066,6 +3070,7 @@
           carPrice: parseCarPrice(),
           listingText: el('listingText').value,
           userComment: el('userComment').value,
+          aiPhotoComment: el('aiPhotoComment').value,
           paintEnabled,
           paintScope,
           paintTier,
@@ -3096,6 +3101,7 @@
 
       try {
         const raw =
+          localStorage.getItem('car_calc_state_v28') ||
           localStorage.getItem('car_calc_state_v27') ||
           localStorage.getItem('car_calc_state_v26') ||
           localStorage.getItem('car_calc_state_v25') ||
@@ -3125,6 +3131,7 @@
         }
         if (saved.listingText !== undefined) el('listingText').value = saved.listingText;
         if (saved.userComment !== undefined) el('userComment').value = saved.userComment;
+        if (saved.aiPhotoComment !== undefined) el('aiPhotoComment').value = saved.aiPhotoComment;
         if (typeof saved.paintEnabled === 'boolean') paintEnabled = saved.paintEnabled;
         if (saved.paintScope === 'local' || saved.paintScope === 'full') paintScope = saved.paintScope;
         if (['budget', 'medium', 'expensive'].includes(saved.paintTier)) paintTier = saved.paintTier;
@@ -3140,7 +3147,11 @@
       const make = selectedMake;
       const model = selectedModel;
       const gen = el('carGen').value;
-      const combined = `${el('listingText').value}\n${el('userComment').value}`.trim();
+      const combined = [
+        el('listingText').value,
+        el('userComment').value,
+        el('aiPhotoComment').value
+      ].filter(Boolean).join('\n').trim();
 
       const btn = el('calcBtn');
       btn.disabled = true;
@@ -3511,6 +3522,7 @@
 
     el('listingText').addEventListener('input', refreshAllTextareas);
     el('userComment').addEventListener('input', refreshAllTextareas);
+    el('aiPhotoComment').addEventListener('input', refreshAllTextareas);
 
     el('calcBtn').addEventListener('click', handleCalculate);
 
@@ -3520,6 +3532,7 @@
       el('carPrice').value = '';
       el('listingText').value = '';
       el('userComment').value = '';
+      el('aiPhotoComment').value = '';
       paintEnabled = false;
       paintScope = 'local';
       paintTier = 'medium';
