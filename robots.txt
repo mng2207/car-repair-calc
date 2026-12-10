@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mng2207.github.io/car-repair-calc/sitemap.xml
