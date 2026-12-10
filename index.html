@@ -3,7 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Оценка вложений в авто с пробегом</title>
+  <title>Анализатор объявлений авто с пробегом — оценка вложений и расчёт затрат</title>
+  <meta name="description" content="Анализатор объявлений авто с пробегом: вставьте текст продавца, чтобы оценить скрытые вложения, ремонт, покраску, сварку, налог и целесообразность покупки." />
+  <meta name="keywords" content="анализатор объявлений авто с пробегом, калькулятор вложений в бу авто, проверка текста объявления авто, оценка ремонта авто перед покупкой, транспортный налог расчет" />
+  <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Анализатор объявлений авто с пробегом" />
+  <meta property="og:description" content="Разбор текста объявления, расчёт вложений на доведение до ума, годового владения с налогом и «Смыслометр» покупки." />
+  <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Анализатор объявлений авто с пробегом",
+    "url": "https://mng2207.github.io/car-repair-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ru",
+    "description": "Веб-инструмент для разбора объявлений о продаже подержанных автомобилей, оценки затрат на ремонт и годового владения с учётом транспортного налога."
+  }
+  </script>
+
   <style>
     :root {
       --bg: #0f172a;
@@ -410,12 +432,32 @@
       .custom-add { grid-template-columns: 1fr 1fr; }
       .custom-add input:first-child, .custom-add button { grid-column: 1 / -1; }
     }
+    .seo-footer {
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .seo-footer h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .seo-footer p {
+      margin: 0 0 8px;
+    }
+    .seo-footer p:last-child {
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Оценка вложений в авто с пробегом</h1>
+      <h1>Анализатор объявлений авто с пробегом</h1>
       <p class="subtitle">Выбери автомобиль, регион поиска, вставь описание из объявления и добавь свой комментарий — прикинем бюджет и соберём ссылки по площадкам.</p>
     </header>
 
@@ -632,6 +674,12 @@
         </div>
       </section>
     </div>
+
+    <footer class="seo-footer">
+      <h2>Как работает анализатор объявлений авто с пробегом</h2>
+      <p>Инструмент автоматически разбирает текст объявления и комментарий покупателя, находит упоминания неисправностей по кузову, ходовой, двигателю и электрике, после чего рассчитывает ориентировочную вилку затрат с учётом сегмента автомобиля и региона поиска.</p>
+      <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
+    </footer>
   </div>
 
   <!-- Подключение всех локальных баз данных -->
