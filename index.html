@@ -1074,131 +1074,6 @@
       ? REGIONS_DATA.avitoSlugs
       : {};
 
-    const FALLBACK_AVITO_SLUGS = {
-      'москва': 'moskva',
-      'санкт-петербург': 'sankt-peterburg',
-      'спб': 'sankt-peterburg',
-      'московская область': 'moskovskaya_oblast',
-      'ленинградская область': 'leningradskaya_oblast',
-      'краснодар': 'krasnodar',
-      'краснодарский край': 'krasnodarskiy_kray',
-      'екатеринбург': 'ekaterinburg',
-      'свердловская область': 'sverdlovskaya_oblast',
-      'новосибирск': 'novosibirsk',
-      'новосибирская область': 'novosibirskaya_oblast',
-      'казань': 'kazan',
-      'татарстан': 'tatarstan',
-      'республика татарстан': 'tatarstan',
-      'нижний новгород': 'nizhniy_novgorod',
-      'нижегородская область': 'nizhegorodskaya_oblast',
-      'челябинск': 'chelyabinsk',
-      'челябинская область': 'chelyabinskaya_oblast',
-      'самара': 'samara',
-      'самарская область': 'samarskaya_oblast',
-      'ростов-на-дону': 'rostov-na-donu',
-      'ростовская область': 'rostovskaya_oblast',
-      'уфа': 'ufa',
-      'башкортостан': 'bashkortostan',
-      'республика башкортостан': 'bashkortostan',
-      'красноярск': 'krasnoyarsk',
-      'красноярский край': 'krasnoyarskiy_kray',
-      'воронеж': 'voronezh',
-      'воронежская область': 'voronezhskaya_oblast',
-      'пермь': 'perm',
-      'пермский край': 'permskiy_kray',
-      'волгоград': 'volgograd',
-      'волгоградская область': 'volgogradskaya_oblast',
-      'саратов': 'saratov',
-      'саратовская область': 'saratovskaya_oblast',
-      'тюмень': 'tyumen',
-      'тюменская область': 'tyumenskaya_oblast',
-      'тольятти': 'tolyatti',
-      'ижевск': 'izhevsk',
-      'удмуртия': 'udmurtiya',
-      'барнаул': 'barnaul',
-      'алтайский край': 'altayskiy_kray',
-      'ульяновск': 'ulyanovsk',
-      'иркутск': 'irkutsk',
-      'иркутская область': 'irkutskaya_oblast',
-      'хабаровск': 'khabarovsk',
-      'хабаровский край': 'khabarovskiy_kray',
-      'ярославль': 'yaroslavl',
-      'ярославская область': 'yaroslavskaya_oblast',
-      'владивосток': 'vladivostok',
-      'приморский край': 'primorskiy_kray',
-      'махачкала': 'mahachkala',
-      'дагестан': 'dagestan',
-      'томск': 'tomsk',
-      'оренбург': 'orenburg',
-      'кемерово': 'kemerovo',
-      'кемеровская область': 'kemerovskaya_oblast',
-      'новокузнецк': 'novokuznetsk',
-      'рязань': 'ryazan',
-      'астрахань': 'astrahan',
-      'набережные челны': 'naberezhnye_chelny',
-      'пенза': 'penza',
-      'липецк': 'lipetsk',
-      'киров': 'kirov',
-      'чебоксары': 'cheboksary',
-      'тула': 'tula',
-      'тульская область': 'tulskaya_oblast',
-      'калининград': 'kaliningrad',
-      'калининградская область': 'kaliningradskaya_oblast',
-      'балашиха': 'balashiha',
-      'курск': 'kursk',
-      'ставрополь': 'stavropol',
-      'ставропольский край': 'stavropolskiy_kray',
-      'улан-удэ': 'ulan-ude',
-      'тверь': 'tver',
-      'тверская область': 'tverskaya_oblast',
-      'магнитогорск': 'magnitogorsk',
-      'сочи': 'sochi',
-      'иваново': 'ivanovo',
-      'брянск': 'bryansk',
-      'белгород': 'belgorod',
-      'сургут': 'surgut',
-      'владимир': 'vladimir',
-      'чита': 'chita',
-      'архангельск': 'arhangelsk',
-      'калуга': 'kaluga',
-      'смоленск': 'smolensk',
-      'волжский': 'volzhskiy',
-      'якутск': 'yakutsk',
-      'саранск': 'saransk',
-      'череповец': 'cherepovets',
-      'вологда': 'vologda',
-      'владикавказ': 'vladikavkaz',
-      'орёл': 'orel',
-      'орел': 'orel',
-      'грозный': 'groznyy',
-      'мурманск': 'murmansk',
-      'тамбов': 'tambov',
-      'петрозаводск': 'petrozavodsk',
-      'кострома': 'kostroma',
-      'нижневартовск': 'nizhnevartovsk',
-      'новороссийск': 'novorossiysk',
-      'йошкар-ола': 'yoshkar-ola',
-      'химки': 'himki',
-      'подольск': 'podolsk',
-      'мытищи': 'mytischi',
-      'королёв': 'korolev',
-      'королев': 'korolev',
-      'люберцы': 'lyubertsy',
-      'красногорск': 'krasnogorsk',
-      'одинцово': 'odintsovo',
-      'домодедово': 'domodedovo',
-      'щёлково': 'schelkovo',
-      'щелково': 'schelkovo',
-      'серпухов': 'serpuhov',
-      'раменское': 'ramenskoe',
-      'орехово-зуево': 'orehovo-zuevo',
-      'пушкино': 'pushkino',
-      'жуковский': 'zhukovskiy',
-      'ногинск': 'noginsk',
-      'электросталь': 'elektrostal',
-      'коломна': 'kolomna'
-    };
-
     function buildCatalog(specsDb, existingCatalog) {
       const merged = {};
       if (existingCatalog && typeof existingCatalog === 'object') {
@@ -1267,6 +1142,8 @@
     const HEALTHY_PHRASE_PATTERNS = toRegExpList(DICTS.healthyPhrases);
     const PAIR_PATTERNS = toRegExpList(DICTS.pairPatterns);
     const WELD_NEGATED_PATTERNS = toRegExpList(DICTS.weldNegatedPatterns);
+
+    const PHOTO_SEVERE_RUST_PATTERN = /(?:сильн\w*\s+корроз|сквозн\w*\s+корроз|ржав\w*\s+(?:порог|арк|днищ|низ\w*\s+двер)|(?:порог|арк|днищ|низ\w*\s+двер)\w*\s+(?:в\s+)?(?:ржав|корроз|гнил)|вздут\w*\s+краск|очаг\w*\s+корроз|требу\w*\s+свар|нужн\w*\s+свар|перевар|гнил)/i;
 
     const WELD_OVERLAPPING_IDS = new Set([
       'sills_arches_rust',
@@ -1350,7 +1227,8 @@
     let activeDropdownType = null;
     let activeHighlightIndex = -1;
     let stateItems = [];
-    let attachedPhotos = []; // массив объектов { id, dataUrl, width, height, sig }
+    let attachedPhotos = []; // { id, dataUrl, width, height, sig }
+    let aiPhotoHints = { paint: null, weld: null };
 
     let paintEnabled = false;
     let paintScope = 'local';
@@ -1365,7 +1243,7 @@
 
     const el = (id) => document.getElementById(id);
 
-    /* ==================== ОКНО ФОТОГРАФИЙ + РАЗБОР БЕЗ КЛЮЧА ==================== */
+    /* ==================== ОКНО ФОТОГРАФИЙ + НЕЗАВИСИМЫЙ РАЗБОР ==================== */
     const MAKE_ALIASES = {
       'ваз': 'LADA (ВАЗ)',
       'lada': 'LADA (ВАЗ)',
@@ -1485,12 +1363,14 @@
       attachedPhotos = attachedPhotos.filter((p) => p.id !== id);
       renderPhotoWindow();
       if (attachedPhotos.length === 0) {
+        aiPhotoHints = { paint: null, weld: null };
         setPhotoStatus('');
       }
     }
 
     function clearAllPhotos() {
       attachedPhotos = [];
+      aiPhotoHints = { paint: null, weld: null };
       renderPhotoWindow();
       setPhotoStatus('');
     }
@@ -1574,7 +1454,7 @@
       }
     }
 
-    function fetchWithTimeout(url, options = {}, timeoutMs = 18000) {
+    function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       return fetch(url, { ...options, signal: controller.signal })
@@ -1622,27 +1502,28 @@
     function buildVisionSystemPrompt() {
       const catalogMakesSample = getAllMakes().slice(0, 85).join(', ');
       return [
-        'Ты опытный российский автоподборщик и диагност. Тебе передали фотографии автомобиля из объявления (и возможно текст описания продавца).',
-        'Твоя главная задача — внимательно рассмотреть фотографии и написать в поле visualComment живой, конкретный, честный разбор того, что видно на фото:',
-        '- Что за кузов, цвет, общее внешнее состояние и зазоры между элементами (крылья, капот, двери, бамперы);',
-        '- Есть ли следы перекраса (разнотон деталей), сколы, царапины, притёртости, рыжики или коррозия по аркам, порогам и кромкам;',
-        '- Состояние фар (мутные/затёртые/трещины), стёкол, резины и дисков;',
-        '- Если есть фото салона или подкапотки — состояние руля, сидений, педалей (соответствует ли заявленному пробегу), подтёки или колхоз под капотом;',
-        '- Какие ракурсы не показаны и что обязательно проверить при осмотре вживую.',
-        'Также постарайся определить марку, модель и поколение авто по фото, если они ещё не заполнены.',
+        'Ты опытный, максимально честный российский автоподборщик и кузовщик-диагност. Оценивай автомобиль СТРОГО по приложенным фотографиям — продавцы в объявлениях часто врут («без гнили», «только косметика»), поэтому суди только глазами по фактам на фото.',
+        'Внимательно осмотри на фото:',
+        '- Пороги, поддомкратники, низы дверей, задние и передние арки, крышку багажника, кромки элементов — нет ли ржавчины, рыжиков, вздутия краски, отслоения ЛКП или гнили;',
+        '- Зазоры между кузовными деталями, вмятины, разнотон покраски, облезший лак, сколы, состояние бамперов, фар и стёкол;',
+        '- Если есть фото салона или подкапотки — состояние руля, сидений, педалей, подтёки и колхоз.',
+        'Правила для флагов в JSON:',
+        '1) Если на фото видна сильная коррозия или гниль порогов, арок, низов дверей, поддомкратников или сквозная ржавчина — ОБЯЗАТЕЛЬНО ставь "suggestWeld": true и кратко укажи причину в "weldReason" (например: "сильная коррозия и гниль порогов и низов дверей по фото").',
+        '2) Если есть вмятины, сколы, облезший лак, разнотон или ржавчина на кузовных элементах — ставь "suggestPaint": true. Если дефекты или окрас затрагивают 3 и более элемента, целую сторону или полмашины — ставь "paintScope": "full", иначе "local". Кратко укажи причину в "paintReason".',
+        '3) Постарайся определить марку, модель и поколение авто по фото.',
         `Доступные марки в справочнике: ${catalogMakesSample}.`,
         'Верни СТРОГО валидный JSON-объект без markdown-обёрток:',
-        '{"make":"","model":"","generation":"","visualComment":"","suggestPaint":false,"paintScope":"local","suggestWeld":false}'
+        '{"make":"","model":"","generation":"","visualComment":"","suggestPaint":false,"paintScope":"local","paintReason":"","suggestWeld":false,"weldReason":""}'
       ].join('\n');
     }
 
-    async function requestVisionEndpoint(endpoint, headers, modelName, photos, listingNote) {
+    async function requestVisionEndpoint(endpoint, headers, modelName, photos, userNote) {
       const userContent = [
         {
           type: 'text',
-          text: listingNote
-            ? `Дополнительный контекст из объявления:\n${listingNote.slice(0, 2500)}\n\nРазбери приложенные фотографии автомобиля.`
-            : 'Разбери приложенные фотографии автомобиля и опиши всё, что на них видно.'
+          text: userNote
+            ? `Заметка покупателя:\n${userNote.slice(0, 1500)}\n\nНезависимо разбери приложенные фотографии автомобиля и честно перечисли все видимые дефекты.`
+            : 'Независимо разбери приложенные фотографии автомобиля и честно перечисли все видимые дефекты кузова, порогов, арок, ЛКП, салона и подкапотки.'
         }
       ];
 
@@ -1662,9 +1543,9 @@
             { role: 'system', content: buildVisionSystemPrompt() },
             { role: 'user', content: userContent }
           ],
-          temperature: 0.25
+          temperature: 0.2
         })
-      }, 20000);
+      }, 22000);
 
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
@@ -1676,21 +1557,41 @@
 
       const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
-        return JSON.parse(jsonMatch[0]);
+        const parsed = JSON.parse(jsonMatch[0]);
+        const commentText = String(parsed.visualComment || '');
+        const inferredWeld = Boolean(parsed.suggestWeld) || PHOTO_SEVERE_RUST_PATTERN.test(commentText);
+        const inferredFullPaint = parsed.paintScope === 'full' || /(?:полмашины|пол\s+авто|нескольк\w+\s+элемент|всю\s+красить|облив|полн\w+\s+окрас|порог\w*.*двер\w*.*багажник)/i.test(commentText);
+        const inferredPaint = Boolean(parsed.suggestPaint) || inferredFullPaint || /(?:покрас|перекрас|окрас|вмятин|царапин|облез|ржав|корроз)/i.test(commentText);
+
+        return {
+          make: String(parsed.make || ''),
+          model: String(parsed.model || ''),
+          generation: String(parsed.generation || ''),
+          visualComment: commentText,
+          suggestPaint: inferredPaint,
+          paintScope: inferredFullPaint ? 'full' : 'local',
+          paintReason: String(parsed.paintReason || ''),
+          suggestWeld: inferredWeld,
+          weldReason: String(parsed.weldReason || '')
+        };
       }
 
+      const cleanText = rawContent.replace(/```[a-z]*|```/gi, '').trim();
+      const isFull = /(?:полмашины|пол\s+авто|полн\w+\s+окрас|облив|всю\s+красить|нескольк\w+\s+элемент)/i.test(cleanText);
       return {
         make: '',
         model: '',
         generation: '',
-        visualComment: rawContent.replace(/```[a-z]*|```/gi, '').trim(),
-        suggestPaint: /(?:покрас|перекрас|окрас|разнотон|облез\s+лак)/i.test(rawContent),
-        paintScope: /(?:полн\w+\s+окрас|облив|всю\s+красить)/i.test(rawContent) ? 'full' : 'local',
-        suggestWeld: /(?:сварк|перевар|гнил|сквозн\w+\s+корроз)/i.test(rawContent)
+        visualComment: cleanText,
+        suggestPaint: /(?:покрас|перекрас|окрас|разнотон|облез|вмятин|ржав)/i.test(cleanText),
+        paintScope: isFull ? 'full' : 'local',
+        paintReason: '',
+        suggestWeld: PHOTO_SEVERE_RUST_PATTERN.test(cleanText),
+        weldReason: ''
       };
     }
 
-    /* Локальный резервный анализатор кадров на Canvas (работает в браузере даже без интернета/API) */
+    /* Локальный резервный анализатор кадров на Canvas */
     function analyzePhotosLocallyOnCanvas(photos) {
       return new Promise((resolve) => {
         const tasks = photos.map((p, idx) => new Promise((resItem) => {
@@ -1714,7 +1615,7 @@
 
             const midStartY = Math.floor(h * 0.28);
             const midEndY = Math.floor(h * 0.72);
-            const lowerStartY = Math.floor(h * 0.65);
+            const lowerStartY = Math.floor(h * 0.62);
 
             for (let y = 0; y < h; y++) {
               for (let x = 0; x < w; x++) {
@@ -1729,7 +1630,7 @@
 
                 if (y >= lowerStartY) {
                   lowerPixels++;
-                  if (r > 75 && r < 185 && r > g * 1.28 && g > b * 1.15 && (r - b) > 32) {
+                  if (r > 65 && r < 185 && r > g * 1.25 && g > b * 1.12 && (r - b) > 28) {
                     rustToneLowerPixels++;
                   }
                 }
@@ -1773,41 +1674,38 @@
           const stats = statsRaw.filter(Boolean);
           const notes = [];
           let suggestPaint = false;
+          let paintScope = 'local';
           let suggestWeld = false;
 
           notes.push(`Изучено фотографий: ${stats.length} шт.`);
 
+          const rustShots = stats.filter((s) => s.rustRatio > 0.14);
+          if (rustShots.length > 0) {
+            suggestWeld = true;
+            suggestPaint = true;
+            if (rustShots.length >= 2) paintScope = 'full';
+            notes.push(`• Пороги / арки / низ кузова: на фото ${rustShots.map((s) => '#' + s.idx).join(', ')} в нижней зоне кузова выражены очаги рыже-коричневого оттенка (возможна сильная коррозия или гниль порогов и низов дверей, требуется проверка под сварку).`);
+          }
+
+          const mismatchShots = stats.filter((s) => s.toneShift > 24);
+          if (mismatchShots.length > 0) {
+            suggestPaint = true;
+            if (mismatchShots.length >= 2) paintScope = 'full';
+            notes.push(`• Состояние ЛКП: на фото ${mismatchShots.map((s) => '#' + s.idx).join(', ')} заметен перепад оттенка между кузовными элементами — потребуется перекрас деталей.`);
+          }
+
           const darkShots = stats.filter((s) => s.avgLuma < 68);
           if (darkShots.length > 0) {
-            notes.push(`• Освещение: кадры ${darkShots.map((s) => '#' + s.idx).join(', ')} сняты в сумерках или тёмном помещении — в таком свете плохо видны шагрень, перекрас и мелкие вмятины.`);
+            notes.push(`• Освещение: кадры ${darkShots.map((s) => '#' + s.idx).join(', ')} сняты в темноте или тени — часть мелких вмятин и царапин может быть скрыта.`);
           }
 
           const wetOrGlareShots = stats.filter((s) => s.glareRatio > 0.14);
           if (wetOrGlareShots.length > 0) {
-            notes.push(`• Блики / мокрый кузов: на фото ${wetOrGlareShots.map((s) => '#' + s.idx).join(', ')} много ярких отражений (часто машину фотографируют сразу после мойки, чтобы скрыть царапины и матовость лака).`);
-          }
-
-          const mismatchShots = stats.filter((s) => s.toneShift > 26);
-          if (mismatchShots.length > 0) {
-            suggestPaint = true;
-            notes.push(`• Оттенок ЛКП: на фото ${mismatchShots.map((s) => '#' + s.idx).join(', ')} заметен перепад цветового тона между соседними зонами кузова — стоит проверить толщиномером на предмет локального перекраса.`);
-          }
-
-          const rustShots = stats.filter((s) => s.rustRatio > 0.16);
-          if (rustShots.length > 0) {
-            suggestWeld = true;
-            notes.push(`• Нижняя кромка / арки / пороги: на фото ${rustShots.map((s) => '#' + s.idx).join(', ')} в нижней части кадра выражены рыже-коричневые оттенки — при осмотре обязательно простучи пороги, низы дверей и кромки задних арок на гниль.`);
-          }
-
-          const lowResShots = stats.filter((s) => Math.max(s.origW, s.origH) < 750);
-          if (lowResShots.length > 0) {
-            notes.push(`• Качество снимков: фото ${lowResShots.map((s) => '#' + s.idx).join(', ')} сжаты или обрезаны — попроси у продавца оригиналы крупным планом по проблемным местам.`);
+            notes.push(`• Блики / мокрый кузов: на фото ${wetOrGlareShots.map((s) => '#' + s.idx).join(', ')} сильные отражения — мокрый кузов маскирует матовость лака и потёртости.`);
           }
 
           if (stats.length < 4) {
-            notes.push('• Мало ракурсов: для полной картины не хватает фото салона (руль, водительское кресло), подкапотного пространства и порогов снизу.');
-          } else {
-            notes.push('• Рекомендация к осмотру: сверь зазоры капота, крыльев и бамперов вживую и проверь состояние тормозных дисков и резины.');
+            notes.push('• Мало ракурсов: не хватает фото салона (руль, сиденья) и подкапотного пространства.');
           }
 
           resolve({
@@ -1816,8 +1714,10 @@
             generation: '',
             visualComment: notes.join('\n'),
             suggestPaint,
-            paintScope: 'local',
-            suggestWeld
+            paintScope,
+            paintReason: suggestPaint ? 'по фото выявлены множественные дефекты ЛКП по кузову' : '',
+            suggestWeld,
+            weldReason: suggestWeld ? 'по фото выявлена коррозия по порогам и нижней части кузова' : ''
           });
         });
       });
@@ -1831,13 +1731,13 @@
 
       const btn = el('analyzePhotosBtn');
       btn.disabled = true;
-      setPhotoStatus(`Анализируем фотографии (${attachedPhotos.length} шт.)...`, 'loading');
+      setPhotoStatus(`Анализируем фотографии (${attachedPhotos.length} шт.) независимо от описания продавца...`, 'loading');
 
-      const listingNote = (el('listingText').value || '').trim();
+      // Передаём только личную заметку покупателя (если есть), но НИКОГДА текст продавца
+      const userNote = (el('userComment').value || '').trim();
       let result = null;
       let usedMode = '';
 
-      // 1. Если пользователь сам указал ключ OpenRouter в настройках — используем его
       const customKey = getOptionalOpenRouterKey();
       if (customKey) {
         try {
@@ -1851,13 +1751,12 @@
             },
             getOptionalOpenRouterModel(),
             attachedPhotos,
-            listingNote
+            userNote
           );
           usedMode = 'Vision AI (OpenRouter)';
         } catch (_) {}
       }
 
-      // 2. Бесплатный Vision-шлюз без ключа и регистрации
       if (!result) {
         const freeModels = ['openai', 'gemini'];
         for (const mName of freeModels) {
@@ -1867,7 +1766,7 @@
               { 'Content-Type': 'application/json' },
               mName,
               attachedPhotos,
-              listingNote
+              userNote
             );
             if (result && result.visualComment) {
               usedMode = 'Vision AI';
@@ -1877,7 +1776,6 @@
         }
       }
 
-      // 3. Гарантированный локальный анализ кадров на Canvas, если внешний шлюз недоступен
       if (!result || !result.visualComment) {
         result = await analyzePhotosLocallyOnCanvas(attachedPhotos);
         usedMode = 'Локальный визуальный анализ кадров';
@@ -1893,30 +1791,32 @@
       el('aiPhotoComment').value = String(result.visualComment || '').trim();
       refreshAllTextareas();
 
+      aiPhotoHints = {
+        paint: result.suggestPaint
+          ? {
+              scope: result.paintScope === 'full' ? 'full' : 'local',
+              phrase: result.paintReason || (result.paintScope === 'full'
+                ? 'по фото требуется перекрас нескольких элементов / части кузова'
+                : 'по фото выявлены дефекты ЛКП на кузове')
+            }
+          : null,
+        weld: result.suggestWeld
+          ? {
+              phrase: result.weldReason || 'по фото выявлена сильная коррозия порогов / низа кузова'
+            }
+          : null
+      };
+
       await handleCalculate();
 
-      if (result.suggestPaint && !paintEnabled) {
-        detectedPaintHint = {
-          scope: result.paintScope === 'full' ? 'full' : 'local',
-          phrase: 'замечены признаки дефектов ЛКП на фото'
-        };
-        refreshPaintUI();
-      }
-      if (result.suggestWeld && !weldEnabled) {
-        detectedWeldHint = {
-          phrase: 'замечены признаки коррозии по низу кузова на фото'
-        };
-        refreshWeldUI();
-      }
-
-      setPhotoStatus(`Готово (${usedMode}): результат записан в поле «Вывод нейросети по фото».`, 'ok');
+      setPhotoStatus(`Готово (${usedMode}): вывод записан в поле «Вывод нейросети по фото» с приоритетом над описанием продавца.`, 'ok');
       btn.disabled = false;
     }
 
     function getAvitoRegionSlug(regionStr) {
       const norm = (regionStr || '').trim().toLowerCase().replace(/\s+/g, ' ');
       if (!norm) return '';
-      return AVITO_REGION_SLUGS[norm] || FALLBACK_AVITO_SLUGS[norm] || '';
+      return AVITO_REGION_SLUGS[norm] || '';
     }
 
     function autoResizeTextarea(textarea, minH, maxH) {
@@ -2171,7 +2071,7 @@
       const alertBox = el('paintAlertBox');
       if (!paintEnabled && detectedPaintHint) {
         const scopeLabel = detectedPaintHint.scope === 'full' ? 'общая покраска' : 'локальная покраска';
-        el('paintAlertText').innerHTML = `Упоминается покраска или дефекты ЛКП («${detectedPaintHint.phrase}»). Включи тумблер покраски (рекомендуется: <b>${scopeLabel}</b>).`;
+        el('paintAlertText').innerHTML = `Выявлены дефекты ЛКП («${detectedPaintHint.phrase}»). Включи тумблер покраски (рекомендуется: <b>${scopeLabel}</b>).`;
         el('paintAlertEnableBtn').textContent = `Включить (${scopeLabel})`;
         alertBox.classList.add('visible');
       } else {
@@ -2196,7 +2096,7 @@
 
       const alertBox = el('weldAlertBox');
       if (!weldEnabled && detectedWeldHint) {
-        el('weldAlertText').innerHTML = `Упоминаются сварочные работы или гниль кузова («${detectedWeldHint.phrase}»). Включи тумблер сварки и выбери сегмент.`;
+        el('weldAlertText').innerHTML = `Выявлена сильная коррозия или гниль кузова («${detectedWeldHint.phrase}»). Включи тумблер сварки и выбери сегмент.`;
         el('weldAlertEnableBtn').textContent = 'Включить сварку';
         alertBox.classList.add('visible');
       } else {
@@ -2629,7 +2529,7 @@
       });
     }
 
-    function detectWeldHint(tokenizedClauses) {
+    function detectWeldHint(tokenizedClauses, isVisualOrUser = false) {
       for (const item of tokenizedClauses) {
         const lower = item.text.toLowerCase().replace(/ё/g, 'е');
         if (WELD_NEGATED_PATTERNS.some((re) => re.test(lower))) {
@@ -2643,6 +2543,9 @@
             if (hostItem) displayPhrase = `${hostItem.text} (${item.text})`;
           }
           return { phrase: displayPhrase };
+        }
+        if (isVisualOrUser && PHOTO_SEVERE_RUST_PATTERN.test(lower)) {
+          return { phrase: item.text };
         }
       }
       return null;
@@ -2771,7 +2674,11 @@
       return 1;
     }
 
-    function runLocalRules(text, make, model, gen) {
+    function analyzeSingleSource(text, make, model, gen, sourceType = 'listing') {
+      if (!text || !text.trim()) {
+        return { items: [], paintHint: null, weldHint: null };
+      }
+
       const seg = detectSegmentMultiplier(make, model);
       const structuredClauses = parseClausesWithContext(text);
       const tokenizedClauses = structuredClauses.map((c) => ({
@@ -2779,6 +2686,9 @@
         tokens: tokenizeClause(c.text)
       }));
       const rawFound = [];
+      const sourceLabel = sourceType === 'photo'
+        ? 'Найдено по фото'
+        : (sourceType === 'user' ? 'По твоему комментарию' : 'Найдено по фразе');
 
       for (const cat of CATEGORIES) {
         let matchedItem = null;
@@ -2796,7 +2706,7 @@
         if (matchedItem) {
           let minCalc;
           let maxCalc;
-          const alreadyBought = cat.type === 'part' && isPartAlreadyBought(matchedItem, tokenizedClauses);
+          const alreadyBought = sourceType === 'listing' && cat.type === 'part' && isPartAlreadyBought(matchedItem, tokenizedClauses);
           const pairCount = detectPairCount(matchedItem.text, cat);
 
           let displayPhrase = matchedItem.text;
@@ -2807,7 +2717,7 @@
             }
           }
 
-          let reasonText = `${cat.reason} Найдено по фразе: «${displayPhrase}» (${seg.label}).`;
+          let reasonText = `${cat.reason} ${sourceLabel}: «${displayPhrase}» (${seg.label}).`;
 
           if (cat.priceNearPattern) {
             const priceMatch = text.match(cat.priceNearPattern);
@@ -2845,13 +2755,48 @@
             type: cat.type,
             overrides: cat.overrides || [],
             querySuffix: finalQuerySuffix,
-            reason: reasonText
+            reason: reasonText,
+            sourceType
           });
         }
       }
 
+      const paintMatches = rawFound.filter((item) => item.isPaint);
+      let paintHint = null;
+      if (paintMatches.length > 0) {
+        const fullMatch = paintMatches.find((m) => m.paintScope === 'full');
+        const chosen = fullMatch || paintMatches[0];
+        paintHint = {
+          scope: chosen.paintScope,
+          phrase: chosen.displayPhrase
+        };
+      }
+
+      const weldHint = detectWeldHint(tokenizedClauses, sourceType !== 'listing');
+      const regularItems = rawFound.filter((item) => !item.isPaint);
+      return { items: regularItems, paintHint, weldHint };
+    }
+
+    function runPrioritizedRules(photoText, userText, listingText, make, model, gen) {
+      const photoRes = analyzeSingleSource(photoText, make, model, gen, 'photo');
+      const userRes = analyzeSingleSource(userText, make, model, gen, 'user');
+      const listingRes = analyzeSingleSource(listingText, make, model, gen, 'listing');
+
+      // Приоритет 1: фото нейросети -> 2: комментарий пользователя -> 3: описание продавца
+      const mergedItems = [];
+      const seenIds = new Set();
+
+      for (const batch of [photoRes.items, userRes.items, listingRes.items]) {
+        for (const item of batch) {
+          if (!seenIds.has(item.id)) {
+            seenIds.add(item.id);
+            mergedItems.push(item);
+          }
+        }
+      }
+
       const overriddenIds = new Set();
-      for (const item of rawFound) {
+      for (const item of mergedItems) {
         if (item.id === 'full_repaint') {
           ['hood', 'fender', 'door_body', 'trunk_lid', 'local_paint_rust'].forEach((id) => overriddenIds.add(id));
         }
@@ -2866,38 +2811,45 @@
         }
       }
 
-      let filtered = rawFound.filter((item) => !overriddenIds.has(item.id));
+      let filtered = mergedItems.filter((item) => !overriddenIds.has(item.id));
 
       if (weldEnabled) {
         filtered = filtered.filter((item) => !isOverlappingWeldItem(item));
       }
 
-      const paintMatches = filtered.filter((item) => item.isPaint);
-      let paintHint = null;
-      if (paintMatches.length > 0) {
-        const fullMatch = paintMatches.find((m) => m.paintScope === 'full');
-        const chosen = fullMatch || paintMatches[0];
-        paintHint = {
-          scope: chosen.paintScope,
-          phrase: chosen.displayPhrase
-        };
-      }
+      const paintHint =
+        (photoText.trim() ? aiPhotoHints.paint : null) ||
+        photoRes.paintHint ||
+        userRes.paintHint ||
+        listingRes.paintHint ||
+        null;
 
-      const weldHint = detectWeldHint(tokenizedClauses);
-      const regularItems = filtered.filter((item) => !item.isPaint);
-      return { items: regularItems, paintHint, weldHint };
+      const weldHint =
+        (photoText.trim() ? aiPhotoHints.weld : null) ||
+        photoRes.weldHint ||
+        userRes.weldHint ||
+        listingRes.weldHint ||
+        null;
+
+      return { items: filtered, paintHint, weldHint };
     }
 
-    async function tryAiAnalyze(combinedText, make, model, gen, localItems) {
+    async function tryAiAnalyze(photoText, userText, listingText, make, model, gen, localItems) {
       const apiKey = getOptionalOpenRouterKey();
       if (!apiKey) return localItems;
 
+      const sections = [];
+      if (photoText.trim()) sections.push(`[ПРИОРИТЕТ 1 — ВЫВОД НЕЙРОСЕТИ ПО ФОТО]:\n${photoText.trim()}`);
+      if (userText.trim()) sections.push(`[ПРИОРИТЕТ 2 — КОММЕНТАРИЙ ПОКУПАТЕЛЯ]:\n${userText.trim()}`);
+      if (listingText.trim()) sections.push(`[ПРИОРИТЕТ 3 — ТЕКСТ ПРОДАВЦА (МОЖЕТ ПРИУКРАШИВАТЬ)]:\n${listingText.trim()}`);
+
       const prompt = [
-        'Ты опытный автоподборщик и мастер СТО в России. Выдели ТОЛЬКО реальные неисправности, повреждения и пожелания покупателя из текста объявления и комментариев.',
-        'Объединяй в одну позицию ТОЛЬКО детали одного узла, которые меняются одним комплектом при разборе (например, комплект ГРМ: ремень/цепь, натяжитель, ролики; или комплект сцепления). НЕ объединяй разные системы и мелочи в одну позицию (например, дворники и омыватель, фары и бампер, аккумулятор и генератор всегда выводи отдельными позициями).',
-        'НЕ добавляй покраску кузова и сварочные работы (они регулируются отдельными тумблерами в интерфейсе), НЕ дублируй одну и ту же проблему разными позициями и НЕ добавляй то, что уже починили.',
+        'Ты опытный автоподборщик и мастер СТО в России. Выдели ТОЛЬКО реальные неисправности и повреждения.',
+        'ПРИОРИТЕТ ИСТОЧНИКОВ: Вывод нейросети по фото (Приоритет 1) и Комментарий покупателя (Приоритет 2) ВСЕГДА важнее текста продавца (Приоритет 3). Продавцы часто врут («только косметика», «без гнили», «всё в идеале»). Если по фото или комментарию покупателя видны серьёзные дефекты, игнорируй отговорки продавца.',
+        'Объединяй в одну позицию ТОЛЬКО детали одного узла, которые меняются одним комплектом при разборе (например, комплект ГРМ или комплект сцепления). НЕ объединяй разные системы и мелочи в одну позицию (дворники и омыватель, фары и бампер, аккумулятор и генератор выводи раздельно).',
+        'НЕ добавляй покраску кузова и сварочные работы (они регулируются отдельными тумблерами в интерфейсе), НЕ дублируй одну и ту же проблему разными позициями.',
         `Автомобиль: ${make || 'не указана'} ${model || ''} ${gen || ''}.`,
-        `Текст объявления и комментарии:\n${combinedText}`,
+        sections.join('\n\n'),
         'Верни строго JSON-массив без markdown: [{"title":"Название позиции","min":5000,"max":12000,"type":"part или service","querySuffix":"короткий запрос 1-2 слова для поиска запчасти","reason":"коротко из чего сложилась цена"}]'
       ].join('\n');
 
@@ -3062,7 +3014,7 @@
       } catch (_) {}
 
       try {
-        localStorage.setItem('car_calc_state_v28', JSON.stringify({
+        localStorage.setItem('car_calc_state_v29', JSON.stringify({
           make: selectedMake,
           model: selectedModel,
           gen: el('carGen').value,
@@ -3071,6 +3023,7 @@
           listingText: el('listingText').value,
           userComment: el('userComment').value,
           aiPhotoComment: el('aiPhotoComment').value,
+          aiPhotoHints,
           paintEnabled,
           paintScope,
           paintTier,
@@ -3101,6 +3054,7 @@
 
       try {
         const raw =
+          localStorage.getItem('car_calc_state_v29') ||
           localStorage.getItem('car_calc_state_v28') ||
           localStorage.getItem('car_calc_state_v27') ||
           localStorage.getItem('car_calc_state_v26') ||
@@ -3132,6 +3086,12 @@
         if (saved.listingText !== undefined) el('listingText').value = saved.listingText;
         if (saved.userComment !== undefined) el('userComment').value = saved.userComment;
         if (saved.aiPhotoComment !== undefined) el('aiPhotoComment').value = saved.aiPhotoComment;
+        if (saved.aiPhotoHints && typeof saved.aiPhotoHints === 'object') {
+          aiPhotoHints = {
+            paint: saved.aiPhotoHints.paint || null,
+            weld: saved.aiPhotoHints.weld || null
+          };
+        }
         if (typeof saved.paintEnabled === 'boolean') paintEnabled = saved.paintEnabled;
         if (saved.paintScope === 'local' || saved.paintScope === 'full') paintScope = saved.paintScope;
         if (['budget', 'medium', 'expensive'].includes(saved.paintTier)) paintTier = saved.paintTier;
@@ -3147,24 +3107,33 @@
       const make = selectedMake;
       const model = selectedModel;
       const gen = el('carGen').value;
-      const combined = [
-        el('listingText').value,
-        el('userComment').value,
-        el('aiPhotoComment').value
-      ].filter(Boolean).join('\n').trim();
+      const photoText = el('aiPhotoComment').value || '';
+      const userText = el('userComment').value || '';
+      const listingText = el('listingText').value || '';
+
+      if (!photoText.trim()) {
+        aiPhotoHints = { paint: null, weld: null };
+      }
 
       const btn = el('calcBtn');
       btn.disabled = true;
 
-      if (!combined) {
+      if (!photoText.trim() && !userText.trim() && !listingText.trim()) {
         detectedPaintHint = null;
         detectedWeldHint = null;
         stateItems = [];
       } else {
-        const { items: localItems, paintHint, weldHint } = runLocalRules(combined, make, model, gen);
+        const { items: localItems, paintHint, weldHint } = runPrioritizedRules(
+          photoText,
+          userText,
+          listingText,
+          make,
+          model,
+          gen
+        );
         detectedPaintHint = paintHint;
         detectedWeldHint = weldHint;
-        stateItems = await tryAiAnalyze(combined, make, model, gen, localItems);
+        stateItems = await tryAiAnalyze(photoText, userText, listingText, make, model, gen, localItems);
       }
 
       syncManualWorksInItems();
@@ -3533,6 +3502,7 @@
       el('listingText').value = '';
       el('userComment').value = '';
       el('aiPhotoComment').value = '';
+      aiPhotoHints = { paint: null, weld: null };
       paintEnabled = false;
       paintScope = 'local';
       paintTier = 'medium';
