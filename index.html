@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="yandex-verification" content="5b719faa810bb69f" />
   <title>Анализатор объявлений авто с пробегом — оценка вложений и расчёт затрат</title>
-  <meta name="description" content="Анализатор объявлений авто с пробегом: вставьте ссылку или текст продавца, чтобы оценить скрытые вложения, ремонт, покраску, сварку, налог и целесообразность покупки." />
+  <meta name="description" content="Анализатор объявлений авто с пробегом: вставьте ссылку, текст или фото продавца, чтобы оценить скрытые вложения, ремонт, покраску, сварку, налог и целесообразность покупки." />
   <meta name="keywords" content="анализатор объявлений авто с пробегом, калькулятор вложений в бу авто, проверка текста объявления авто, оценка ремонта авто перед покупкой, транспортный налог расчет" />
   <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Анализатор объявлений авто с пробегом" />
-  <meta property="og:description" content="Разбор объявления по ссылке или тексту, анализ фото нейросетью, расчёт вложений на доведение до ума и «Смыслометр» покупки." />
+  <meta property="og:description" content="Разбор объявления по ссылке, фото или тексту, анализ фотографий нейросетью, расчёт вложений на доведение до ума и «Смыслометр» покупки." />
   <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/" />
 
   <script type="application/ld+json">
@@ -23,7 +23,7 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
     "inLanguage": "ru",
-    "description": "Веб-инструмент для разбора объявлений о продаже подержанных автомобилей по ссылке и тексту, анализа фотографий нейросетью, оценки затрат на ремонт и годового владения с учётом транспортного налога."
+    "description": "Веб-инструмент для разбора объявлений о продаже подержанных автомобилей по ссылке, фотографиям и тексту, анализа состояния нейросетью, оценки затрат на ремонт и годового владения с учётом транспортного налога."
   }
   </script>
 
@@ -111,7 +111,7 @@
     }
     .panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
 
-    /* Верхняя вкладка импорта объявления по ссылке */
+    /* Верхняя вкладка импорта объявления по ссылке / фото / букмарклету */
     .url-import-panel {
       border-color: rgba(56, 189, 248, 0.45);
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.98) 0%, rgba(22, 32, 50, 0.98) 100%);
@@ -170,6 +170,58 @@
       padding: 10px 18px;
       white-space: nowrap;
     }
+
+    .bypass-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .bypass-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex: 1;
+      min-width: 220px;
+    }
+    .bypass-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+    }
+    .bookmarklet-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .btn-upload-photos {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
     .ai-settings-drawer {
       display: none;
       margin-top: 12px;
@@ -213,6 +265,7 @@
       display: none;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
       margin-top: 10px;
     }
     .fetched-thumbs.visible {
@@ -635,15 +688,15 @@
     <div class="main-column">
       <header>
         <h1>Анализатор объявлений авто с пробегом</h1>
-        <p class="subtitle">Вставь ссылку на объявление или заполни данные вручную — нейросеть изучит описание и фотографии, напишет комментарий и прикинет бюджет.</p>
+        <p class="subtitle">Вставь ссылку на объявление, перекинь его кнопкой с открытой вкладки или закинь скриншоты — нейросеть изучит описание и фото и прикинет бюджет.</p>
       </header>
 
       <div class="stack-panels">
-        <!-- Верхняя вкладка импорта объявления по ссылке -->
-        <section class="panel url-import-panel" aria-label="Загрузка объявления по ссылке">
+        <!-- Верхняя вкладка импорта объявления по ссылке / букмарклету / фото -->
+        <section class="panel url-import-panel" aria-label="Загрузка объявления по ссылке или фото">
           <div class="url-panel-head">
             <h2>
-              <span>Ссылка на объявление</span>
+              <span>Импорт объявления</span>
               <span class="source-badges">
                 <span class="source-badge">Avito</span>
                 <span class="source-badge">Drom</span>
@@ -655,13 +708,25 @@
 
           <div class="url-input-row">
             <input id="listingUrlInput" type="url" autocomplete="off" placeholder="https://www.avito.ru/... или https://auto.drom.ru/... или https://auto.ru/..." />
-            <button type="button" class="btn-fetch-url" id="fetchUrlBtn">Загрузить и разобрать</button>
+            <button type="button" class="btn-fetch-url" id="fetchUrlBtn">Загрузить по ссылке</button>
           </div>
 
-          <div class="ai-settings-drawer" id="aiSettingsDrawer">
+          <div class="bypass-bar">
+            <div class="bypass-hint">
+              Если сайт режет ссылку капчей: перетащи кнопку <b>«В анализатор»</b> на панель закладок браузера и жми её прямо на открытой странице Avito / Drom / Авто.ру — или вставь фото через <b>Ctrl+V</b>.
+            </div>
+            <div class="bypass-actions">
+              <a class="bookmarklet-btn" id="bookmarkletLink" href="#" title="Перетащи эту кнопку на панель закладок браузера">📌 В анализатор</a>
+              <button type="button" class="btn-upload-photos" id="uploadPhotosBtn">📷 Фото / Ctrl+V</button>
+              <button type="button" class="btn-upload-photos" id="analyzeAttachedPhotosBtn" style="display: none; border-color: var(--accent); color: var(--accent);">Разобрать фото AI</button>
+              <input id="photoFilesInput" type="file" accept="image/*" multiple style="display: none;" />
+            </div>
+          </div>
+
+          <div class="ai-settings-drawer open" id="aiSettingsDrawer">
             <div class="row-2" style="margin-bottom: 0;">
               <div class="field" style="margin-bottom: 0;">
-                <label for="openrouterKeyInput">OpenRouter API Key (хранится только в твоём браузере)</label>
+                <label for="openrouterKeyInput">OpenRouter API Key (обязателен для анализа фото)</label>
                 <input id="openrouterKeyInput" type="password" autocomplete="off" placeholder="sk-or-v1-..." />
               </div>
               <div class="field" style="margin-bottom: 0;">
@@ -669,7 +734,7 @@
                 <input id="openrouterModelInput" type="text" value="google/gemini-2.5-flash" />
               </div>
             </div>
-            <div class="note" style="margin-top: 8px;">Если ключ указан, нейросеть посмотрит до 6 фотографий из объявления, сама заполнит авто, цену, описание и напишет свой комментарий по состоянию кузова и салона.</div>
+            <div class="note" style="margin-top: 8px;">Ключ сохраняется только локально в твоём браузере. Без ключа фото не анализируются, работает только базовый текстовый парсер.</div>
           </div>
 
           <div class="url-status" id="urlStatusBox"></div>
@@ -891,7 +956,7 @@
 
       <footer class="seo-footer">
         <h2>Как работает анализатор объявлений авто с пробегом</h2>
-        <p>Инструмент разбирает объявление по ссылке (Avito, Drom, Авто.ру) или по вставленному вручную тексту, с помощью Vision-нейросети оценивает прикреплённые фотографии кузова и салона, находит упоминания неисправностей и рассчитывает ориентировочную вилку затрат с учётом сегмента автомобиля и региона поиска.</p>
+        <p>Инструмент разбирает объявление по ссылке, через закладку-импортёр с открытой страницы (Avito, Drom, Авто.ру) или по загруженным фотографиям и тексту, с помощью Vision-нейросети оценивает состояние кузова и салона, находит упоминания неисправностей и рассчитывает ориентировочную вилку затрат.</p>
         <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
       </footer>
     </div>
@@ -1176,7 +1241,6 @@
       expensive: { min: 65000, max: 140000, label: 'дорогой сервис / сложная сварка' }
     };
 
-    /* Ставки транспортного налога по л.с. (2026 год: Москва и МО по региональным ставкам, остальные — базовая ставка НК РФ) */
     function getTaxRatePerHp(hp, regionStr) {
       const nHp = Math.max(0, Number(hp) || 0);
       if (nHp <= 0) return { rate: 0, note: 'мощность не указана' };
@@ -1215,21 +1279,22 @@
     let activeDropdownType = null;
     let activeHighlightIndex = -1;
     let stateItems = [];
+    let attachedImages = []; // URL или data:image/... base64
 
     let paintEnabled = false;
-    let paintScope = 'local'; // 'local' | 'full'
-    let paintTier = 'medium'; // 'budget' | 'medium' | 'expensive'
-    let detectedPaintHint = null; // { scope: 'local' | 'full', phrase: string } | null
+    let paintScope = 'local';
+    let paintTier = 'medium';
+    let detectedPaintHint = null;
 
     let weldEnabled = false;
-    let weldTier = 'medium'; // 'budget' | 'medium' | 'expensive'
-    let detectedWeldHint = null; // { phrase: string } | null
+    let weldTier = 'medium';
+    let detectedWeldHint = null;
 
     let includeOwnership = false;
 
     const el = (id) => document.getElementById(id);
 
-    /* ==================== ЗАГРУЗКА ОБЪЯВЛЕНИЯ ПО ССЫЛКЕ + VISION AI ==================== */
+    /* ==================== БУКМАРКЛЕТ + ЗАГРУЗКА ПО ССЫЛКЕ + ВСТАВКА ФОТО + VISION AI ==================== */
     const MAKE_ALIASES = {
       'ваз': 'LADA (ВАЗ)',
       'lada': 'LADA (ВАЗ)',
@@ -1273,6 +1338,41 @@
       'лисян': 'LiXiang'
     };
 
+    function initBookmarkletHref() {
+      const targetPage = window.location.href.split('#')[0];
+      const fn = `
+        (function(){
+          try {
+            var imgs = Array.from(document.querySelectorAll('img'))
+              .filter(function(i){
+                var s = i.currentSrc || i.src || '';
+                if (!/^https?:\\/\\//i.test(s)) return false;
+                if (/\\.(svg|gif|ico)(\\?|$)/i.test(s)) return false;
+                if (/(logo|icon|avatar|favicon|banner|badge|sprite|pixel)/i.test(s)) return false;
+                var w = Math.max(i.naturalWidth || 0, i.width || 0);
+                var h = Math.max(i.naturalHeight || 0, i.height || 0);
+                return w >= 240 && h >= 160;
+              })
+              .map(function(i){ return i.currentSrc || i.src; });
+            var uniqImgs = Array.from(new Set(imgs)).slice(0, 6);
+            var h1 = (document.querySelector('h1') && document.querySelector('h1').innerText) || document.title || '';
+            var rawText = (document.body && document.body.innerText) || '';
+            var cleanText = (h1 + '\\n' + rawText).replace(/\\n{3,}/g, '\\n\\n').slice(0, 3200);
+            var payload = {
+              url: location.href,
+              text: cleanText,
+              images: uniqImgs
+            };
+            var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            window.open(${JSON.stringify(targetPage)} + '#import=' + encoded, '_blank');
+          } catch (e) {
+            alert('Не удалось собрать данные со страницы: ' + e.message);
+          }
+        })();
+      `.replace(/\s+/g, ' ').trim();
+      el('bookmarkletLink').href = 'javascript:' + encodeURIComponent(fn);
+    }
+
     function setUrlStatus(text, type = 'loading') {
       const box = el('urlStatusBox');
       if (!text) {
@@ -1285,22 +1385,99 @@
     }
 
     function renderFetchedThumbs(urls) {
+      attachedImages = Array.isArray(urls) ? urls.slice(0, 6) : [];
       const box = el('fetchedThumbsBox');
+      const analyzeBtn = el('analyzeAttachedPhotosBtn');
       box.innerHTML = '';
-      if (!urls || urls.length === 0) {
+
+      if (attachedImages.length === 0) {
         box.classList.remove('visible');
+        analyzeBtn.style.display = 'none';
         return;
       }
-      urls.slice(0, 6).forEach((u) => {
+
+      attachedImages.forEach((u) => {
         const img = document.createElement('img');
         img.src = u;
         img.alt = 'Фото авто из объявления';
         img.loading = 'lazy';
-        img.referrerPolicy = 'no-referrer';
+        if (!u.startsWith('data:')) {
+          img.referrerPolicy = 'no-referrer';
+        }
         img.onerror = () => img.remove();
         box.appendChild(img);
       });
+
       box.classList.add('visible');
+      analyzeBtn.style.display = 'inline-block';
+    }
+
+    function fileToCompressedDataUrl(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxSide = 1100;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) {
+                h = Math.round((h * maxSide) / w);
+                w = maxSide;
+              } else {
+                w = Math.round((w * maxSide) / h);
+                h = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addPhotoFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f && f.type && f.type.startsWith('image/'));
+      if (files.length === 0) return;
+
+      setUrlStatus('Обрабатываем прикреплённые фотографии...', 'loading');
+      const newUrls = [];
+      for (const f of files.slice(0, 6)) {
+        const dataUrl = await fileToCompressedDataUrl(f);
+        if (dataUrl) newUrls.push(dataUrl);
+      }
+      const merged = [...attachedImages, ...newUrls].slice(0, 6);
+      renderFetchedThumbs(merged);
+
+      if (getActiveAiKey()) {
+        await runImportedDataAnalysis(
+          el('listingText').value || '',
+          merged,
+          el('listingUrlInput').value || 'Загруженные фотографии',
+          'Фотографии'
+        );
+      } else {
+        setUrlStatus(
+          `Прикреплено фото: ${merged.length}. Теперь вставь ключ OpenRouter в поле выше и нажми «Разобрать фото AI».`,
+          'warn'
+        );
+      }
+    }
+
+    function fetchWithTimeout(url, options = {}, timeoutMs = 7500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal })
+        .finally(() => clearTimeout(timer));
     }
 
     function isCaptchaOrBlockPage(rawText) {
@@ -1317,7 +1494,8 @@
         'attention required! | cloudflare',
         'err_too_many_requests',
         '403 forbidden',
-        'подозрительная активность'
+        'подозрительная активность',
+        'доска объявлений и автоновости'
       ];
       return rawText.trim().length < 280 || blockSignals.some((s) => sample.includes(s));
     }
@@ -1383,13 +1561,14 @@
     }
 
     async function fetchListingPageData(targetUrl) {
-      // 1. Попытка через Jina Reader (рендерит JS и возвращает Markdown + фото)
+      const cleanUrl = targetUrl.split('#')[0].trim();
+
+      // 1. Jina Reader (таймаут 8 сек)
       try {
-        setUrlStatus('Пробуем загрузить страницу объявления через Jina Reader...', 'loading');
-        const jinaUrl = `https://r.jina.ai/${targetUrl}`;
-        const resp = await fetch(jinaUrl, {
+        setUrlStatus('Пробуем загрузить страницу через Jina Reader (до 8 сек)...', 'loading');
+        const resp = await fetchWithTimeout(`https://r.jina.ai/${cleanUrl}`, {
           headers: { 'X-Return-Format': 'markdown' }
-        });
+        }, 8000);
         if (resp.ok) {
           const md = await resp.text();
           if (!isCaptchaOrBlockPage(md)) {
@@ -1402,15 +1581,13 @@
         }
       } catch (_) {}
 
-      // 2. Резервная попытка через AllOrigins CORS Proxy
+      // 2. AllOrigins Proxy (таймаут 7 сек)
       try {
-        setUrlStatus('Jina не отдала страницу, пробуем резервный прокси #1...', 'loading');
-        const proxy1 = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
-        const resp = await fetch(proxy1);
+        setUrlStatus('Jina не отдала страницу, пробуем прокси #1 (до 7 сек)...', 'loading');
+        const resp = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(cleanUrl)}`, {}, 7000);
         if (resp.ok) {
           const data = await resp.json();
-          const html = data?.contents || '';
-          const parsed = extractFromRawHtml(html);
+          const parsed = extractFromRawHtml(data?.contents || '');
           if (!isCaptchaOrBlockPage(parsed.text)) {
             return {
               source: 'AllOrigins Proxy',
@@ -1421,11 +1598,10 @@
         }
       } catch (_) {}
 
-      // 3. Резервная попытка через CorsProxy.io
+      // 3. CorsProxy.io (таймаут 7 сек)
       try {
-        setUrlStatus('Пробуем резервный прокси #2...', 'loading');
-        const proxy2 = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
-        const resp = await fetch(proxy2);
+        setUrlStatus('Прокси #1 заблокирован, пробуем прокси #2 (до 7 сек)...', 'loading');
+        const resp = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(cleanUrl)}`, {}, 7000);
         if (resp.ok) {
           const html = await resp.text();
           const parsed = extractFromRawHtml(html);
@@ -1535,10 +1711,10 @@
       const catalogMakesSample = getAllMakes().slice(0, 90).join(', ');
 
       const systemPrompt = [
-        'Ты опытный российский автоподборщик и диагност. Тебе передали сырой текст страницы объявления (Avito / Drom / Авто.ру) и фотографии автомобиля из этого объявления.',
+        'Ты опытный российский автоподборщик и диагност. Тебе передали текст страницы объявления (Avito / Drom / Авто.ру) и/или фотографии автомобиля.',
         'Твоя задача:',
-        '1. Извлечь марку, модель, поколение (если видно/указано), город/область РФ, цену автомобиля в рублях (числом), мощность в л.с. (числом, если указана).',
-        '2. Вычистить из текста страницы только реальное описание продавца и характеристики состояния авто (без меню сайта, футера и рекламы).',
+        '1. Извлечь или определить по фото марку, модель, поколение (если видно/указано), город/область РФ, цену автомобиля в рублях (числом), мощность в л.с. (числом, если указана).',
+        '2. Вычистить из текста страницы только реальное описание продавца и характеристики состояния авто (без меню сайта, футера и рекламы). Если текста не было, оставь пустую строку.',
         '3. Внимательно изучить приложенные фотографии автомобиля и написать от первого лица живой, честный, практичный комментарий автоподборщика (поле visualComment): что видно по кузову, зазорам, окрасу, рыжикам/ржавчине, фарам, бамперам, колёсам, салону и общему состоянию на фото, а также на что обратить внимание при осмотре.',
         '4. Определить, нужен ли судя по фото и тексту окрас кузова (suggestPaint: true/false, paintScope: "local" или "full") и сварочные работы по гнили/порогам/аркам (suggestWeld: true/false).',
         `Доступные марки в справочнике: ${catalogMakesSample}.`,
@@ -1549,7 +1725,7 @@
       const userContent = [
         {
           type: 'text',
-          text: `Ссылка на объявление: ${sourceUrl}\n\nТекст со страницы объявления:\n${pageText.slice(0, 10000)}`
+          text: `Источник: ${sourceUrl}\n\nТекст со страницы объявления:\n${(pageText || 'Текст не передан, определи всё возможное по фотографиям.').slice(0, 10000)}`
         }
       ];
 
@@ -1590,6 +1766,84 @@
       return JSON.parse(jsonMatch[0]);
     }
 
+    async function runImportedDataAnalysis(rawText, images, sourceUrl, sourceLabel) {
+      renderFetchedThumbs(images);
+      const apiKey = getActiveAiKey();
+
+      if (!apiKey) {
+        const matchedCar = matchCatalogMakeAndModel('', '', '', rawText);
+        const matchedReg = matchRegionFromText('', rawText);
+        const foundPrice = extractFallbackPriceFromText(rawText);
+
+        if (matchedCar.make) applyMakeSelection(matchedCar.make, matchedCar.model, matchedCar.gen);
+        if (matchedReg) applyRegionSelection(matchedReg);
+        if (foundPrice > 0) el('carPrice').value = foundPrice.toLocaleString('ru-RU');
+        if (rawText) el('listingText').value = rawText.slice(0, 3500);
+
+        el('userComment').value = `Импортировано (${sourceLabel}), фото: ${images.length}. Чтобы нейросеть посмотрела фотографии и написала свой комментарий, вставь ключ OpenRouter в поле выше.`;
+        refreshAllTextareas();
+        await handleCalculate();
+
+        setUrlStatus(
+          `Данные получены (${sourceLabel}, фото: ${images.length}), но ключ OpenRouter не указан — сработал только базовый текстовый парсер.`,
+          'warn'
+        );
+        return;
+      }
+
+      setUrlStatus(
+        `Данные получены (${sourceLabel}, фото: ${images.length}). Vision-нейросеть изучает фотографии и описание...`,
+        'loading'
+      );
+
+      const aiData = await analyzeListingWithVisionAi(rawText, images, sourceUrl);
+      if (aiData) {
+        const matchedCar = matchCatalogMakeAndModel(aiData.make, aiData.model, aiData.generation, rawText);
+        if (matchedCar.make) applyMakeSelection(matchedCar.make, matchedCar.model, matchedCar.gen);
+
+        const matchedReg = matchRegionFromText(aiData.region, rawText);
+        if (matchedReg) applyRegionSelection(matchedReg);
+
+        const priceNum = Number(aiData.price) || extractFallbackPriceFromText(rawText);
+        if (priceNum > 0) el('carPrice').value = Math.round(priceNum).toLocaleString('ru-RU');
+
+        const hpNum = Number(aiData.hp);
+        if (hpNum > 20 && hpNum < 2000) el('specHp').value = Math.round(hpNum);
+
+        if (aiData.cleanDescription) {
+          el('listingText').value = String(aiData.cleanDescription).trim();
+        } else if (rawText) {
+          el('listingText').value = rawText.slice(0, 3000);
+        }
+
+        if (aiData.visualComment) {
+          el('userComment').value = String(aiData.visualComment).trim();
+        }
+
+        refreshAllTextareas();
+        await handleCalculate();
+
+        if (aiData.suggestPaint && !paintEnabled) {
+          detectedPaintHint = {
+            scope: aiData.paintScope === 'full' ? 'full' : 'local',
+            phrase: 'выявлено нейросетью по фото/тексту объявления'
+          };
+          refreshPaintUI();
+        }
+        if (aiData.suggestWeld && !weldEnabled) {
+          detectedWeldHint = {
+            phrase: 'выявлено нейросетью по фото/тексту объявления'
+          };
+          refreshWeldUI();
+        }
+
+        setUrlStatus(
+          `Готово! Источник: ${sourceLabel}, проанализировано фото: ${Math.min(6, images.length)}, поля заполнены и вложения посчитаны.`,
+          'ok'
+        );
+      }
+    }
+
     async function handleImportFromUrl() {
       const rawUrl = (el('listingUrlInput').value || '').trim();
       if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
@@ -1603,110 +1857,42 @@
 
       try {
         const fetched = await fetchListingPageData(rawUrl);
-        renderFetchedThumbs(fetched.images);
-
-        const apiKey = getActiveAiKey();
-        if (!apiKey) {
-          // Базовый локальный разбор без AI-ключа
-          const matchedCar = matchCatalogMakeAndModel('', '', '', fetched.text);
-          const matchedReg = matchRegionFromText('', fetched.text);
-          const foundPrice = extractFallbackPriceFromText(fetched.text);
-
-          if (matchedCar.make) {
-            applyMakeSelection(matchedCar.make, matchedCar.model, matchedCar.gen);
-          }
-          if (matchedReg) {
-            applyRegionSelection(matchedReg);
-          }
-          if (foundPrice > 0) {
-            el('carPrice').value = foundPrice.toLocaleString('ru-RU');
-          }
-
-          el('listingText').value = fetched.text.slice(0, 3500);
-          el('userComment').value = `Загружено по ссылке (${fetched.source}), найдено фото: ${fetched.images.length}. Чтобы нейросеть сама просмотрела фото и написала комментарий, добавь ключ OpenRouter в настройках выше.`;
-          refreshAllTextareas();
-          await handleCalculate();
-
-          setUrlStatus(
-            `Страница загружена (${fetched.source}, фото: ${fetched.images.length}), данные подставлены базовым парсером. Укажи ключ OpenRouter в «Ключ и модель AI ⚙», чтобы нейросеть сама проанализировала фотографии.`,
-            'warn'
-          );
-          return;
-        }
-
-        setUrlStatus(
-          `Страница получена (${fetched.source}, фото: ${fetched.images.length}). Отправляем текст и фотографии в Vision-нейросеть...`,
-          'loading'
-        );
-
-        const aiData = await analyzeListingWithVisionAi(fetched.text, fetched.images, rawUrl);
-        if (aiData) {
-          const matchedCar = matchCatalogMakeAndModel(aiData.make, aiData.model, aiData.generation, fetched.text);
-          if (matchedCar.make) {
-            applyMakeSelection(matchedCar.make, matchedCar.model, matchedCar.gen);
-          }
-
-          const matchedReg = matchRegionFromText(aiData.region, fetched.text);
-          if (matchedReg) {
-            applyRegionSelection(matchedReg);
-          }
-
-          const priceNum = Number(aiData.price) || extractFallbackPriceFromText(fetched.text);
-          if (priceNum > 0) {
-            el('carPrice').value = Math.round(priceNum).toLocaleString('ru-RU');
-          }
-
-          const hpNum = Number(aiData.hp);
-          if (hpNum > 20 && hpNum < 2000) {
-            el('specHp').value = Math.round(hpNum);
-          }
-
-          if (aiData.cleanDescription) {
-            el('listingText').value = String(aiData.cleanDescription).trim();
-          } else {
-            el('listingText').value = fetched.text.slice(0, 3000);
-          }
-
-          if (aiData.visualComment) {
-            el('userComment').value = String(aiData.visualComment).trim();
-          }
-
-          refreshAllTextareas();
-          await handleCalculate();
-
-          if (aiData.suggestPaint && !paintEnabled) {
-            detectedPaintHint = {
-              scope: aiData.paintScope === 'full' ? 'full' : 'local',
-              phrase: 'выявлено нейросетью по фото/тексту объявления'
-            };
-            refreshPaintUI();
-          }
-          if (aiData.suggestWeld && !weldEnabled) {
-            detectedWeldHint = {
-              phrase: 'выявлено нейросетью по фото/тексту объявления'
-            };
-            refreshWeldUI();
-          }
-
-          setUrlStatus(
-            `Готово! Объявление разобрано (${fetched.source}), проанализировано фото: ${Math.min(6, fetched.images.length)}, поля заполнены и вложения посчитаны.`,
-            'ok'
-          );
-        }
+        await runImportedDataAnalysis(fetched.text, fetched.images, rawUrl, fetched.source);
       } catch (err) {
         if (err && err.message === 'CAPTCHA_OR_BLOCKED') {
           setUrlStatus(
-            'Площадка заблокировала автоматический запрос или показала капчу (чаще всего так делает Avito / Авто.ру без серверного прокси). Попробуй ссылку с Drom или вставь текст объявления вручную ниже.',
+            'Площадка заблокировала прямой запрос (антибот / капча Avito, Drom или Авто.ру). Перетащи кнопку «📌 В анализатор» на панель закладок браузера, открой объявление в соседней вкладке и нажми эту закладку — или вставь фото через Ctrl+V.',
             'err'
           );
         } else {
           setUrlStatus(
-            `Не удалось завершить разбор по ссылке: ${err?.message || 'ошибка сети'}. Попробуй ещё раз или вставь текст вручную.`,
+            `Ошибка разбора: ${err?.message || 'сбой сети'}. Попробуй закладку «📌 В анализатор» или вставку фото через Ctrl+V.`,
             'err'
           );
         }
       } finally {
         btn.disabled = false;
+      }
+    }
+
+    async function checkIncomingBookmarkletHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#import=')) return;
+      try {
+        const encoded = hash.slice('#import='.length);
+        const jsonStr = decodeURIComponent(escape(atob(encoded)));
+        const payload = JSON.parse(jsonStr);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+
+        if (payload.url) el('listingUrlInput').value = payload.url;
+        await runImportedDataAnalysis(
+          payload.text || '',
+          Array.isArray(payload.images) ? payload.images : [],
+          payload.url || 'Закладка браузера',
+          'Закладка с открытой вкладки'
+        );
+      } catch (e) {
+        setUrlStatus('Не удалось прочитать данные из закладки: ' + (e?.message || 'ошибка формата'), 'err');
       }
     }
 
@@ -2217,7 +2403,7 @@
       for (let i = 1; i <= m; i++) {
         for (let j = 1; j <= n; j++) {
           const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i - 1][j - 1] + cost);
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
           if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
             dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
           }
@@ -2777,7 +2963,7 @@
       listEl.innerHTML = '';
 
       if (stateItems.length === 0) {
-        listEl.innerHTML = '<p class="note">Дефектов или требуемых вложений пока не найдено — вставь ссылку сверху или описание объявления ниже и нажми «Рассчитать вложения».</p>';
+        listEl.innerHTML = '<p class="note">Дефектов или требуемых вложений пока не найдено — импортируй объявление сверху или вставь описание ниже и нажми «Рассчитать вложения».</p>';
         return;
       }
 
@@ -2889,7 +3075,12 @@
         const aiRaw = localStorage.getItem('car_calc_ai_prefs');
         if (aiRaw) {
           const aiSaved = JSON.parse(aiRaw);
-          if (aiSaved.apiKey !== undefined) el('openrouterKeyInput').value = aiSaved.apiKey;
+          if (aiSaved.apiKey !== undefined) {
+            el('openrouterKeyInput').value = aiSaved.apiKey;
+            if (aiSaved.apiKey.trim()) {
+              el('aiSettingsDrawer').classList.remove('open');
+            }
+          }
           if (aiSaved.model) el('openrouterModelInput').value = aiSaved.model;
         }
       } catch (_) {}
@@ -2979,6 +3170,49 @@
       }
     });
     el('fetchUrlBtn').addEventListener('click', handleImportFromUrl);
+
+    el('bookmarkletLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      setUrlStatus(
+        'Не нажимай эту кнопку здесь — зажми её мышкой и перетащи вверх на панель закладок браузера (Ctrl+Shift+B). Потом открой любое объявление на Avito, Drom или Авто.ру и кликни по этой закладке.',
+        'warn'
+      );
+    });
+
+    el('uploadPhotosBtn').addEventListener('click', () => {
+      el('photoFilesInput').click();
+    });
+
+    el('photoFilesInput').addEventListener('change', (e) => {
+      addPhotoFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    el('analyzeAttachedPhotosBtn').addEventListener('click', async () => {
+      if (attachedImages.length === 0) return;
+      await runImportedDataAnalysis(
+        el('listingText').value || '',
+        attachedImages,
+        el('listingUrlInput').value || 'Прикреплённые фото',
+        'Прикреплённые фото'
+      );
+    });
+
+    document.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const imageFiles = [];
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) imageFiles.push(f);
+        }
+      }
+      if (imageFiles.length > 0) {
+        e.preventDefault();
+        addPhotoFiles(imageFiles);
+      }
+    });
 
     el('includeOwnershipToggle').addEventListener('change', (e) => {
       includeOwnership = Boolean(e.target.checked);
@@ -3336,6 +3570,7 @@
       render();
     });
 
+    initBookmarkletHref();
     loadState();
     syncManualWorksInItems();
     refreshPaintUI();
@@ -3345,6 +3580,7 @@
     updateMarketPriceLink();
     refreshAllTextareas();
     render();
+    checkIncomingBookmarkletHash();
   </script>
 </body>
 </html>
