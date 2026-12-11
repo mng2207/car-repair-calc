@@ -3,27 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="yandex-verification" content="5b719faa810bb69f" />
-  <title>Анализатор объявлений авто с пробегом — оценка вложений и расчёт затрат</title>
-  <meta name="description" content="Анализатор объявлений авто с пробегом: вставьте фото или текст продавца, чтобы оценить скрытые вложения, ремонт, покраску, сварку, налог и целесообразность покупки." />
-  <meta name="keywords" content="анализатор объявлений авто с пробегом, калькулятор вложений в бу авто, проверка текста объявления авто, оценка ремонта авто перед покупкой, транспортный налог расчет" />
+
+  <title>Анализатор объявлений авто с пробегом — оценка вложений, ремонта по фото и налога</title>
+  <meta name="description" content="Бесплатный онлайн-анализатор объявлений б/у авто: загрузите фото или текст продавца, чтобы оценить скрытые вложения, покраску, сварку, расход, транспортный налог и выгоду покупки." />
   <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/" />
 
+  <!-- Open Graph / соцсети -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Анализатор объявлений авто с пробегом" />
-  <meta property="og:description" content="Разбор объявления по фотографиям и тексту, расчёт вложений на доведение до ума и «Смыслометр» покупки." />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Анализатор объявлений авто с пробегом" />
+  <meta property="og:title" content="Анализатор объявлений авто с пробегом — расчёт вложений и ремонта" />
+  <meta property="og:description" content="Разбор объявления по фотографиям и тексту, расчёт затрат на доведение до ума, годовое владение и «Смыслометр» целесообразности покупки." />
   <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Анализатор объявлений авто с пробегом" />
+  <meta name="twitter:description" content="Оценка скрытых вложений в б/у автомобиль по фото и описанию продавца." />
 
+  <!-- Структурированные данные для Google и Яндекса -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Анализатор объявлений авто с пробегом",
-    "url": "https://mng2207.github.io/car-repair-calc/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "inLanguage": "ru",
-    "description": "Веб-инструмент для разбора объявлений о продаже подержанных автомобилей по фотографиям и тексту, оценки затрат на ремонт и годового владения с учётом транспортного налога."
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Анализатор объявлений авто с пробегом",
+        "url": "https://mng2207.github.io/car-repair-calc/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "ru",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        },
+        "description": "Веб-инструмент для разбора объявлений о продаже подержанных автомобилей по фотографиям и тексту, оценки затрат на ремонт, покраску, сварку и годового владения с учётом регионального транспортного налога."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как рассчитываются вложения в подержанный автомобиль?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Система анализирует фотографии кузова и салона, заметки покупателя и текст объявления продавца, определяет неисправности по узлам и подбирает вилку цен на запчасти и работы с учётом класса автомобиля."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что важнее при анализе — фотографии или описание продавца?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Приоритет всегда отдаётся визуальному разбору фотографий и личным заметкам покупателя, так как продавцы нередко занижают масштаб коррозии, дефектов ЛКП и технических проблем."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как работает «Смыслометр покупки»?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Смыслометр сравнивает среднюю сумму предстоящих вложений с рыночной ценой автомобиля: до 10% от цены авто — вариант стоит рассмотреть, от 10% до 35% — спорный вариант с торгом, выше 35% — вложения экономически невыгодны."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -50,7 +98,7 @@
       padding: 16px;
     }
 
-    /* Трёхколоночная сетка: боковая реклама слева + широкий центр + боковая реклама справа */
+    /* Трёхколоночная сетка: боковые колонки скрыты, пока не добавлен реальный рекламный код */
     .page-layout {
       max-width: 1200px;
       margin: 0 auto;
@@ -60,25 +108,23 @@
       align-items: start;
       gap: 24px;
     }
+    .page-layout.no-ads {
+      grid-template-columns: minmax(0, 860px);
+    }
     .ad-rail {
       position: sticky;
       top: 16px;
       width: 160px;
     }
+    .ad-rail:empty,
+    .ad-slot:empty {
+      display: none;
+    }
     .ad-slot {
       width: 160px;
       min-height: 600px;
-      border: 1px dashed rgba(51, 65, 85, 0.75);
       border-radius: 12px;
-      background: rgba(11, 18, 32, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px;
-      color: rgba(148, 163, 184, 0.45);
-      font-size: 0.75rem;
-      line-height: 1.4;
+      overflow: hidden;
     }
     .main-column {
       width: 100%;
@@ -115,11 +161,11 @@
     .info-top-panel {
       padding: 16px 20px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
     .info-top-panel h2 {
       margin: 0 0 8px;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       color: var(--text);
     }
     .info-top-panel p {
@@ -742,19 +788,44 @@
       .custom-add { grid-template-columns: 1fr 1fr; }
       .custom-add input:first-child, .custom-add button { grid-column: 1 / -1; }
     }
+
+    /* Информационный FAQ-блок для пользователей и поисковой индексации */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="page-layout">
-    <!-- Место для левого рекламного блока (160x600) -->
-    <aside class="ad-rail" id="ad-left-rail" aria-label="Рекламный блок слева">
-      <div class="ad-slot" id="ad-slot-left">
-        <span>Рекламный блок<br>160×600</span>
-      </div>
-    </aside>
+  <div class="page-layout no-ads" id="pageLayout">
+    <!-- Левая колонка: активируется при вставке рекламного кода -->
+    <aside class="ad-rail" id="ad-left-rail" aria-label="Рекламный блок слева"></aside>
 
     <!-- Центральная колонка сайта -->
-    <div class="main-column">
+    <main class="main-column">
       <header>
         <h1>Анализатор объявлений авто с пробегом</h1>
         <p class="subtitle">Вставь фотографии через Ctrl+V или перетащи файлы, добавь текст объявления — система оценит состояние по фото и прикинет бюджет.</p>
@@ -765,7 +836,7 @@
         <section class="panel info-top-panel" aria-label="Как работает анализатор объявлений авто с пробегом">
           <h2>Как работает анализатор объявлений авто с пробегом</h2>
           <p>Инструмент разбирает фотографии автомобиля и текст объявления продавца, определяет состояние кузова и салона, находит упоминания неисправностей и рассчитывает ориентировочную вилку затрат на запчасти и работу.</p>
-          <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с.), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
+          <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с. и региону РФ), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
         </section>
 
         <!-- Окно загрузки, просмотра и удаления фотографий -->
@@ -822,7 +893,7 @@
             <div class="field">
               <label for="carMake">Марка</label>
               <div class="combo-wrap" id="makeCombo">
-                <input id="carMake" type="text" autocomplete="off" placeholder="" />
+                <input id="carMake" type="text" autocomplete="off" placeholder="Например: LADA, Kia, Toyota" />
                 <button type="button" class="combo-clear" id="clearMakeBtn" title="Очистить марку">×</button>
                 <div class="combo-list" id="carMakeList"></div>
               </div>
@@ -830,7 +901,7 @@
             <div class="field">
               <label for="carModel">Модель</label>
               <div class="combo-wrap" id="modelCombo">
-                <input id="carModel" type="text" autocomplete="off" placeholder="" disabled />
+                <input id="carModel" type="text" autocomplete="off" placeholder="Сначала выбери марку" disabled />
                 <button type="button" class="combo-clear" id="clearModelBtn" title="Очистить модель">×</button>
                 <div class="combo-list" id="carModelList"></div>
               </div>
@@ -855,21 +926,21 @@
                 <label for="carPrice">Цена авто, ₽</label>
                 <a class="market-hint-link" id="marketPriceLink" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="noopener noreferrer">Цены на Авито ↗</a>
               </div>
-              <input id="carPrice" type="text" inputmode="numeric" placeholder="" />
+              <input id="carPrice" type="text" inputmode="numeric" placeholder="Например: 650 000" />
             </div>
           </div>
 
           <div class="field">
             <label for="listingText">Текст объявления</label>
-            <textarea id="listingText" placeholder=""></textarea>
+            <textarea id="listingText" placeholder="Вставь сюда описание от продавца с Авито, Дрома или Авто.ру"></textarea>
           </div>
           <div class="field">
             <label for="userComment">Твой комментарий</label>
-            <textarea id="userComment" placeholder=""></textarea>
+            <textarea id="userComment" placeholder="Что заметил сам при звонке или осмотре (имеет приоритет над текстом продавца)"></textarea>
           </div>
           <div class="field">
             <label for="aiPhotoComment">Вывод нейросети по фото</label>
-            <textarea id="aiPhotoComment" placeholder=""></textarea>
+            <textarea id="aiPhotoComment" placeholder="Заполняется автоматически после нажатия «Разобрать фото» или вручную"></textarea>
           </div>
 
           <!-- Тумблер покраски -->
@@ -1031,18 +1102,37 @@
             <button class="btn-secondary" id="addCustomBtn" type="button">+ Добавить</button>
           </div>
         </section>
-      </div>
-    </div>
 
-    <!-- Место для правого рекламного блока (160x600) -->
-    <aside class="ad-rail" id="ad-right-rail" aria-label="Рекламный блок справа">
-      <div class="ad-slot" id="ad-slot-right">
-        <span>Рекламный блок<br>160×600</span>
+        <!-- Справочный блок для пользователей и индексации -->
+        <section class="panel" aria-label="Частые вопросы по проверке авто перед покупкой">
+          <h2>Частые вопросы по расчёту вложений в б/у авто</h2>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3>Как рассчитываются вложения в подержанный автомобиль?</h3>
+              <p>Калькулятор объединяет визуальный осмотр фотографий, личные заметки покупателя и текст объявления. По найденным неисправностям формируется список запчастей и работ с ориентировочной ценой под сегмент выбранной марки и быстрыми ссылками на Авито, Дром Базу и Яндекс Услуги.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Почему фотографии важнее описания продавца?</h3>
+              <p>В объявлениях часто встречаются формулировки «без гнили» или «мелкая косметика», даже когда на порогах, арках и низах дверей видна сквозная коррозия или разнотон. Приоритет анализа отдан фотографиям и комментарию покупателя.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Как считается транспортный налог и стоимость года владения?</h3>
+              <p>При выборе марки и модели автоматически подставляются паспортный расход топлива и мощность в л.с., а при выборе города или области РФ применяется региональная ставка транспортного налога.</p>
+            </article>
+          </div>
+        </section>
       </div>
-    </aside>
+
+      <footer>
+        Расчёты носят справочный характер и помогают оценить бюджет до осмотра автомобиля на СТО.
+      </footer>
+    </main>
+
+    <!-- Правая колонка: активируется при вставке рекламного кода -->
+    <aside class="ad-rail" id="ad-right-rail" aria-label="Рекламный блок справа"></aside>
   </div>
 
-  <!-- Подключение всех локальных баз данных -->
+  <!-- Подключение локальных баз данных -->
   <script src="car_specs_db.js"></script>
   <script src="parts_db.js"></script>
   <script src="regions_db.js"></script>
@@ -1189,8 +1279,6 @@
       expensive: { min: 65000, max: 140000, label: 'дорогой сервис / сложная сварка' }
     };
 
-    // Ставки транспортного налога по субъектам РФ (2026 год, легковые авто, ₽/л.с.)
-    // Формат: функция (nHp) => [rate, rangeLabel]
     const REGIONAL_TAX_RULES = {
       'Москва': (h) => h <= 100 ? [14, 'до 100 л.с.'] : h <= 125 ? [31, '100–125 л.с.'] : h <= 150 ? [35, '125–150 л.с.'] : h <= 200 ? [50, '150–200 л.с.'] : h <= 250 ? [75, '200–250 л.с.'] : [150, 'свыше 250 л.с.'],
       'Московская область': (h) => h <= 100 ? [14, 'до 100 л.с.'] : h <= 150 ? [35, '100–150 л.с.'] : h <= 200 ? [50, '150–200 л.с.'] : h <= 250 ? [75, '200–250 л.с.'] : [150, 'свыше 250 л.с.'],
@@ -1430,7 +1518,7 @@
     let activeDropdownType = null;
     let activeHighlightIndex = -1;
     let stateItems = [];
-    let attachedPhotos = []; // { id, dataUrl, width, height, sig }
+    let attachedPhotos = [];
     let aiPhotoHints = { paint: null, weld: null };
 
     let paintEnabled = false;
@@ -1446,7 +1534,6 @@
 
     const el = (id) => document.getElementById(id);
 
-    /* ==================== ОКНО ФОТОГРАФИЙ + НЕЗАВИСИМЫЙ РАЗБОР ==================== */
     const MAKE_ALIASES = {
       'ваз': 'LADA (ВАЗ)',
       'lada': 'LADA (ВАЗ)',
@@ -1711,7 +1798,7 @@
         '- Зазоры между кузовными деталями, вмятины, разнотон покраски, облезший лак, сколы, состояние бамперов, фар и стёкол;',
         '- Если есть фото салона или подкапотки — состояние руля, сидений, педалей, подтёки и колхоз.',
         'Правила для флагов в JSON:',
-        '1) Если на фото видна сильная коррозия или гниль порогов, арок, низов дверей, поддомкратников или сквозная ржавчина — ОБЯЗАТЕЛЬНО ставь "suggestWeld": true и кратко укажи причину в "weldReason" (например: "сильная коррозия и гниль порогов и низов дверей по фото").',
+        '1) Если на фото видна сильная коррозия или гниль порогов, арок, низов дверей, поддомкратников или сквозная ржавчина — ОБЯЗАТЕЛЬНО ставь "suggestWeld": true и кратко укажи причину в "weldReason".',
         '2) Если есть вмятины, сколы, облезший лак, разнотон или ржавчина на кузовных элементах — ставь "suggestPaint": true. Если дефекты или окрас затрагивают 3 и более элемента, целую сторону или полмашины — ставь "paintScope": "full", иначе "local". Кратко укажи причину в "paintReason".',
         '3) Постарайся определить марку, модель и поколение авто по фото.',
         `Доступные марки в справочнике: ${catalogMakesSample}.`,
@@ -1794,7 +1881,6 @@
       };
     }
 
-    /* Локальный резервный анализатор кадров на Canvas */
     function analyzePhotosLocallyOnCanvas(photos) {
       return new Promise((resolve) => {
         const tasks = photos.map((p, idx) => new Promise((resItem) => {
@@ -1936,7 +2022,6 @@
       btn.disabled = true;
       setPhotoStatus(`Анализируем фотографии (${attachedPhotos.length} шт.) независимо от описания продавца...`, 'loading');
 
-      // Передаём только личную заметку покупателя (если есть), но НИКОГДА текст продавца
       const userNote = (el('userComment').value || '').trim();
       let result = null;
       let usedMode = '';
@@ -2985,7 +3070,6 @@
       const userRes = analyzeSingleSource(userText, make, model, gen, 'user');
       const listingRes = analyzeSingleSource(listingText, make, model, gen, 'listing');
 
-      // Приоритет 1: фото нейросети -> 2: комментарий пользователя -> 3: описание продавца
       const mergedItems = [];
       const seenIds = new Set();
 
@@ -3754,6 +3838,14 @@
       render();
     });
 
+    // Автоматически активируем боковые колонки, если в них добавлен рекламный код
+    function syncAdRails() {
+      const leftHasContent = el('ad-left-rail').children.length > 0;
+      const rightHasContent = el('ad-right-rail').children.length > 0;
+      el('pageLayout').classList.toggle('no-ads', !leftHasContent && !rightHasContent);
+    }
+
+    syncAdRails();
     renderPhotoWindow();
     loadState();
     syncManualWorksInItems();
