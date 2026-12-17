@@ -14,7 +14,7 @@ A web application for estimating hidden investments, repair costs, and the feasi
 
 
 
-\* \*\*Photo Upload \& Analysis\*\* — paste via `Ctrl+V`, drag-and-drop, or file selection (up to 6 images). Supports analysis via vision models (including OpenRouter with an API key or free default endpoints) with a local fallback frame analyzer on `Canvas` (evaluating lighting, glare, color tone shifts, and potential corrosion zones).
+* **Photo upload and analysis** — paste, drag or select up to six images. The GitHub Pages demo runs YOLO11m and YOLO11n in the browser. The first analysis downloads about 42 MB. See [model sources and usage terms](VISION.md).
 
 \* \*\*Text Parsing \& Source Prioritization\*\* — morphological and phrase-based analysis accounting for negations, already purchased parts, paired components, and source priority: photo analysis results and the buyer's comment take precedence over the seller's description.
 

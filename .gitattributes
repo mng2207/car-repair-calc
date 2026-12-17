@@ -1,0 +1,4 @@
+vision/*.onnx binary
+vision/*.wasm binary
+vision/*.js -text
+vision/*.mjs -text

@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta name="photo-service" content="local" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="yandex-verification" content="5b719faa810bb69f" />
@@ -164,23 +165,76 @@
     }
     .panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
 
-    /* Верхний информационный блок над фотографиями */
-    .info-top-panel {
-      padding: 16px 20px;
+    [hidden] { display: none !important; }
+    .step { outline: none; }
+    .step-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin: 10px 0 24px;
+    }
+    .step-nav button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
       color: var(--muted);
-      font-size: 0.88rem;
+      padding: 6px 0;
+      white-space: nowrap;
     }
-    .info-top-panel h2 {
-      margin: 0 0 8px;
-      font-size: 1.04rem;
-      color: var(--text);
+    .step-nav button:not(:last-child) { flex: 1; }
+    .step-nav button:not(:last-child)::after {
+      content: '';
+      height: 2px;
+      border-radius: 2px;
+      background: var(--border);
+      flex: 1;
+      margin-left: 7px;
+      pointer-events: none;
     }
-    .info-top-panel p {
-      margin: 0 0 8px;
+    .step-nav span {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
     }
-    .info-top-panel p:last-child {
-      margin-bottom: 0;
+    .step-nav button:is(:hover, [aria-current]) { color: var(--accent); }
+    .step-nav [aria-current] span {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
     }
+    .step-nav .complete span { color: var(--accent); border-color: currentColor; }
+    .step-nav .complete:not(:last-child)::after { background: #26749b; }
+    #detailsStatus { margin: 0 0 16px; }
+    #nextBtn { margin-left: auto; }
+    .step .actions {
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+    .stack-panels .actions { margin-top: 0; }
+    .actions button { min-height: 44px; }
+    .actions .btn-primary { flex: none; min-width: 156px; }
+    .actions .next::after, .actions .back::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 2px 2px 0 0;
+      transform: rotate(45deg);
+      margin: 0 2px 1px 12px;
+    }
+    .actions .back::before { transform: rotate(-135deg); margin: 0 12px 1px 2px; }
+    .switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* Верхняя панель загрузки и разбора фотографий */
     .photo-panel {
@@ -211,18 +265,6 @@
       border: 1px solid var(--border);
       color: var(--accent);
     }
-    .ai-settings-toggle {
-      background: var(--card-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-    .ai-settings-toggle:hover {
-      color: var(--text);
-    }
-
     .photo-dropzone {
       background: var(--card-2);
       border: 1.5px dashed rgba(56, 189, 248, 0.45);
@@ -240,7 +282,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 14px 10px;
+      padding: 18px 10px;
       gap: 8px;
       cursor: pointer;
     }
@@ -260,8 +302,11 @@
 
     .photo-grid {
       display: none;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .photo-grid.visible {
       display: grid;
@@ -350,22 +395,14 @@
       padding-top: 12px;
       border-top: 1px solid rgba(51, 65, 85, 0.65);
     }
-    .photo-count-info {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .photo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .btn-analyze-photos {
-      background: var(--accent);
-      color: #062033;
-      padding: 9px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
+    #photoPrivacy { flex: 1 1 240px; }
+    .upload-picture { margin-bottom: 6px; }
+    .photo-empty-state .btn-photo-secondary {
+      margin: 8px 0 2px;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      border-color: #3c6781;
+      color: #bae6fd;
     }
     .btn-photo-secondary {
       background: #1e293b;
@@ -382,17 +419,6 @@
       font-size: 0.82rem;
     }
 
-    .ai-settings-drawer {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
-    .ai-settings-drawer.open {
-      display: block;
-    }
     .photo-status {
       margin-top: 10px;
       font-size: 0.84rem;
@@ -457,7 +483,17 @@
       max-width: 260px;
     }
     .market-hint-link:hover { text-decoration: underline; }
-    select, input[type="text"], input[type="password"], input[type="number"], textarea {
+    .market-hint-link::after, .links a::after {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-left: 6px;
+      border-top: 1.5px solid currentColor;
+      border-right: 1.5px solid currentColor;
+      background: linear-gradient(135deg, transparent 43%, currentColor 44% 56%, transparent 57%);
+    }
+    select, input[type="text"], input[type="number"], textarea {
       width: 100%;
       background: var(--card-2);
       color: var(--text);
@@ -467,7 +503,7 @@
       font-size: 0.93rem;
       font-family: inherit;
     }
-    select:focus, input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus, textarea:focus {
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -478,7 +514,7 @@
       resize: vertical;
       overflow-y: auto;
     }
-    #userComment, #aiPhotoComment {
+    #userComment {
       min-height: 86px;
       max-height: 320px;
     }
@@ -824,6 +860,52 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+    .items-heading { font-size: 1rem; margin: 16px 0 10px; }
+    .item-card, .work-alert, .summary-box { overflow-wrap: anywhere; }
+    .step .custom-add > input, .edit-row > input { min-width: 0; }
+    .main-column { padding-bottom: 24px; }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      h1 { font-size: 1.36rem; line-height: 1.28; margin-bottom: 10px; }
+      .subtitle { font-size: 0.9rem; }
+      .step-nav { gap: 6px; margin: 0 0 16px; }
+      .step-nav button { flex-direction: column; position: relative; font-size: 0.82rem; gap: 5px; }
+      .step-nav button:last-child { flex: 1; }
+      .step-nav button:not(:last-child)::after {
+        position: absolute;
+        left: calc(50% + 24px);
+        width: calc(100% - 42px);
+        margin: 0;
+        top: 20px;
+      }
+      .step input[type], .step select, .step textarea { font-size: 16px; }
+      .step input::placeholder, .step textarea::placeholder { font-size: 0.86rem; }
+      .step .actions { gap: 8px; }
+      .actions button { padding: 10px 12px; font-size: 0.85rem; }
+      .actions .btn-primary { flex: 1; min-width: 0; }
+      #nextBtn { margin-left: 0; }
+      #photoNextNote { width: 100%; text-align: center; }
+      .desktop-hint { display: none; }
+      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .photo-dropzone { padding: 10px; }
+      .photo-empty-state { padding: 14px 4px; }
+      .photo-del-btn { width: 32px; height: 32px; }
+      .photo-panel-head { gap: 6px; }
+      .photo-panel-head h2 { font-size: 1rem; }
+      .item-top { flex-direction: column; gap: 4px; }
+      .work-box { padding: 12px; }
+      .seg-btn { min-height: 38px; font-size: 0.76rem; padding: 6px 3px; }
+      .btn-small, .links a { padding: 9px; }
+      .btn-alert-enable { white-space: normal; }
+      .meter-header { flex-wrap: wrap; gap: 4px; }
+      .total-range { font-size: 1.24rem; }
+    }
+    @media (max-width: 390px) {
+      .panel { padding: 12px; }
+      .actions button { padding-inline: 9px; }
+      .actions .next::after, .actions .back::before { display: none; }
+      .photo-panel-head h2 { font-size: 0.92rem; }
+    }
   </style>
 </head>
 <body>
@@ -833,69 +915,57 @@
 
     <!-- Центральная колонка сайта -->
     <main class="main-column">
-      <header>
-        <h1>Анализатор объявлений авто с пробегом</h1>
-        <p class="subtitle">Вставь фотографии через Ctrl+V или перетащи файлы, добавь текст объявления — система оценит состояние по фото и прикинет бюджет.</p>
-      </header>
+      <nav class="step-nav" aria-label="Этапы оценки">
+        <button type="button" data-step="1" aria-controls="photosStep" aria-current="step"><span>1</span>Фото</button>
+        <button type="button" data-step="2" aria-controls="detailsStep"><span>2</span>Данные авто</button>
+        <button type="button" data-step="3" aria-controls="estimateStep"><span>3</span>Оценка</button>
+      </nav>
 
-      <div class="stack-panels">
-        <!-- Блок описания работы инструмента наверху -->
-        <section class="panel info-top-panel" aria-label="Как работает анализатор объявлений авто с пробегом">
-          <h2>Как работает анализатор объявлений авто с пробегом</h2>
-          <p>Инструмент разбирает фотографии автомобиля и текст объявления продавца, определяет состояние кузова и салона, находит упоминания неисправностей и рассчитывает ориентировочную вилку затрат на запчасти и работу.</p>
-          <p>Дополнительно можно включить расчёт локальной или полной покраски, сварочных работ и годового владения автомобилем (топливо, страховка и транспортный налог по мощности в л.с. и региону РФ), а «Смыслометр» покажет соотношение будущих вложений к цене машины.</p>
-        </section>
+      <div id="photosStep" class="step" tabindex="-1">
+        <header>
+          <h1>Анализатор объявлений авто с пробегом</h1>
+          <p class="subtitle">Добавь фото и описание автомобиля, чтобы оценить затраты на ремонт до покупки. В расчёт можно включить покраску, сварку, топливо, страховку и транспортный налог за год.</p>
+        </header>
 
-        <!-- Окно загрузки, просмотра и удаления фотографий -->
-        <section class="panel photo-panel" aria-label="Фотографии автомобиля">
+        <section class="panel photo-panel">
           <div class="photo-panel-head">
-            <h2>
-              <span>Фотографии автомобиля</span>
-              <span class="photo-badge" id="photoCountBadge">0 / 6</span>
-            </h2>
-            <button type="button" class="ai-settings-toggle" id="toggleAiSettingsBtn" title="Дополнительные настройки модели">⚙</button>
+            <h2>Фотографии автомобиля</h2>
+            <span class="photo-badge" id="photoCountBadge">0 / 6</span>
           </div>
-
           <div class="photo-dropzone" id="photoDropzone">
             <div class="photo-empty-state" id="photoEmptyState">
-              <div class="photo-empty-title">Вставь фото через Ctrl+V, перетащи сюда или нажми для выбора</div>
-              <div class="photo-empty-sub">Поддерживается до 6 фотографий или скриншотов объявления (кузов, салон, подкапотное пространство, дефекты).</div>
-              <button type="button" class="btn-photo-secondary" id="selectPhotosEmptyBtn" style="margin-top: 4px;">Выбрать фотографии</button>
+              <svg class="upload-picture" width="56" height="48" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="9" width="43" height="32" rx="6" fill="#132c43"/>
+                <circle cx="16" cy="19" r="3.5"/>
+                <path d="m5 35 10-8 8 6 11-12 13 13"/>
+                <circle cx="44" cy="11" r="10" fill="#38bdf8" stroke="#0b1220"/>
+                <path d="M44 7v8m-4-4h8" stroke="#062033"/>
+              </svg>
+              <div class="photo-empty-title">Добавь до 6 фото или скриншотов</div>
+              <div class="photo-empty-sub">Добавь общий вид и крупные планы повреждений. Так лучше видны трещины и вмятины.</div>
+              <button type="button" class="btn-photo-secondary" id="selectPhotosEmptyBtn">Выбрать фотографии</button>
+              <div class="photo-empty-sub desktop-hint">Можно перетащить файлы сюда или вставить через Ctrl+V</div>
             </div>
-
             <div class="photo-grid" id="photoGrid"></div>
           </div>
 
-          <input id="photoFilesInput" type="file" accept="image/*" multiple style="display: none;" />
-
-          <div class="photo-footer-bar">
-            <div class="photo-count-info" id="photoCountLabel">Скриншоты из буфера обмена (Ctrl+V) добавляются сразу в окно выше.</div>
-            <div class="photo-actions">
-              <button type="button" class="btn-photo-secondary" id="selectPhotosBtn">+ Добавить фото</button>
-              <button type="button" class="btn-photo-clear" id="clearAllPhotosBtn" style="display: none;">Удалить все</button>
-              <button type="button" class="btn-analyze-photos" id="analyzePhotosBtn">Разобрать фото</button>
-            </div>
+          <input id="photoFilesInput" type="file" accept="image/*" multiple hidden />
+          <div class="photo-footer-bar" id="photoActions" hidden>
+            <button type="button" class="btn-photo-clear" id="clearAllPhotosBtn">Удалить все</button>
+            <span class="note" id="photoPrivacy">Фото остаются в браузере. Первая загрузка моделей — около 42 МБ.</span>
           </div>
-
-          <div class="ai-settings-drawer" id="aiSettingsDrawer">
-            <div class="row-2" style="margin-bottom: 0;">
-              <div class="field" style="margin-bottom: 0;">
-                <label for="openrouterKeyInput">Свой ключ OpenRouter (необязательно)</label>
-                <input id="openrouterKeyInput" type="password" autocomplete="off" placeholder="Оставь пустым — работает без ключа" />
-              </div>
-              <div class="field" style="margin-bottom: 0;">
-                <label for="openrouterModelInput">Модель (если указан свой ключ)</label>
-                <input id="openrouterModelInput" type="text" value="google/gemini-2.5-flash" />
-              </div>
-            </div>
-            <div class="note" style="margin-top: 8px;">По умолчанию разбор фото работает сразу без регистрации и ключей.</div>
-          </div>
-
-          <div class="photo-status" id="photoStatusBox"></div>
+          <div class="photo-status" role="status" id="photoStatusBox"></div>
         </section>
+        <div class="actions">
+          <span class="note" id="photoNextNote">Можно продолжить без фотографий</span>
+          <button type="button" class="btn-primary next" id="nextBtn" data-step="2">Далее</button>
+        </div>
+      </div>
 
+      <div id="detailsStep" class="step" tabindex="-1" hidden>
         <section class="panel">
           <h2>Данные об авто</h2>
+          <div id="detailsStatus" class="photo-status" role="status"></div>
           <div class="row-3">
             <div class="field">
               <label for="carMake">Марка</label>
@@ -931,7 +1001,7 @@
             <div class="field">
               <div class="label-row">
                 <label for="carPrice">Цена авто, ₽</label>
-                <a class="market-hint-link" id="marketPriceLink" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="noopener noreferrer">Цены на Авито ↗</a>
+                <a class="market-hint-link" id="marketPriceLink" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="noopener noreferrer">Цены на Авито</a>
               </div>
               <input id="carPrice" type="text" inputmode="numeric" placeholder="Например: 650 000" />
             </div>
@@ -945,9 +1015,24 @@
             <label for="userComment">Твой комментарий</label>
             <textarea id="userComment" placeholder="Что заметил сам при звонке или осмотре (имеет приоритет над текстом продавца)"></textarea>
           </div>
-          <div class="field">
-            <label for="aiPhotoComment">Вывод нейросети по фото</label>
-            <textarea id="aiPhotoComment" placeholder="Заполняется автоматически после нажатия «Разобрать фото» или вручную"></textarea>
+        </section>
+        <div class="actions">
+          <button class="btn-secondary back" data-step="1" type="button">Назад</button>
+          <button class="btn-primary next" id="calcBtn" data-step="3" type="button">Рассчитать вложения</button>
+        </div>
+      </div>
+
+      <div id="estimateStep" class="step stack-panels" tabindex="-1" hidden>
+        <section class="panel">
+          <h2>Ориентировочная оценка</h2>
+          <div class="photo-status" role="status" id="estimatePhotoError"></div>
+          <div class="summary-box">
+            <div class="note" id="totalRangeLabel">Примерная вилка затрат на доведение до ума</div>
+            <div class="total-range" id="totalRange">0 – 0 ₽</div>
+            <div class="summary-subline" id="ownershipSummaryLine" style="display: none;"></div>
+            <div class="note" id="carSummaryText">Авто: —</div>
+            <p class="note" id="glassReview" hidden>В объявлении упомянуты несколько стёкол. Уточни в комментарии, какие окна требуют замены и сколько их.</p>
+            <div class="note" style="margin-top: 6px;">Цену любой позиции можно уточнить вручную по кнопке «Изменить сумму» после проверки по ссылкам.</div>
           </div>
 
           <!-- Тумблер покраски -->
@@ -1063,22 +1148,6 @@
             </div>
           </div>
 
-          <div class="actions">
-            <button class="btn-primary" id="calcBtn" type="button">Рассчитать вложения</button>
-            <button class="btn-secondary" id="clearBtn" type="button">Очистить</button>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>Ориентировочная оценка</h2>
-          <div class="summary-box">
-            <div class="note" id="totalRangeLabel">Примерная вилка затрат на доведение до ума</div>
-            <div class="total-range" id="totalRange">0 – 0 ₽</div>
-            <div class="summary-subline" id="ownershipSummaryLine" style="display: none;"></div>
-            <div class="note" id="carSummaryText">Авто: —</div>
-            <div class="note" style="margin-top: 6px;">Цену любой позиции можно уточнить вручную по кнопке «Изменить сумму» после проверки по ссылкам.</div>
-          </div>
-
           <div class="meter-box">
             <div class="meter-header">
               <span>Смыслометр покупки</span>
@@ -1097,10 +1166,11 @@
                 <circle cx="0" cy="0" r="3.5" fill="#0b1220" />
               </g>
             </svg>
-            <div class="meter-verdict idle" id="meterVerdict">Укажи цену авто слева</div>
+            <div class="meter-verdict idle" id="meterVerdict">Укажи цену на шаге «Данные авто»</div>
             <div class="meter-sub" id="meterSub">Сравним среднюю сумму вложений со стоимостью машины на рынке</div>
           </div>
 
+          <h3 class="items-heading">Позиции сметы</h3>
           <div id="itemsList"></div>
           <div class="custom-add">
             <input id="customTitle" type="text" placeholder="Своя позиция" />
@@ -1109,6 +1179,11 @@
             <button class="btn-secondary" id="addCustomBtn" type="button">+ Добавить</button>
           </div>
         </section>
+
+        <div class="actions">
+          <button class="btn-secondary back" data-step="2" type="button">Назад</button>
+          <button class="btn-secondary" id="clearBtn" type="button">Очистить расчёт</button>
+        </div>
 
         <!-- Справочный блок для пользователей и индексации -->
         <section class="panel" aria-label="Частые вопросы по проверке авто перед покупкой">
@@ -1128,11 +1203,10 @@
             </article>
           </div>
         </section>
-      </div>
-
-      <footer>
+        <footer>
         Расчёты носят справочный характер и помогают оценить бюджет до осмотра автомобиля на СТО.
-      </footer>
+        </footer>
+      </div>
     </main>
 
     <!-- Правая колонка: активируется при вставке рекламного кода -->
@@ -1141,23 +1215,12 @@
 
   <!-- Подключение локальных баз данных -->
   <script src="car_specs_db.js"></script>
-  <script src="parts_db.js"></script>
+  <script src="parts_db.js?v=4"></script>
   <script src="regions_db.js"></script>
-  <script src="parser_dicts.js"></script>
+  <script src="parser_dicts.js?v=4"></script>
+  <script src="listing_import.js"></script>
   <script>
-    const AI_CONFIG = {
-      openrouterEndpoint: 'https://openrouter.ai/api/v1/chat/completions',
-      freeVisionEndpoint: 'https://text.pollinations.ai/openai',
-      defaultModel: 'google/gemini-2.5-flash'
-    };
-
-    function getOptionalOpenRouterKey() {
-      return (document.getElementById('openrouterKeyInput')?.value || '').trim();
-    }
-
-    function getOptionalOpenRouterModel() {
-      return (document.getElementById('openrouterModelInput')?.value || '').trim() || AI_CONFIG.defaultModel;
-    }
+    const photoService = document.querySelector('meta[name="photo-service"]').content;
 
     const SPECS_DB = window.CAR_SPECS_DB && typeof window.CAR_SPECS_DB === 'object'
       ? window.CAR_SPECS_DB
@@ -1219,7 +1282,12 @@
       : {};
     const HOMOGLYPH_MAP = DICTS.homoglyphs && typeof DICTS.homoglyphs === 'object' ? DICTS.homoglyphs : {};
     const EXACT_SUFFIXES = Array.isArray(DICTS.suffixes) ? DICTS.suffixes : [];
-    const DEFECT_WORDS = Array.isArray(DICTS.defectWords) ? DICTS.defectWords : [];
+    const DAMAGE_FORMS = (DICTS.damageAdjectives || []).flatMap(base => {
+      const full = base.endsWith('н') ? base + 'н' : base;
+      return [base, base + 'а', base + 'о', base + 'ы',
+        ...['ый', 'ая', 'ое', 'ые', 'ого', 'ой', 'ых', 'ую', 'ым', 'ыми'].map(end => full + end)];
+    });
+    const DEFECT_WORDS = [...(DICTS.defectWords || []), ...DAMAGE_FORMS];
     const LOCATION_PREPOSITIONS = new Set(Array.isArray(DICTS.locationPrepositions) ? DICTS.locationPrepositions : []);
     const FIXED_WORDS = Array.isArray(DICTS.fixedWords) ? DICTS.fixedWords : [];
     const NEED_WORDS = Array.isArray(DICTS.needWords) ? DICTS.needWords : [];
@@ -1526,7 +1594,11 @@
     let activeHighlightIndex = -1;
     let stateItems = [];
     let attachedPhotos = [];
-    let aiPhotoHints = { paint: null, weld: null };
+    let photoAnalysis = null;
+    let photoTask = null;
+    let lastCalculation = '';
+    let currentStep = 1;
+    let preparingPhotos = false;
 
     let paintEnabled = false;
     let paintScope = 'local';
@@ -1542,9 +1614,9 @@
     const el = (id) => document.getElementById(id);
 
     const MAKE_ALIASES = {
-      'ваз': 'LADA (ВАЗ)',
-      'lada': 'LADA (ВАЗ)',
-      'лада': 'LADA (ВАЗ)',
+      'ваз': 'Lada (ВАЗ)',
+      'lada': 'Lada (ВАЗ)',
+      'лада': 'Lada (ВАЗ)',
       'уаз': 'УАЗ',
       'uaz': 'УАЗ',
       'газ': 'ГАЗ',
@@ -1584,8 +1656,12 @@
       'лисян': 'LiXiang'
     };
 
-    function setPhotoStatus(text, type = 'loading') {
-      const box = el('photoStatusBox');
+    function setPhotoStatus(text, type) {
+      showStatus('photoStatusBox', text, type);
+    }
+
+    function showStatus(id, text, type = 'loading') {
+      const box = el(id);
       if (!text) {
         box.className = 'photo-status';
         box.textContent = '';
@@ -1601,22 +1677,17 @@
 
       const emptyEl = el('photoEmptyState');
       const gridEl = el('photoGrid');
-      const clearAllBtn = el('clearAllPhotosBtn');
-
-      gridEl.innerHTML = '';
-
-      if (count === 0) {
-        emptyEl.classList.remove('hidden');
-        gridEl.classList.remove('visible');
-        clearAllBtn.style.display = 'none';
-        el('photoCountLabel').textContent = 'Скриншоты из буфера обмена (Ctrl+V) добавляются сразу в окно выше.';
-        return;
+      el('photoActions').hidden = !count;
+      el('photoPrivacy').hidden = Boolean(photoAnalysis);
+      if (photoService === 'openrouter') {
+        el('photoPrivacy').textContent = 'При переходе дальше фото отправятся в OpenRouter для анализа.';
       }
-
-      emptyEl.classList.add('hidden');
-      gridEl.classList.add('visible');
-      clearAllBtn.style.display = 'inline-block';
-      el('photoCountLabel').textContent = `Загружено фото: ${count} из 6. Нажми «×» на фото, чтобы удалить лишнее.`;
+      el('photoNextNote').textContent = count ? '' : 'Можно продолжить без фотографий';
+      el('photoNextNote').hidden = Boolean(count);
+      el('nextBtn').textContent = count && !photoAnalysis ? 'Разобрать фото и далее' : 'Далее';
+      emptyEl.classList.toggle('hidden', count > 0);
+      gridEl.classList.toggle('visible', count > 0);
+      gridEl.replaceChildren();
 
       attachedPhotos.forEach((photo, idx) => {
         const card = document.createElement('div');
@@ -1648,34 +1719,38 @@
       });
 
       if (count < 6) {
-        const addTile = document.createElement('div');
+        const addTile = document.createElement('button');
+        addTile.type = 'button';
         addTile.className = 'photo-add-tile';
-        addTile.innerHTML = '<span style="font-size:1.3rem;line-height:1;">+</span><span>Добавить ещё<br>или Ctrl+V</span>';
+        addTile.innerHTML = '<span style="font-size:1.3rem;line-height:1;">+</span><span>Добавить ещё</span>';
         addTile.addEventListener('click', () => el('photoFilesInput').click());
         gridEl.appendChild(addTile);
       }
     }
 
+    function resetPhotoAnalysis() {
+      cancelVision?.();
+      showStatus('estimatePhotoError', '');
+      photoTask = null;
+      photoAnalysis = null;
+      setPhotoStatus('');
+      showStatus('detailsStatus', '');
+      renderPhotoWindow();
+    }
+
     function removePhotoById(id) {
       attachedPhotos = attachedPhotos.filter((p) => p.id !== id);
-      renderPhotoWindow();
-      if (attachedPhotos.length === 0) {
-        aiPhotoHints = { paint: null, weld: null };
-        setPhotoStatus('');
-      }
+      resetPhotoAnalysis();
     }
 
     function clearAllPhotos() {
       attachedPhotos = [];
-      aiPhotoHints = { paint: null, weld: null };
-      renderPhotoWindow();
-      setPhotoStatus('');
+      resetPhotoAnalysis();
     }
 
     function preparePhotoItem(file) {
       return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
+        function loadImage(source) {
           const img = new Image();
           img.onload = () => {
             const origW = img.width || 0;
@@ -1708,14 +1783,17 @@
             });
           };
           img.onerror = () => resolve(null);
-          img.src = String(reader.result || '');
-        };
+          img.src = source;
+        }
+        const reader = new FileReader();
+        reader.onload = () => loadImage(reader.result);
         reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
       });
     }
 
     async function addPhotoFiles(fileList) {
+      if (preparingPhotos) return;
       const files = Array.from(fileList || []).filter((f) => f && f.type && f.type.startsWith('image/'));
       if (files.length === 0) return;
 
@@ -1724,6 +1802,9 @@
         return;
       }
 
+      preparingPhotos = true;
+      updateNavigation();
+      setPhotoStatus('Подготавливаем фото…');
       let addedCount = 0;
       let duplicateCount = 0;
 
@@ -1739,16 +1820,11 @@
         addedCount++;
       }
 
-      renderPhotoWindow();
-
-      if (addedCount > 0) {
-        setPhotoStatus(
-          `Добавлено фото: ${addedCount}${duplicateCount ? ` (пропущено дублей: ${duplicateCount})` : ''}. Нажми «Разобрать фото», чтобы получить вывод нейросети.`,
-          'ok'
-        );
-      } else if (duplicateCount > 0) {
-        setPhotoStatus('Это фото уже добавлено в окно выше.', 'warn');
-      }
+      preparingPhotos = false;
+      updateNavigation();
+      if (addedCount > 0) resetPhotoAnalysis();
+      if (duplicateCount) setPhotoStatus(`Пропущено повторяющихся фото: ${duplicateCount}.`, 'warn');
+      else if (!addedCount) setPhotoStatus('Не удалось прочитать файл. Попробуй другое фото.', 'err');
     }
 
     function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
@@ -1796,60 +1872,20 @@
       return { make: matchedMake, model: matchedModel, gen: matchedGen };
     }
 
-    function buildVisionSystemPrompt() {
-      const catalogMakesSample = getAllMakes().slice(0, 85).join(', ');
-      return [
-        'Ты опытный, максимально честный российский автоподборщик и кузовщик-диагност. Оценивай автомобиль СТРОГО по приложенным фотографиям — продавцы в объявлениях часто врут («без гнили», «только косметика»), поэтому суди только глазами по фактам на фото.',
-        'Внимательно осмотри на фото:',
-        '- Пороги, поддомкратники, низы дверей, задние и передние арки, крышку багажника, кромки элементов — нет ли ржавчины, рыжиков, вздутия краски, отслоения ЛКП или гнили;',
-        '- Зазоры между кузовными деталями, вмятины, разнотон покраски, облезший лак, сколы, состояние бамперов, фар и стёкол;',
-        '- Если есть фото салона или подкапотки — состояние руля, сидений, педалей, подтёки и колхоз.',
-        'Правила для флагов в JSON:',
-        '1) Если на фото видна сильная коррозия или гниль порогов, арок, низов дверей, поддомкратников или сквозная ржавчина — ОБЯЗАТЕЛЬНО ставь "suggestWeld": true и кратко укажи причину в "weldReason".',
-        '2) Если есть вмятины, сколы, облезший лак, разнотон или ржавчина на кузовных элементах — ставь "suggestPaint": true. Если дефекты или окрас затрагивают 3 и более элемента, целую сторону или полмашины — ставь "paintScope": "full", иначе "local". Кратко укажи причину в "paintReason".',
-        '3) Постарайся определить марку, модель и поколение авто по фото.',
-        `Доступные марки в справочнике: ${catalogMakesSample}.`,
-        'Верни СТРОГО валидный JSON-объект без markdown-обёрток:',
-        '{"make":"","model":"","generation":"","visualComment":"","suggestPaint":false,"paintScope":"local","paintReason":"","suggestWeld":false,"weldReason":""}'
-      ].join('\n');
-    }
-
-    async function requestVisionEndpoint(endpoint, headers, modelName, photos, userNote) {
-      const userContent = [
-        {
-          type: 'text',
-          text: userNote
-            ? `Заметка покупателя:\n${userNote.slice(0, 1500)}\n\nНезависимо разбери приложенные фотографии автомобиля и честно перечисли все видимые дефекты.`
-            : 'Независимо разбери приложенные фотографии автомобиля и честно перечисли все видимые дефекты кузова, порогов, арок, ЛКП, салона и подкапотки.'
-        }
-      ];
-
-      photos.slice(0, 6).forEach((p) => {
-        userContent.push({
-          type: 'image_url',
-          image_url: { url: p.dataUrl }
-        });
-      });
-
-      const resp = await fetchWithTimeout(endpoint, {
+    async function requestVisionEndpoint(photos) {
+      if (photoService !== 'openrouter') return null;
+      const resp = await fetchWithTimeout('./api/photos', {
         method: 'POST',
-        headers,
-        body: JSON.stringify({
-          model: modelName,
-          messages: [
-            { role: 'system', content: buildVisionSystemPrompt() },
-            { role: 'user', content: userContent }
-          ],
-          temperature: 0.2
-        })
-      }, 22000);
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ photos: photos.map(photo => photo.dataUrl) })
+      }, 20000);
 
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }
 
       const data = await resp.json();
-      const rawContent = data?.choices?.[0]?.message?.content || '';
+      const rawContent = data.content || '';
       if (!rawContent.trim()) throw new Error('Пустой ответ модели');
 
       const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
@@ -1865,6 +1901,10 @@
           model: String(parsed.model || ''),
           generation: String(parsed.generation || ''),
           visualComment: commentText,
+          city: String(parsed.city || ''),
+          price: parsed.price,
+          year: parsed.year,
+          description: String(parsed.description || '').slice(0, 10000),
           suggestPaint: inferredPaint,
           paintScope: inferredFullPaint ? 'full' : 'local',
           paintReason: String(parsed.paintReason || ''),
@@ -1888,224 +1928,69 @@
       };
     }
 
-    function analyzePhotosLocallyOnCanvas(photos) {
-      return new Promise((resolve) => {
-        const tasks = photos.map((p, idx) => new Promise((resItem) => {
-          const img = new Image();
-          img.onload = () => {
-            const w = 160;
-            const h = Math.max(90, Math.round((img.height / Math.max(1, img.width)) * w));
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const data = ctx.getImageData(0, 0, w, h).data;
-
-            let sumLuma = 0;
-            let glarePixels = 0;
-            let rustToneLowerPixels = 0;
-            let lowerPixels = 0;
-            const leftHues = [];
-            const rightHues = [];
-
-            const midStartY = Math.floor(h * 0.28);
-            const midEndY = Math.floor(h * 0.72);
-            const lowerStartY = Math.floor(h * 0.62);
-
-            for (let y = 0; y < h; y++) {
-              for (let x = 0; x < w; x++) {
-                const i = (y * w + x) * 4;
-                const r = data[i];
-                const g = data[i + 1];
-                const b = data[i + 2];
-                const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-                sumLuma += luma;
-
-                if (r > 242 && g > 242 && b > 242) glarePixels++;
-
-                if (y >= lowerStartY) {
-                  lowerPixels++;
-                  if (r > 65 && r < 185 && r > g * 1.25 && g > b * 1.12 && (r - b) > 28) {
-                    rustToneLowerPixels++;
-                  }
-                }
-
-                if (y >= midStartY && y <= midEndY) {
-                  const maxC = Math.max(r, g, b);
-                  const minC = Math.min(r, g, b);
-                  const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
-                  if (sat > 0.18 && luma > 40 && luma < 220) {
-                    if (x < w * 0.45) leftHues.push(r - b);
-                    else if (x > w * 0.55) rightHues.push(r - b);
-                  }
-                }
-              }
-            }
-
-            const totalPx = w * h;
-            const avgLuma = sumLuma / totalPx;
-            const glareRatio = glarePixels / totalPx;
-            const rustRatio = rustToneLowerPixels / Math.max(1, lowerPixels);
-
-            const avgLeft = leftHues.length ? leftHues.reduce((a, b) => a + b, 0) / leftHues.length : 0;
-            const avgRight = rightHues.length ? rightHues.reduce((a, b) => a + b, 0) / rightHues.length : 0;
-            const toneShift = (leftHues.length > 25 && rightHues.length > 25) ? Math.abs(avgLeft - avgRight) : 0;
-
-            resItem({
-              idx: idx + 1,
-              origW: p.width,
-              origH: p.height,
-              avgLuma,
-              glareRatio,
-              rustRatio,
-              toneShift
-            });
-          };
-          img.onerror = () => resItem(null);
-          img.src = p.dataUrl;
-        }));
-
-        Promise.all(tasks).then((statsRaw) => {
-          const stats = statsRaw.filter(Boolean);
-          const notes = [];
-          let suggestPaint = false;
-          let paintScope = 'local';
-          let suggestWeld = false;
-
-          notes.push(`Изучено фотографий: ${stats.length} шт.`);
-
-          const rustShots = stats.filter((s) => s.rustRatio > 0.14);
-          if (rustShots.length > 0) {
-            suggestWeld = true;
-            suggestPaint = true;
-            if (rustShots.length >= 2) paintScope = 'full';
-            notes.push(`• Пороги / арки / низ кузова: на фото ${rustShots.map((s) => '#' + s.idx).join(', ')} в нижней зоне кузова выражены очаги рыже-коричневого оттенка (возможна сильная коррозия или гниль порогов и низов дверей, требуется проверка под сварку).`);
+    let visionWorker;
+    let cancelVision;
+    async function recognizeDamage(photos) {
+      const blobs = await Promise.all(photos.map(photo => fetch(photo.dataUrl).then(r => r.blob())));
+      if (!photos.every((photo, i) => attachedPhotos[i] === photo)) throw Error('Фото изменились');
+      const worker = visionWorker ||= new Worker('./vision-worker.js');
+      return new Promise((resolve, reject) => {
+        let timer;
+        const finish = result => {
+          clearTimeout(timer);
+          worker.onmessage = worker.onerror = cancelVision = null;
+          if (result) resolve(result);
+          else {
+            worker.terminate();
+            visionWorker = null;
+            reject(Error('Анализ фото прерван'));
           }
-
-          const mismatchShots = stats.filter((s) => s.toneShift > 24);
-          if (mismatchShots.length > 0) {
-            suggestPaint = true;
-            if (mismatchShots.length >= 2) paintScope = 'full';
-            notes.push(`• Состояние ЛКП: на фото ${mismatchShots.map((s) => '#' + s.idx).join(', ')} заметен перепад оттенка между кузовными элементами — потребуется перекрас деталей.`);
-          }
-
-          const darkShots = stats.filter((s) => s.avgLuma < 68);
-          if (darkShots.length > 0) {
-            notes.push(`• Освещение: кадры ${darkShots.map((s) => '#' + s.idx).join(', ')} сняты в темноте или тени — часть мелких вмятин и царапин может быть скрыта.`);
-          }
-
-          const wetOrGlareShots = stats.filter((s) => s.glareRatio > 0.14);
-          if (wetOrGlareShots.length > 0) {
-            notes.push(`• Блики / мокрый кузов: на фото ${wetOrGlareShots.map((s) => '#' + s.idx).join(', ')} сильные отражения — мокрый кузов маскирует матовость лака и потёртости.`);
-          }
-
-          if (stats.length < 4) {
-            notes.push('• Мало ракурсов: не хватает фото салона (руль, сиденья) и подкапотного пространства.');
-          }
-
-          resolve({
-            make: '',
-            model: '',
-            generation: '',
-            visualComment: notes.join('\n'),
-            suggestPaint,
-            paintScope,
-            paintReason: suggestPaint ? 'по фото выявлены множественные дефекты ЛКП по кузову' : '',
-            suggestWeld,
-            weldReason: suggestWeld ? 'по фото выявлена коррозия по порогам и нижней части кузова' : ''
-          });
-        });
+        };
+        cancelVision = () => finish(null);
+        timer = setTimeout(cancelVision, 90000);
+        worker.onerror = cancelVision;
+        worker.onmessage = ({ data }) => {
+          if (data.progress) {
+            clearTimeout(timer);
+            timer = setTimeout(cancelVision, 45000);
+            showStatus('detailsStatus', 'Проверяем фото ' + data.progress + ' из ' + photos.length + '…');
+          } else finish(data.failed ? null : data);
+        };
+        worker.postMessage(blobs);
       });
     }
 
-    async function handleAnalyzePhotos() {
-      if (attachedPhotos.length === 0) {
-        setPhotoStatus('Сначала вставь хотя бы одно фото в окно выше (через Ctrl+V или кнопкой выбора).', 'warn');
-        return;
-      }
-
-      const btn = el('analyzePhotosBtn');
-      btn.disabled = true;
-      setPhotoStatus(`Анализируем фотографии (${attachedPhotos.length} шт.) независимо от описания продавца...`, 'loading');
-
-      const userNote = (el('userComment').value || '').trim();
-      let result = null;
-      let usedMode = '';
-
-      const customKey = getOptionalOpenRouterKey();
-      if (customKey) {
-        try {
-          result = await requestVisionEndpoint(
-            AI_CONFIG.openrouterEndpoint,
-            {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${customKey}`,
-              'HTTP-Referer': window.location.origin || 'https://mng2207.github.io',
-              'X-Title': 'Car Repair Calc'
-            },
-            getOptionalOpenRouterModel(),
-            attachedPhotos,
-            userNote
-          );
-          usedMode = 'Vision AI (OpenRouter)';
-        } catch (_) {}
-      }
-
-      if (!result) {
-        const freeModels = ['openai', 'gemini'];
-        for (const mName of freeModels) {
-          try {
-            result = await requestVisionEndpoint(
-              AI_CONFIG.freeVisionEndpoint,
-              { 'Content-Type': 'application/json' },
-              mName,
-              attachedPhotos,
-              userNote
-            );
-            if (result && result.visualComment) {
-              usedMode = 'Vision AI';
-              break;
-            }
-          } catch (_) {}
-        }
-      }
-
-      if (!result || !result.visualComment) {
-        result = await analyzePhotosLocallyOnCanvas(attachedPhotos);
-        usedMode = 'Локальный визуальный анализ кадров';
-      }
-
-      if (result.make && !selectedMake) {
-        const matched = matchCatalogMakeAndModel(result.make, result.model, result.generation);
-        if (matched.make) {
-          applyMakeSelection(matched.make, matched.model, matched.gen);
-        }
-      }
-
-      el('aiPhotoComment').value = String(result.visualComment || '').trim();
-      refreshAllTextareas();
-
-      aiPhotoHints = {
-        paint: result.suggestPaint
-          ? {
-              scope: result.paintScope === 'full' ? 'full' : 'local',
-              phrase: result.paintReason || (result.paintScope === 'full'
-                ? 'по фото требуется перекрас нескольких элементов / части кузова'
-                : 'по фото выявлены дефекты ЛКП на кузове')
-            }
-          : null,
-        weld: result.suggestWeld
-          ? {
-              phrase: result.weldReason || 'по фото выявлена сильная коррозия порогов / низа кузова'
-            }
-          : null
-      };
-
-      await handleCalculate();
-
-      setPhotoStatus(`Готово (${usedMode}): вывод записан в поле «Вывод нейросети по фото» с приоритетом над описанием продавца.`, 'ok');
-      btn.disabled = false;
+    function startPhotoAnalysis() {
+      if (!attachedPhotos.length || photoAnalysis || photoTask) return;
+      const photos = attachedPhotos.slice();
+      const task = requestVisionEndpoint(photos)
+        .catch(() => null)
+        .then(result => result || recognizeDamage(photos))
+        .then(result => {
+          if (photoTask !== task) return;
+          photoAnalysis = result;
+          showStatus('estimatePhotoError', '');
+          if (!result.ids) fillListingFields(result);
+          const message = result.ids ? '' : 'Фото учтены. Проверь данные автомобиля.';
+          showStatus('detailsStatus', message, 'ok');
+          setPhotoStatus(message, 'ok');
+          renderPhotoWindow();
+        })
+        .catch(() => {
+          if (photoTask !== task) return;
+          const message = 'Анализ фото недоступен. В расчёте учтён только текст.';
+          showStatus('detailsStatus', message, 'err');
+          setPhotoStatus(message, 'err');
+          showStatus('estimatePhotoError', message, 'err');
+        })
+        .finally(() => {
+          if (photoTask === task) {
+            photoTask = null;
+            updateNavigation();
+          }
+        });
+      photoTask = task;
+      showStatus('detailsStatus', 'Идёт анализ фото. Пока можно заполнить данные авто.', 'loading');
     }
 
     function getAvitoRegionSlug(regionStr) {
@@ -2124,7 +2009,6 @@
     function refreshAllTextareas() {
       autoResizeTextarea(el('listingText'), 120, 460);
       autoResizeTextarea(el('userComment'), 86, 320);
-      autoResizeTextarea(el('aiPhotoComment'), 86, 320);
     }
 
     function parseCarPrice() {
@@ -2225,13 +2109,13 @@
       link.href = `https://www.avito.ru/${targetRegionSlug}/avtomobili${qPart}`;
 
       if (query && region) {
-        link.textContent = `Цены на ${query} (${region}) ↗`;
+        link.textContent = `Цены на ${query} (${region})`;
       } else if (query) {
-        link.textContent = `Цены на ${query} ↗`;
+        link.textContent = `Цены на ${query}`;
       } else if (region) {
-        link.textContent = `Авто на Авито (${region}) ↗`;
+        link.textContent = `Авто на Авито (${region})`;
       } else {
-        link.textContent = 'Цены на Авито ↗';
+        link.textContent = 'Цены на Авито';
       }
     }
 
@@ -2242,11 +2126,11 @@
       const subEl = el('meterSub');
       const badgeEl = el('meterRatioBadge');
 
-      if (!carPrice || carPrice <= 0) {
+      if (!carPrice || (totalMax === 0 && !ownershipExtra)) {
         needle.setAttribute('transform', 'translate(120, 118) rotate(-90)');
         verdictEl.className = 'meter-verdict idle';
-        verdictEl.textContent = 'Укажи цену авто слева';
-        subEl.textContent = 'Сравним среднюю сумму вложений со стоимостью машины на рынке';
+        verdictEl.textContent = !carPrice ? 'Укажи цену на шаге «Данные авто»' : 'Пока нет оценки затрат';
+        subEl.textContent = 'Здесь появится доля расходов от цены автомобиля.';
         badgeEl.textContent = '—';
         return;
       }
@@ -2323,25 +2207,26 @@
       };
     }
 
-    function syncManualWorksInItems() {
-      const paintIdx = stateItems.findIndex((item) => item.id === 'manual_paint_job');
-      if (!paintEnabled) {
-        if (paintIdx !== -1) stateItems.splice(paintIdx, 1);
-      } else {
-        const paintItem = buildManualPaintItem();
-        if (paintIdx !== -1) stateItems[paintIdx] = paintItem;
-        else stateItems.unshift(paintItem);
-      }
+    // Сохраняем исходные позиции, пока их заменяет общая оценка сварки.
+    let coveredByWelding = [];
 
-      const weldIdx = stateItems.findIndex((item) => item.id === 'manual_weld_job');
-      if (!weldEnabled) {
-        if (weldIdx !== -1) stateItems.splice(weldIdx, 1);
+    function syncManualWorksInItems() {
+      if (weldEnabled) {
+        coveredByWelding.push(...stateItems.filter(isOverlappingWeldItem));
+        stateItems = stateItems.filter(item => !isOverlappingWeldItem(item));
       } else {
-        stateItems = stateItems.filter((item) => !isOverlappingWeldItem(item));
-        const weldItem = buildManualWeldItem();
-        const freshWeldIdx = stateItems.findIndex((item) => item.id === 'manual_weld_job');
-        if (freshWeldIdx !== -1) stateItems[freshWeldIdx] = weldItem;
-        else stateItems.unshift(weldItem);
+        stateItems.push(...coveredByWelding);
+        coveredByWelding = [];
+      }
+      for (const [enabled, item] of [[paintEnabled, buildManualPaintItem()], [weldEnabled, buildManualWeldItem()]]) {
+        const index = stateItems.findIndex(current => current.id === item.id);
+        if (!enabled) {
+          if (index !== -1) stateItems.splice(index, 1);
+        } else if (index === -1) {
+          stateItems.unshift(item);
+        } else if (stateItems[index].reason !== item.reason) {
+          stateItems[index] = item;
+        }
       }
     }
 
@@ -2366,7 +2251,7 @@
       const alertBox = el('paintAlertBox');
       if (!paintEnabled && detectedPaintHint) {
         const scopeLabel = detectedPaintHint.scope === 'full' ? 'общая покраска' : 'локальная покраска';
-        el('paintAlertText').innerHTML = `Выявлены дефекты ЛКП («${detectedPaintHint.phrase}»). Включи тумблер покраски (рекомендуется: <b>${scopeLabel}</b>).`;
+        el('paintAlertText').textContent = `Возможны дефекты ЛКП. Рекомендуется ${scopeLabel}.`;
         el('paintAlertEnableBtn').textContent = `Включить (${scopeLabel})`;
         alertBox.classList.add('visible');
       } else {
@@ -2391,7 +2276,7 @@
 
       const alertBox = el('weldAlertBox');
       if (!weldEnabled && detectedWeldHint) {
-        el('weldAlertText').innerHTML = `Выявлена сильная коррозия или гниль кузова («${detectedWeldHint.phrase}»). Включи тумблер сварки и выбери сегмент.`;
+        el('weldAlertText').textContent = 'Возможна коррозия кузова. Проверь, нужна ли сварка.';
         el('weldAlertEnableBtn').textContent = 'Включить сварку';
         alertBox.classList.add('visible');
       } else {
@@ -2582,13 +2467,18 @@
       }
     }
 
+    const latinLookalikes = new Set(['с', 'нет', 'не', 'акб', 'кузов', 'авто', 'мотор', 'стекло', 'стекла']);
     function sanitizeHomoglyphs(text) {
       return text.replace(/[а-яёa-z0-9]+/gi, (word) => {
         const lower = word.toLowerCase();
-        if (/[а-яё]/i.test(lower) && /[a-z]/i.test(lower)) {
-          return lower.replace(/[aeopcxymkhbt]/g, (ch) => HOMOGLYPH_MAP[ch] || ch);
+        if (/[а-яё]/i.test(lower) && !/^\d+(?:км|лс|руб|тыс|г)$/.test(lower)) {
+          return lower.replace(/[aeopcxymkhbt034]/g, (ch) => HOMOGLYPH_MAP[ch] || ch);
         }
-        if (lower === 'c') return 'с';
+        // Продавцы иногда набирают слово целиком латинскими двойниками (HET, AKБ, HE).
+        const ru = lower.replace(/[aeopcxymkhbt034]/g, ch => HOMOGLYPH_MAP[ch] || ch);
+        if (latinLookalikes.has(ru)) return ru;
+        if (lower === 'akb') return 'акб';
+        if (lower === 'net') return 'нет';
         return lower;
       });
     }
@@ -2605,48 +2495,72 @@
       return w;
     }
 
-    function damerauLevenshtein(a, b) {
-      const m = a.length;
-      const n = b.length;
-      if (Math.abs(m - n) > 1) return 99;
-      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-            dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
-          }
-        }
+    // Сравниваем с общим словарём один раз на слово, до разбора по категориям.
+    // Это не позволяет принять точное «крыша» за похожее «крыла».
+    const wordSets = new WeakMap();
+    function matchWholeWords(token, words) {
+      let forms = wordSets.get(words);
+      if (!forms) {
+        forms = new Set(words.map(exactStemRu));
+        wordSets.set(words, forms);
       }
-      return dp[m][n];
+      return forms.has(token.stem);
     }
 
-    function matchWholeWords(tokenObj, targetWords, allowTypo = false) {
-      const cleanRaw = tokenObj.raw;
-      const tokenStem = tokenObj.stem;
+    function spellingKey(word) {
+      return word.replace(/о/g, 'а').replace(/з/g, 'с');
+    }
 
-      for (const dictWord of targetWords) {
-        const cleanDict = dictWord.toLowerCase().replace(/ё/g, 'е').replace(/[ъь]+$/g, '');
-        if (cleanRaw === cleanDict) return true;
+    function deletionKeys(word) {
+      const keys = [word];
+      for (let i = 0; i < word.length; i++) keys.push(word.slice(0, i) + word.slice(i + 1));
+      return keys;
+    }
 
-        const dictStem = exactStemRu(cleanDict);
-        if (tokenStem === dictStem) return true;
+    // Сохраняем окончания в устойчивых выражениях, например «под перетяжку».
+    const symptomPatterns = Object.values(DICTS.symptoms || {});
+    const symptomWords = new Set(symptomPatterns.flatMap(re => re.source.match(/[а-я]{4,}/g) || []));
+    const vocabulary = new Set([...ALL_OTHER_WORDS, ...DEFECT_WORDS, ...WELD_KEYWORDS,
+      ...BAD_WHEN_NEGATED_WORDS, ...FIXED_WORDS, ...NEED_WORDS, ...BOUGHT_WORDS,
+      ...CATEGORIES.flatMap(cat => (cat.phrases || []).flatMap(phrase => phrase.split(' ')))
+    ].map(word => word.replace(/ё/g, 'е')));
+    const spellingIndex = new Map();
+    const typoIndex = new Map();
+    function indexWord(index, key, word) {
+      if (!index.has(key)) index.set(key, new Set());
+      index.get(key).add(word);
+    }
+    for (const word of vocabulary) {
+      if (!/^[а-я]{4,24}$/.test(word)) continue;
+      indexWord(spellingIndex, spellingKey(word), word);
+      if (word.length >= 5) {
+        for (const key of deletionKeys(word)) indexWord(typoIndex, key, word);
+      }
+    }
 
-        if (
-          allowTypo &&
-          tokenStem.length >= 6 &&
-          dictStem.length >= 6 &&
-          tokenStem.slice(0, 2) === dictStem.slice(0, 2) &&
-          damerauLevenshtein(tokenStem, dictStem) <= 1
-        ) {
-          return true;
+    function oneMistake(a, b) {
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0;
+      while (i < a.length && a[i] === b[i]) i++;
+      if (a.length !== b.length) {
+        return a.slice(i + Number(a.length > b.length)) === b.slice(i + Number(b.length > a.length));
+      }
+      if (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)) return true;
+      return a.length >= 6 && a.slice(i + 1) === b.slice(i + 1);
+    }
+
+    function correctWord(word) {
+      if (vocabulary.has(word) || symptomWords.has(word) || !/^[а-я]{4,24}$/.test(word)) return word;
+      const similar = spellingIndex.get(spellingKey(word));
+      if (similar?.size === 1) return similar.values().next().value;
+      if (word.length < 5) return word;
+      const matches = new Map();
+      for (const key of deletionKeys(word)) {
+        for (const candidate of typoIndex.get(key) || []) {
+          if (oneMistake(word, candidate)) matches.set(exactStemRu(candidate), candidate);
         }
       }
-      return false;
+      return matches.size === 1 ? matches.values().next().value : word;
     }
 
     function formatRub(num) {
@@ -2724,16 +2638,41 @@
       ];
     }
 
+    // Сохраняем общий признак у списка деталей в обе стороны от запятой.
+    const damageFormSet = new Set(DAMAGE_FORMS);
+    const pluralDamage = new Set((DICTS.damageAdjectives || []).map(base => base + 'ы'));
+    function groupPartLists(text) {
+      if (!text.includes(',')) return [text];
+      const groups = [];
+      for (const fragment of text.split(',')) {
+        const tokens = tokenizeClause(fragment);
+        const partList = tokens.some(t => matchWholeWords(t, ALL_OTHER_WORDS)) && tokens.every(t =>
+          t.raw === 'и' || /^(?:лев|прав|задн|передн)[а-я]+$/.test(t.raw) ||
+          (matchWholeWords(t, ALL_OTHER_WORDS) && !matchWholeWords(t, DEFECT_WORDS))
+        );
+        const starts = pluralDamage.has(tokens[0]?.raw);
+        const ends = pluralDamage.has(tokens.at(-1)?.raw);
+        const prev = groups.at(-1);
+        if (prev && ((partList && (prev.partList || prev.starts)) || (prev.partList && ends))) {
+          prev.text += ',' + fragment;
+          prev.partList &&= partList;
+        } else {
+          groups.push({ text: fragment, starts, partList });
+        }
+      }
+      return groups.map(group => group.text);
+    }
+
     function splitSubClauses(rawSegment) {
       return rawSegment
-        .split(/[.!?;,\n]+|\s+но\s+|\s+а\s+(?=[а-яё])|\s+и\s+(?=(?:нет|не\s+|надо|нужно|требует|пора|оборван|сломан|течет|течёт|стучит|гудит|горит|треснул|разбит|гнил|ржав|работает|поменял|заменил|осталось|придется|покрасить|перекрасить|красить|облить|варить|подварить|переварить))/i)
+        .split(/[.!?;\n]+|\s+но\s+|\s+а\s+(?=[а-яё])/i)
+        .flatMap(groupPartLists)
         .map((s) => s.replace(/_DOT_/g, '.').trim())
         .filter((s) => s.length > 2);
     }
 
     function parseClausesWithContext(text) {
-      const cleanText = sanitizeHomoglyphs(text);
-      const protectedText = cleanText.replace(/\b(незн|тыс|руб|г|км|т\.д|т\.п|др|пр|см|ул|д|кв)\./gi, '$1_DOT_');
+      const protectedText = text.replace(/\b(незн|тыс|руб|г|км|т\.д|т\.п|др|пр|см|ул|д|кв)\./gi, '$1_DOT_');
 
       const parenBlocks = [];
       const withPlaceholders = protectedText.replace(/\(([^()]+)\)/g, (_, inner) => {
@@ -2787,30 +2726,62 @@
     }
 
     function tokenizeClause(clause) {
-      const rawWords = clause.toLowerCase().match(/[а-яёa-z0-9-]+/gi) || [];
-      return rawWords.map((raw) => ({
-        raw,
-        stem: exactStemRu(raw)
-      }));
+      const clean = sanitizeHomoglyphs(clause).toLowerCase().replace(/ё/g, 'е')
+        .replace(/(^| )(рас|раз|по|вы|про|от|под)[ -]+([а-я]{3,})(?= |$)/g, (original, space, prefix, root) => {
+          const joined = prefix + root;
+          return damageFormSet.has(joined) ? space + joined : original;
+        });
+      const words = clean.match(/[а-яa-z0-9]+(?:-[а-яa-z0-9]+)*/g) || [];
+      return words.map(word => {
+        const raw = correctWord(word);
+        return { raw, stem: exactStemRu(raw) };
+      });
+    }
+
+    function splitConditions(clause) {
+      const segments = clause.text.split(/\s+(?:и|зато|однако|при этом)\s+/i);
+      const groups = [];
+      for (const text of segments) {
+        const tokens = tokenizeClause(text);
+        const hasPart = tokens.some(token => matchWholeWords(token, ALL_OTHER_WORDS));
+        const phrase = tokens.map(t => t.raw).join(' ');
+        const hasCondition = symptomPatterns.some(re => re.test(phrase)) || tokens.some(token =>
+          matchWholeWords(token, DEFECT_WORDS) || matchWholeWords(token, FIXED_WORDS) ||
+          /^(?:цел(?:ый|ое|ая|ые)?|исправ[а-я]*|норме|порядке|идеале|родн[а-я]+|новый|новые|новая|новое|работает|нет|без|не)$/.test(token.raw)
+        );
+        const last = groups.at(-1);
+        // Общее отрицание в перечислениях «без вмятин и царапин», «гнили и ржавчины нет».
+        const sharedNegation = last && (
+          (last.tokens.some(t => t.raw === 'без') && matchWholeWords(tokens[0] || {}, DEFECT_WORDS)) ||
+          (tokens.at(-1)?.raw === 'нет' && matchWholeWords(last.tokens.at(-1) || {}, DEFECT_WORDS))
+        );
+        if (last && (sharedNegation || !(last.hasPart && hasPart && last.hasCondition && hasCondition))) {
+          last.text += ' и ' + text;
+          last.tokens.push({ raw: 'и', stem: 'и' }, ...tokens);
+          last.hasPart ||= hasPart;
+          last.hasCondition ||= hasCondition;
+        } else {
+          groups.push({ ...clause, text, tokens, hasPart, hasCondition });
+        }
+      }
+      return groups.map(group => {
+        const normalized = group.tokens.map(token => token.raw).join(' ');
+        const repaired = !group.tokens.some(t => matchWholeWords(t, NEED_WORDS)) && (
+          group.tokens.some(t => t.raw !== 'восстановление' && matchWholeWords(t, FIXED_WORDS)) ||
+          HEALTHY_PHRASE_PATTERNS.some(re => re.test(normalized)) ||
+          WELD_NEGATED_PATTERNS.some(re => re.test(normalized))
+        );
+        return { ...group, normalized, repaired };
+      });
     }
 
     function isDefectNegated(tokens, defectIdx) {
-      const bezIdx = tokens.findIndex((t) => t.raw === 'без');
-      if (bezIdx !== -1 && defectIdx > bezIdx) {
-        return true;
-      }
-
+      if (tokens.some((token, i) => i < defectIdx && token.raw === 'без')) return true;
       for (let j = Math.max(0, defectIdx - 2); j < defectIdx; j++) {
-        if (tokens[j].raw === 'не' || tokens[j].raw === 'ни') {
-          return true;
-        }
+        if (['не', 'ни'].includes(tokens[j].raw)) return true;
       }
-
-      if (defectIdx + 1 < tokens.length && tokens[defectIdx + 1].raw === 'нет') {
-        return true;
-      }
-
-      return false;
+      // «Нет бампера» — деталь отсутствует. «Нет повреждений бампера» — дефект отрицают.
+      return tokens.some((token, i) => i !== defectIdx && ['нет', 'нету'].includes(token.raw));
     }
 
     function hasPhraseMatch(clauseLower, phrases) {
@@ -2826,11 +2797,11 @@
 
     function detectWeldHint(tokenizedClauses, isVisualOrUser = false) {
       for (const item of tokenizedClauses) {
-        const lower = item.text.toLowerCase().replace(/ё/g, 'е');
-        if (WELD_NEGATED_PATTERNS.some((re) => re.test(lower))) {
+        const lower = item.normalized;
+        if (item.repaired || WELD_NEGATED_PATTERNS.some((re) => re.test(lower))) {
           continue;
         }
-        const hitIdx = item.tokens.findIndex((t) => matchWholeWords(t, WELD_KEYWORDS, true));
+        const hitIdx = item.tokens.findIndex((t) => matchWholeWords(t, WELD_KEYWORDS));
         if (hitIdx !== -1 && !isDefectNegated(item.tokens, hitIdx)) {
           let displayPhrase = item.text;
           if (item.hostId !== null) {
@@ -2839,22 +2810,35 @@
           }
           return { phrase: displayPhrase };
         }
-        if (isVisualOrUser && PHOTO_SEVERE_RUST_PATTERN.test(lower)) {
+        if (isVisualOrUser && hitIdx === -1 && !/(?:^| )(?:не|без|нет) /.test(lower) && PHOTO_SEVERE_RUST_PATTERN.test(lower)) {
           return { phrase: item.text };
         }
       }
       return null;
     }
 
-    function analyzeClauseForCategory(clause, tokens, cat) {
-      const clauseLower = clause.toLowerCase();
+    function analyzeClauseForCategory(item, cat) {
+      const { normalized: clauseLower, tokens } = item;
+      const original = sanitizeHomoglyphs(item.text).toLowerCase().replace(/ё/g, 'е');
+      const glassKinds = { rear_trunk_glass: /задн[а-я]* стек|стек[а-я]* багажника/, side_glass: /(?:боков|дверн)[а-я]* (?:стек|окон|окн)/, windshield: /лобов[а-я]*/ };
+      if (glassKinds[cat.id]?.test(original) && !item.repaired &&
+          !/(?:тониров|брониров|защитн|антиграв|не закле|без пленки)/.test(original) &&
+          /(?:вместо|проем|заклеен|затянут|замотан|отсутств|вообще нет)/.test(original) &&
+          /пленк|скотч|полиэтилен|вообще нет|отсутств/.test(original)) return { matched: true };
+      const symptom = DICTS.symptoms?.[cat.id]?.exec(clauseLower);
+      if (cat.id === 'battery' && /(?:^| )(?:без (?:акб|аккум(?:улятор)?а)|со своим (?:акб|аккум(?:улятор)?ом)|акб отсутствует)(?: |$)/.test(clauseLower)
+          && !item.repaired && !/не (?:нужно|надо|приезжа)/.test(clauseLower)) return { matched: true };
+      if (item.repaired || (cat.damageOnly && !symptom)) return null;
+      if (cat.id === 'local_paint_rust' && /(?:стекл|лобов|лобаш|фар[а-я]*|зеркал)/.test(clauseLower)
+          && !/(?:кузов|лкп|краск|капот|крыл|бампер)/.test(clauseLower)) return null;
+      if (cat.id === 'generic_glass' && /(?:обогрев|подогрев|стеклоподъемник|доводчик)/.test(clauseLower)) return null;
 
       if (cat.excludePhrases && hasPhraseMatch(clauseLower, cat.excludePhrases)) {
         return null;
       }
 
-      if (cat.excludeWords && tokens.some((t) => matchWholeWords(t, cat.excludeWords, false))) {
-        const hasDirectDamage = tokens.some((t) => matchWholeWords(t, DIRECT_DAMAGE_WORDS, false));
+      if (cat.excludeWords && tokens.some((t) => matchWholeWords(t, cat.excludeWords))) {
+        const hasDirectDamage = tokens.some((t) => matchWholeWords(t, DIRECT_DAMAGE_WORDS));
         if (!hasDirectDamage) return null;
       }
 
@@ -2863,13 +2847,14 @@
 
       if (!phraseMatched && cat.words && cat.words.length > 0) {
         for (let i = 0; i < tokens.length; i++) {
-          if (matchWholeWords(tokens[i], cat.words, true)) {
+          if (matchWholeWords(tokens[i], cat.words)) {
             const prevWord = i > 0 ? tokens[i - 1].raw : '';
             if (LOCATION_PREPOSITIONS.has(prevWord)) {
               const hasAnotherPartInClause = tokens.some((otherT, otherIdx) =>
                 otherIdx !== i &&
-                !matchWholeWords(otherT, cat.words, true) &&
-                matchWholeWords(otherT, ALL_OTHER_WORDS, false)
+                !matchWholeWords(otherT, cat.words) &&
+                !matchWholeWords(otherT, DEFECT_WORDS) &&
+                matchWholeWords(otherT, ALL_OTHER_WORDS)
               );
               if (hasAnotherPartInClause) {
                 continue;
@@ -2881,51 +2866,41 @@
         }
       }
 
-      if (!phraseMatched && partIndex === -1) return null;
+      const standalone = cat.id === 'engine_diagnostics' && /(?:не заводит|не запускается|не схватывает|плавают обороты|пропала тяга)/.test(clauseLower);
+      if (!phraseMatched && partIndex === -1 && !standalone) return null;
 
-      const hasNeedWord = tokens.some((t) => matchWholeWords(t, NEED_WORDS, false));
-
-      if (!hasNeedWord) {
-        if (HEALTHY_PHRASE_PATTERNS.some((re) => re.test(clauseLower))) {
-          return null;
-        }
-        if (tokens.some((t) => matchWholeWords(t, FIXED_WORDS, false))) {
-          return null;
-        }
-      }
+      // Не добавляем общую работу поверх явно названного узла в той же фразе.
+      if (cat.id === 'body_repair' && partIndex >= 0 && /^(?:машин[а-я]*|автомобил[а-я]*|авто)$/.test(tokens[partIndex].raw)
+          && tokens.some(t => matchWholeWords(t, ALL_OTHER_WORDS) && !matchWholeWords(t, cat.words))) return null;
+      if (cat.id === 'body_repair' && /(?:^| )(?:двер[а-я]*|крыл[а-я]*|бампер[а-я]*|капот[а-я]*|багажник[а-я]*)(?: |$)/.test(clauseLower)) return null;
+      if (cat.id === 'engine_overhaul' && (DICTS.symptoms.engine_diagnostics.test(clauseLower) ||
+          DICTS.symptoms.oil_consumption_seals.test(clauseLower)) && !/(?:заклини|стуч|капитал|замен|компресс|вкладыш)/.test(clauseLower)) return null;
+      if (cat.id === 'engine_diagnostics' && /(?:^| )(?:стартер|акб|бензонасос|аккумулятор)(?: |$)/.test(clauseLower)) return null;
 
       let hasActiveDefect = false;
+      if (symptom) {
+        const start = symptom.index + symptom[0].length - symptom[0].trimStart().length;
+        const symptomIndex = clauseLower.slice(0, start).split(' ').length - 1;
+        hasActiveDefect = !isDefectNegated(tokens, symptomIndex);
+      }
+      if (cat.damageOnly && !hasActiveDefect) return null;
+      if (/(?:^| )(?:под замену|на замену|к замене|на выброс|в утиль|под ремонт|в хлам|в хламе|на свалку|через раз|просит ремонта)(?: |$)/.test(clauseLower)
+          && !/(?:^| )(?:не|без) /.test(clauseLower)) hasActiveDefect = true;
 
-      if (partIndex !== -1) {
-        const matchedToken = tokens[partIndex];
-        if (matchWholeWords(matchedToken, DEFECT_WORDS, false) && !isDefectNegated(tokens, partIndex)) {
-          hasActiveDefect = true;
-        }
+      if (!hasActiveDefect) {
+        const lighting = ['headlights', 'taillights', 'bulbs_light', 'fog_lights', 'turn_signals'].includes(cat.id);
+        hasActiveDefect = tokens.some((token, i) => {
+          if (token.raw === 'не' && tokens[i + 1] && matchWholeWords(tokens[i + 1], BAD_WHEN_NEGATED_WORDS)) {
+            return true;
+          }
+          if (lighting && ['горят', 'горит'].includes(token.raw)) return false;
+          return matchWholeWords(token, DEFECT_WORDS) && !isDefectNegated(tokens, i);
+        });
       }
 
       if (!hasActiveDefect) {
-        for (let i = 0; i < tokens.length; i++) {
-          if (i === partIndex) continue;
-          const t = tokens[i];
-
-          if (t.raw === 'не' && i + 1 < tokens.length) {
-            const nextT = tokens[i + 1];
-            if (matchWholeWords(nextT, BAD_WHEN_NEGATED_WORDS, false)) {
-              hasActiveDefect = true;
-              break;
-            }
-          }
-
-          if (matchWholeWords(t, DEFECT_WORDS, false) && !isDefectNegated(tokens, i)) {
-            hasActiveDefect = true;
-            break;
-          }
-        }
-      }
-
-      if (!hasActiveDefect) {
-        const netIdx = tokens.findIndex((t) => t.raw === 'нет');
-        const hasAnyDefectWord = tokens.some((t) => matchWholeWords(t, DEFECT_WORDS, false));
+        const netIdx = tokens.findIndex((t) => t.raw === 'нет' || t.raw === 'нету');
+        const hasAnyDefectWord = tokens.some((t) => matchWholeWords(t, DEFECT_WORDS));
         if (netIdx !== -1 && !hasAnyDefectWord) {
           if (phraseMatched || (partIndex !== -1 && Math.abs(netIdx - partIndex) <= 3)) {
             hasActiveDefect = true;
@@ -2951,7 +2926,7 @@
       }
 
       for (const item of relatedItems) {
-        if (item.tokens.some((t) => matchWholeWords(t, BOUGHT_WORDS, false))) {
+        if (item.tokens.some((t) => matchWholeWords(t, BOUGHT_WORDS))) {
           return true;
         }
         if (BOUGHT_PHRASES.some((re) => re.test(item.text))) {
@@ -2969,28 +2944,33 @@
       return 1;
     }
 
-    function analyzeSingleSource(text, make, model, gen, sourceType = 'listing') {
-      if (!text || !text.trim()) {
+    function analyzeSingleSource(text, make, model, gen, sourceType = 'listing', detectedIds = []) {
+      if (!text?.trim() && !detectedIds.length) {
         return { items: [], paintHint: null, weldHint: null };
       }
 
       const seg = detectSegmentMultiplier(make, model);
-      const structuredClauses = parseClausesWithContext(text);
-      const tokenizedClauses = structuredClauses.map((c) => ({
-        ...c,
-        tokens: tokenizeClause(c.text)
-      }));
+      const structuredClauses = parseClausesWithContext(text || '');
+      const tokenizedClauses = structuredClauses.flatMap(splitConditions);
+      // В объявлениях уточнение о выполненном ремонте часто стоит после запятой.
+      for (let i = 1; i < tokenizedClauses.length; i++) {
+        const next = tokenizedClauses[i];
+        if (!next.hasPart && next.tokens.some(t => matchWholeWords(t, FIXED_WORDS)) && next.repaired) {
+          tokenizedClauses[i - 1].repaired = true;
+        }
+      }
       const rawFound = [];
       const sourceLabel = sourceType === 'photo'
         ? 'Найдено по фото'
         : (sourceType === 'user' ? 'По твоему комментарию' : 'Найдено по фразе');
 
       for (const cat of CATEGORIES) {
-        let matchedItem = null;
+        // У локальной модели уже есть ID из каталога, повторный разбор текста не нужен.
+        let matchedItem = detectedIds.includes(cat.id) ? { text: '', hostId: null } : null;
         let finalQuerySuffix = cat.querySuffix;
 
         for (const item of tokenizedClauses) {
-          const res = analyzeClauseForCategory(item.text, item.tokens, cat);
+          const res = analyzeClauseForCategory(item, cat);
           if (res && res.matched) {
             matchedItem = item;
             finalQuerySuffix = res.querySuffix || cat.querySuffix;
@@ -3002,7 +2982,9 @@
           let minCalc;
           let maxCalc;
           const alreadyBought = sourceType === 'listing' && cat.type === 'part' && isPartAlreadyBought(matchedItem, tokenizedClauses);
-          const pairCount = detectPairCount(matchedItem.text, cat);
+          const numberWords = { два: 2, две: 2, три: 3, четыре: 4, пять: 5, шесть: 6 };
+          const glassCount = cat.id === 'side_glass' && matchedItem.text.toLowerCase().match(/(?:^| )(два|две|три|четыре|пять|шесть|[1-8]) (?:боков|дверн)/);
+          const pairCount = glassCount ? numberWords[glassCount[1]] || Number(glassCount[1]) : detectPairCount(matchedItem.text, cat);
 
           let displayPhrase = matchedItem.text;
           if (matchedItem.hostId !== null) {
@@ -3032,19 +3014,20 @@
           }
 
           if (pairCount > 1) {
-            reasonText += ' Учтено сразу 2 элемента.';
+            reasonText += ` Количество в смете — ${pairCount} шт.`;
           }
 
           if (alreadyBought) {
             reasonText += ' Запчасть уже куплена продавцом — учтена только стоимость установки.';
           }
 
+          if (sourceType === 'photo') reasonText = `По фото · ${seg.label}.`;
           rawFound.push({
             id: cat.id,
-            title: cat.title,
+            title: cat.title + (cat.id === 'side_glass' && pairCount > 1 ? ` × ${pairCount}` : ''),
             isPaint: Boolean(cat.isPaint),
             paintScope: cat.paintScope || 'local',
-            displayPhrase,
+            displayPhrase: sourceType === 'photo' ? '' : displayPhrase,
             min: minCalc,
             max: maxCalc,
             type: cat.type,
@@ -3073,7 +3056,7 @@
     }
 
     function runPrioritizedRules(photoText, userText, listingText, make, model, gen) {
-      const photoRes = analyzeSingleSource(photoText, make, model, gen, 'photo');
+      const photoRes = analyzeSingleSource(photoText, make, model, gen, 'photo', photoAnalysis?.ids);
       const userRes = analyzeSingleSource(userText, make, model, gen, 'user');
       const listingRes = analyzeSingleSource(listingText, make, model, gen, 'listing');
 
@@ -3105,87 +3088,31 @@
         }
       }
 
-      let filtered = mergedItems.filter((item) => !overriddenIds.has(item.id));
-
-      if (weldEnabled) {
-        filtered = filtered.filter((item) => !isOverlappingWeldItem(item));
+      if (seenIds.has('headlights') || seenIds.has('taillights')) overriddenIds.add('lamp_repair');
+      if (seenIds.has('tires')) overriddenIds.add('flat_tire');
+      if (['bumper','fender','hood','door_body','trunk_lid'].some(id => seenIds.has(id))) {
+        overriddenIds.add('exterior_crack');
+        if (photoAnalysis?.ids?.length && !userRes.items.some(item => item.id === 'body_repair')) {
+          overriddenIds.add('body_repair');
+        }
       }
+      const filtered = mergedItems.filter((item) => !overriddenIds.has(item.id));
 
       const paintHint =
-        (photoText.trim() ? aiPhotoHints.paint : null) ||
+        (photoAnalysis?.suggestPaint ? { scope: photoAnalysis.paintScope } : null) ||
         photoRes.paintHint ||
         userRes.paintHint ||
         listingRes.paintHint ||
         null;
 
       const weldHint =
-        (photoText.trim() ? aiPhotoHints.weld : null) ||
+        photoAnalysis?.suggestWeld ||
         photoRes.weldHint ||
         userRes.weldHint ||
         listingRes.weldHint ||
         null;
 
       return { items: filtered, paintHint, weldHint };
-    }
-
-    async function tryAiAnalyze(photoText, userText, listingText, make, model, gen, localItems) {
-      const apiKey = getOptionalOpenRouterKey();
-      if (!apiKey) return localItems;
-
-      const sections = [];
-      if (photoText.trim()) sections.push(`[ПРИОРИТЕТ 1 — ВЫВОД НЕЙРОСЕТИ ПО ФОТО]:\n${photoText.trim()}`);
-      if (userText.trim()) sections.push(`[ПРИОРИТЕТ 2 — КОММЕНТАРИЙ ПОКУПАТЕЛЯ]:\n${userText.trim()}`);
-      if (listingText.trim()) sections.push(`[ПРИОРИТЕТ 3 — ТЕКСТ ПРОДАВЦА (МОЖЕТ ПРИУКРАШИВАТЬ)]:\n${listingText.trim()}`);
-
-      const prompt = [
-        'Ты опытный автоподборщик и мастер СТО в России. Выдели ТОЛЬКО реальные неисправности и повреждения.',
-        'ПРИОРИТЕТ ИСТОЧНИКОВ: Вывод нейросети по фото (Приоритет 1) и Комментарий покупателя (Приоритет 2) ВСЕГДА важнее текста продавца (Приоритет 3). Продавцы часто врут («только косметика», «без гнили», «всё в идеале»). Если по фото или комментарию покупателя видны серьёзные дефекты, игнорируй отговорки продавца.',
-        'Объединяй в одну позицию ТОЛЬКО детали одного узла, которые меняются одним комплектом при разборе (например, комплект ГРМ или комплект сцепления). НЕ объединяй разные системы и мелочи в одну позицию (дворники и омыватель, фары и бампер, аккумулятор и генератор выводи раздельно).',
-        'НЕ добавляй покраску кузова и сварочные работы (они регулируются отдельными тумблерами в интерфейсе), НЕ дублируй одну и ту же проблему разными позициями.',
-        `Автомобиль: ${make || 'не указана'} ${model || ''} ${gen || ''}.`,
-        sections.join('\n\n'),
-        'Верни строго JSON-массив без markdown: [{"title":"Название позиции","min":5000,"max":12000,"type":"part или service","querySuffix":"короткий запрос 1-2 слова для поиска запчасти","reason":"коротко из чего сложилась цена"}]'
-      ].join('\n');
-
-      try {
-        const resp = await fetch(AI_CONFIG.openrouterEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`
-          },
-          body: JSON.stringify({
-            model: getOptionalOpenRouterModel(),
-            messages: [{ role: 'user', content: prompt }],
-            temperature: 0.15
-          })
-        });
-
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        const raw = data?.choices?.[0]?.message?.content || '';
-        const cleaned = raw.replace(/```json|```/gi, '').trim();
-        const parsed = JSON.parse(cleaned);
-        if (!Array.isArray(parsed)) throw new Error('Некорректный формат');
-
-        return parsed.map((row, idx) => {
-          const itemType = row.type === 'service' ? 'service' : 'part';
-          const suffix = String(row.querySuffix || row.title || 'запчасти');
-          const minVal = Math.max(0, Number(row.min) || 2000);
-          const maxVal = Math.max(minVal, Number(row.max) || minVal + 3000);
-          return {
-            id: `ai_${idx}_${Date.now()}`,
-            title: String(row.title || 'Позиция по объявлению'),
-            min: minVal,
-            max: maxVal,
-            type: itemType,
-            querySuffix: suffix,
-            reason: String(row.reason || 'Оценка по рынку РФ под данную модель.')
-          };
-        });
-      } catch (_) {
-        return localItems;
-      }
     }
 
     function render() {
@@ -3225,10 +3152,18 @@
       updateSpeedometer(repairMin, repairMax, ownershipAdd);
 
       const listEl = el('itemsList');
+      const glassItems = stateItems.filter(i => ['windshield','rear_trunk_glass','side_glass','generic_glass'].includes(i.id));
+      el('glassReview').hidden = !(glassItems.length === 1 && !glassItems[0].title.includes('×') &&
+        /стекла|стекол/.test(sanitizeHomoglyphs(el('listingText').value).toLowerCase().replace(/ё/g,'е')));
       listEl.innerHTML = '';
 
       if (stateItems.length === 0) {
-        listEl.innerHTML = '<p class="note">Дефектов или требуемых вложений пока не найдено — вставь фото или описание выше и нажми «Рассчитать вложения».</p>';
+        const empty = document.createElement('p');
+        empty.className = 'note';
+        empty.textContent = detectedPaintHint && !paintEnabled
+          ? 'Покраска пока не включена в сумму. Проверь подсказку у переключателя покраски.'
+          : 'Пока нет позиций. Добавь их вручную или уточни описание на шаге «Данные авто».';
+        listEl.appendChild(empty);
         return;
       }
 
@@ -3238,15 +3173,15 @@
 
         const freshLinks = buildSearchLinks(make, model, gen, item.querySuffix || item.title, item.type, region);
         const linksHtml = freshLinks
-          .map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`)
+          .map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`)
           .join('');
 
         card.innerHTML = `
           <div class="item-top">
-            <div class="item-title">${item.title}</div>
+            <div class="item-title"></div>
             <div class="item-price">${formatRub(item.min)} – ${formatRub(item.max)}</div>
           </div>
-          <div class="item-reason">${item.reason}</div>
+          <div class="item-reason"></div>
           <div class="edit-row" id="editRow_${index}">
             <input type="number" min="0" step="500" id="editMin_${index}" value="${item.min}" placeholder="Мин, ₽" />
             <input type="number" min="0" step="500" id="editMax_${index}" value="${item.max}" placeholder="Макс, ₽" />
@@ -3258,6 +3193,8 @@
             <button class="btn-small btn-danger" type="button" data-del="${index}">Удалить</button>
           </div>
         `;
+        card.querySelector('.item-title').textContent = item.title;
+        card.querySelector('.item-reason').textContent = item.reason;
         listEl.appendChild(card);
       });
 
@@ -3275,6 +3212,7 @@
           const newMax = Math.max(newMin, Number(el(`editMax_${idx}`).value) || newMin);
           stateItems[idx].min = newMin;
           stateItems[idx].max = newMax;
+          stateItems[idx].edited = true;
           saveState();
           render();
         });
@@ -3291,6 +3229,7 @@
           }
           if (removed && removed.id === 'manual_weld_job') {
             weldEnabled = false;
+            syncManualWorksInItems();
             refreshWeldUI();
           }
           saveState();
@@ -3299,16 +3238,13 @@
       });
     }
 
+    let restoring = false;
     function saveState() {
-      try {
-        localStorage.setItem('car_calc_ai_prefs', JSON.stringify({
-          apiKey: el('openrouterKeyInput').value || '',
-          model: el('openrouterModelInput').value || 'google/gemini-2.5-flash'
-        }));
-      } catch (_) {}
-
+      if (restoring || el('listingText').defaultValue) return;
       try {
         localStorage.setItem('car_calc_state_v29', JSON.stringify({
+          lastCalculation,
+          coveredByWelding,
           make: selectedMake,
           model: selectedModel,
           gen: el('carGen').value,
@@ -3316,8 +3252,6 @@
           carPrice: parseCarPrice(),
           listingText: el('listingText').value,
           userComment: el('userComment').value,
-          aiPhotoComment: el('aiPhotoComment').value,
-          aiPhotoHints,
           paintEnabled,
           paintScope,
           paintTier,
@@ -3337,15 +3271,7 @@
     }
 
     function loadState() {
-      try {
-        const aiRaw = localStorage.getItem('car_calc_ai_prefs');
-        if (aiRaw) {
-          const aiSaved = JSON.parse(aiRaw);
-          if (aiSaved.apiKey !== undefined) el('openrouterKeyInput').value = aiSaved.apiKey;
-          if (aiSaved.model) el('openrouterModelInput').value = aiSaved.model;
-        }
-      } catch (_) {}
-
+      restoring = true;
       try {
         const raw =
           localStorage.getItem('car_calc_state_v29') ||
@@ -3379,13 +3305,8 @@
         }
         if (saved.listingText !== undefined) el('listingText').value = saved.listingText;
         if (saved.userComment !== undefined) el('userComment').value = saved.userComment;
-        if (saved.aiPhotoComment !== undefined) el('aiPhotoComment').value = saved.aiPhotoComment;
-        if (saved.aiPhotoHints && typeof saved.aiPhotoHints === 'object') {
-          aiPhotoHints = {
-            paint: saved.aiPhotoHints.paint || null,
-            weld: saved.aiPhotoHints.weld || null
-          };
-        }
+        lastCalculation = saved.lastCalculation || '';
+        if (Array.isArray(saved.coveredByWelding)) coveredByWelding = saved.coveredByWelding;
         if (typeof saved.paintEnabled === 'boolean') paintEnabled = saved.paintEnabled;
         if (saved.paintScope === 'local' || saved.paintScope === 'full') paintScope = saved.paintScope;
         if (['budget', 'medium', 'expensive'].includes(saved.paintTier)) paintTier = saved.paintTier;
@@ -3394,62 +3315,138 @@
         if (['budget', 'medium', 'expensive'].includes(saved.weldTier)) weldTier = saved.weldTier;
         if (saved.detectedWeldHint) detectedWeldHint = saved.detectedWeldHint;
         if (Array.isArray(saved.items)) stateItems = saved.items;
-      } catch (_) {}
+      } catch (_) {
+        // Расчёт доступен и без локального хранилища.
+      } finally {
+        restoring = false;
+      }
     }
 
-    async function handleCalculate() {
-      const make = selectedMake;
-      const model = selectedModel;
+    function handleCalculate() {
+      const listing = el('listingText').value.trim();
+      const comment = el('userComment').value.trim();
       const gen = el('carGen').value;
-      const photoText = el('aiPhotoComment').value || '';
-      const userText = el('userComment').value || '';
-      const listingText = el('listingText').value || '';
-
-      if (!photoText.trim()) {
-        aiPhotoHints = { paint: null, weld: null };
+      const inputs = JSON.stringify(['damage-v4', Boolean(photoAnalysis), selectedMake, selectedModel, gen, listing, comment, attachedPhotos.map(p => p.id)]);
+      if (inputs !== lastCalculation) {
+        const photoText = photoAnalysis?.visualComment || '';
+        const result = runPrioritizedRules(photoText, comment, listing, selectedMake, selectedModel, gen);
+        detectedPaintHint = result.paintHint;
+        detectedWeldHint = result.weldHint;
+        const previous = [...stateItems, ...coveredByWelding];
+        const edits = new Map(previous.filter(item => item.edited).map(item => [item.id, item]));
+        const manual = stateItems.filter(item => item.id.startsWith('custom_') || item.id.startsWith('manual_'));
+        for (const item of result.items) {
+          const edit = edits.get(item.id);
+          if (edit && edit.reason === item.reason) {
+            item.min = edit.min;
+            item.max = edit.max;
+            item.edited = true;
+          }
+        }
+        stateItems = [...result.items, ...manual];
+        coveredByWelding = [];
+        lastCalculation = inputs;
       }
-
-      const btn = el('calcBtn');
-      btn.disabled = true;
-
-      if (!photoText.trim() && !userText.trim() && !listingText.trim()) {
-        detectedPaintHint = null;
-        detectedWeldHint = null;
-        stateItems = [];
-      } else {
-        const { items: localItems, paintHint, weldHint } = runPrioritizedRules(
-          photoText,
-          userText,
-          listingText,
-          make,
-          model,
-          gen
-        );
-        detectedPaintHint = paintHint;
-        detectedWeldHint = weldHint;
-        stateItems = await tryAiAnalyze(photoText, userText, listingText, make, model, gen, localItems);
-      }
-
       syncManualWorksInItems();
       refreshPaintUI();
       refreshWeldUI();
-      refreshOwnershipUI();
-      saveState();
       render();
-      btn.disabled = false;
     }
 
-    el('toggleAiSettingsBtn').addEventListener('click', () => {
-      el('aiSettingsDrawer').classList.toggle('open');
+    const steps = [el('photosStep'), el('detailsStep'), el('estimateStep')];
+    const stepButtons = document.querySelectorAll('[data-step]');
+    let waitingForEstimate = false;
+
+    function updateNavigation() {
+      for (const button of stepButtons) {
+        const destination = Number(button.dataset.step);
+        button.disabled = preparingPhotos || (waitingForEstimate && destination === 3);
+        if (button.hasAttribute('aria-controls')) {
+          if (destination === currentStep) button.setAttribute('aria-current', 'step');
+          else button.removeAttribute('aria-current');
+          button.classList.toggle('complete', destination < currentStep);
+        }
+      }
+      el('calcBtn').textContent = waitingForEstimate ? 'Анализ фото…' : 'Рассчитать вложения';
+      el('photoDropzone').inert = preparingPhotos;
+      el('clearAllPhotosBtn').disabled = preparingPhotos;
+    }
+
+    function showStep(number) {
+      closeDropdowns();
+      currentStep = number;
+      steps.forEach((section, index) => section.hidden = index !== number - 1);
+      if (number === 2) refreshAllTextareas();
+      updateNavigation();
+      saveState();
+      steps[number - 1].focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+
+    async function goToStep(number) {
+      if (number === currentStep || preparingPhotos) return;
+      if (number === 1) {
+        waitingForEstimate = false;
+        showStep(1);
+        return;
+      }
+      if (currentStep === 1) startPhotoAnalysis();
+      if (number === 2 || photoTask) showStep(2);
+      if (number !== 3) return;
+      if (photoTask) {
+        waitingForEstimate = true;
+        updateNavigation();
+        const pending = photoTask;
+        await pending;
+        if (!waitingForEstimate || currentStep !== 2 || photoTask) return;
+        waitingForEstimate = false;
+      }
+      handleCalculate();
+      showStep(3);
+    }
+
+    stepButtons.forEach(button => {
+      button.addEventListener('click', () => goToStep(Number(button.dataset.step)));
     });
 
-    el('openrouterKeyInput').addEventListener('input', saveState);
-    el('openrouterModelInput').addEventListener('input', saveState);
+    function fillListingFields(fields) {
+      const match = matchCatalogMakeAndModel(
+        String(fields.make || selectedMake), String(fields.model || ''), String(fields.generation || '')
+      );
+      const compatible = !selectedMake || selectedMake === match.make;
+      if (match.make && compatible && (!selectedModel || selectedModel === match.model)) {
+        const generation = match.gen || ListingImport.generation(
+          match.make, match.model, Number(fields.year), fields.description
+        );
+        if (!el('carGen').value && (!selectedModel || generation)) {
+          applyMakeSelection(match.make, match.model, generation);
+        }
+      }
+      if (fields.city && !el('carRegion').value.trim()) applyRegionSelection(String(fields.city).slice(0, 100));
+      const price = String(fields.price || '').replace(/[^0-9]/g, '');
+      if (!parseCarPrice() && /^\d{4,9}$/.test(price)) {
+        el('carPrice').value = price;
+        formatPriceInput();
+      }
+      if (fields.description && !el('listingText').value.trim()) {
+        el('listingText').value = String(fields.description).slice(0, 10000);
+        refreshAllTextareas();
+      }
+      if (compatible && Number(fields.hp) > 0 && Number(fields.hp) < 3000) {
+        el('specHp').value = Number(fields.hp);
+        refreshOwnershipUI();
+      }
+      saveState();
+    }
+
+    el('listingText').addEventListener('paste', event => {
+      const text = event.clipboardData?.getData('text/plain') || '';
+      const fields = ListingImport.fromText(text);
+      if (fields.make || fields.price) fillListingFields(fields);
+    });
 
     el('photoEmptyState').addEventListener('click', () => el('photoFilesInput').click());
-    el('selectPhotosBtn').addEventListener('click', () => el('photoFilesInput').click());
     el('clearAllPhotosBtn').addEventListener('click', clearAllPhotos);
-    el('analyzePhotosBtn').addEventListener('click', handleAnalyzePhotos);
 
     el('photoFilesInput').addEventListener('change', (e) => {
       addPhotoFiles(e.target.files);
@@ -3473,6 +3470,7 @@
     });
 
     document.addEventListener('paste', (e) => {
+      if (currentStep !== 1 || preparingPhotos) return;
       const items = e.clipboardData?.items;
       if (!items) return;
       const imageFiles = [];
@@ -3783,20 +3781,26 @@
       updateSpeedometer(totalMin, totalMax, ownershipAdd);
     });
 
-    el('listingText').addEventListener('input', refreshAllTextareas);
-    el('userComment').addEventListener('input', refreshAllTextareas);
-    el('aiPhotoComment').addEventListener('input', refreshAllTextareas);
+    for (const field of [el('listingText'), el('userComment')]) {
+      field.addEventListener('input', () => {
+        refreshAllTextareas();
+        saveState();
+      });
+    }
 
-    el('calcBtn').addEventListener('click', handleCalculate);
-
-    el('clearBtn').addEventListener('click', () => {
+    function clearCalculation() {
       applyMakeSelection('', '', '', true);
       clearAllPhotos();
       el('carPrice').value = '';
       el('listingText').value = '';
       el('userComment').value = '';
-      el('aiPhotoComment').value = '';
-      aiPhotoHints = { paint: null, weld: null };
+      el('carRegion').value = '';
+      selectedRegion = '';
+      el('customTitle').value = '';
+      el('customMin').value = '';
+      el('customMax').value = '';
+      lastCalculation = '';
+      coveredByWelding = [];
       paintEnabled = false;
       paintScope = 'local';
       paintTier = 'medium';
@@ -3811,13 +3815,16 @@
       el('specFuel').value = '8.0';
       el('specHp').value = '120';
       stateItems = [];
+      updateClearButtons();
+      updateMarketPriceLink();
       refreshPaintUI();
       refreshWeldUI();
       refreshOwnershipUI();
-      refreshAllTextareas();
-      saveState();
       render();
-    });
+      showStep(1);
+    }
+
+    el('clearBtn').addEventListener('click', clearCalculation);
 
     el('addCustomBtn').addEventListener('click', () => {
       const title = el('customTitle').value.trim();
@@ -3853,8 +3860,9 @@
     }
 
     syncAdRails();
+    updateNavigation();
     renderPhotoWindow();
-    loadState();
+    if (!el('listingText').defaultValue) loadState();
     syncManualWorksInItems();
     refreshPaintUI();
     refreshWeldUI();
