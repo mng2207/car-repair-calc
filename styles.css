@@ -80,6 +80,7 @@ h1 { margin: 0 0 6px; font-size: 1.55rem; }
 .panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
 
 [hidden] { display: none !important; }
+.step { margin-bottom: 18px; }
 html { scroll-padding-top: 3.5rem; }
 .step:focus-visible {
   outline: 2px solid var(--accent);
