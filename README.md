@@ -32,7 +32,12 @@ A web application for estimating hidden investments, repair costs, and the feasi
 
 
 
-\* `index.html` — main UI, parsing logic, calculations, and visualization.
+* `index.html` and `styles.css` — markup and responsive styling for the three steps.
+* `app.js` — UI, photo uploads, estimate editing and persistence.
+* `repair-estimate.js` — text parsing, merging photo findings and repair pricing.
+* `ownership.js` — annual costs and regional vehicle tax.
+* `server.py` — local server with optional photo API support. GitHub Pages runs the models in the browser.
+* `tests/parts-db.test.cjs` — check the catalog and sample estimates with `node tests/parts-db.test.cjs`.
 
 \* `car\_specs\_db.js` — database of makes, models, generations, and specs (fuel consumption, horsepower).
 

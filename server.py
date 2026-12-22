@@ -29,6 +29,7 @@ PHOTO_PROMPT = """Ты автоподборщик. Оцени только ви�
 {"make":"","model":"","generation":"","year":"","city":"","price":"","description":"",
 "visualComment":"","suggestPaint":false,"paintScope":"local","suggestWeld":false}"""
 FILES = {
+    'styles.css', 'app.js', 'repair-estimate.js', 'ownership.js',
     'index.html', 'parts_db.js', 'car_specs_db.js', 'regions_db.js', 'parser_dicts.js',
     'listing_import.js', 'vision-worker.js', 'favicon.ico', 'favicon-96x96.png', 'robots.txt', 'sitemap.xml',
     'googled4492c7639bea6f7.html',
