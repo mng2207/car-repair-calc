@@ -33,6 +33,19 @@ FILES = {
     'index.html', 'parts_db.js', 'car_specs_db.js', 'regions_db.js', 'parser_dicts.js',
     'listing_import.js', 'vision-worker.js', 'favicon.ico', 'favicon-96x96.png', 'robots.txt', 'sitemap.xml',
     'googled4492c7639bea6f7.html',
+    'assets/body.jpg', 'assets/glass.jpg', 'assets/inspection.jpg',
+    'assets/logo.svg', 'assets/manrope-latin.woff2', 'assets/manrope.woff2',
+    'assets/market.jpg', 'assets/oswald-cyrillic.woff2', 'assets/oswald-latin.woff2',
+    'assets/parts.jpg', 'assets/pass-sm.webp', 'assets/pass.webp',
+    'assets/sedan.webp', 'assets/sponsor.webp', 'beta.css',
+    'beta.js', 'foundation.css', 'fuel-data.js',
+    'fuel.css', 'fuel.html', 'fuel.js',
+    'garage.css', 'garage.js', 'guides.css',
+    'guides/body.html', 'guides/buying.html', 'guides/glass.html',
+    'inspection.css', 'inspection.html', 'inspection.js',
+    'prices.css', 'prices.html', 'prices.js',
+    'quote.js', 'road.css', 'road.js',
+    'work-rates.js',
 }
 
 
@@ -93,9 +106,9 @@ class Handler(BaseHTTPRequestHandler):
                 images = [base64.b64encode(path.read_bytes()).decode('ascii')
                           for path in sorted(Path(EXAMPLE_PHOTOS).glob('*.png'))[:6]]
                 script = b"""<script>
-                addPhotoFiles(IMAGE_LIST.map((data,i) => new File([
+                document.addEventListener('DOMContentLoaded', () => addPhotoFiles(IMAGE_LIST.map((data,i) => new File([
                   Uint8Array.from(atob(data), c => c.charCodeAt(0))
-                ], 'photo-'+i+'.png', {type:'image/png'})));
+                ], 'photo-'+i+'.png', {type:'image/png'}))));
                 </script>""".replace(b'IMAGE_LIST', json.dumps(images).encode())
                 body = body.replace(b'</body>', script + b'</body>')
         if name == 'index.html' and OPENROUTER_KEY:

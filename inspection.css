@@ -1,0 +1,72 @@
+main { width:var(--page); margin:auto; padding-bottom:4rem }
+.subhead nav { display:flex; gap:clamp(1rem,3vw,3rem); font-weight:700 }
+.subhead nav a { text-decoration:none; padding-block:12px }
+.subhead nav a:not(:first-child), .intro img, #categories { display:none }
+a:hover, summary:hover, [aria-current], .label, #defects, h2 span { color:var(--gold) }
+.intro { padding-block:1.75rem; border-bottom:1px solid var(--line) }
+.label { font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase }
+h1,h2 { font:600 1.75rem/1.15 var(--display); text-transform:uppercase; letter-spacing:-.015em }
+h1 { margin:.5rem 0 .85rem; font-size:clamp(2rem,8.2vw,4.5rem); text-wrap:balance }
+h2 span { margin-right:.6em }
+h3 { font-size:1.125rem; line-height:1.35 }
+p:not(.label), #findings { font-size:.9375rem; color:var(--muted) }
+.intro p:last-child { max-width:59ch }
+.workspace { padding-top:1.35rem }
+.stats,.steps,#categories button { display:flex; align-items:center; justify-content:space-between }
+.stats { gap:.4rem; flex-wrap:wrap; font-size:.9rem }
+progress { display:block; appearance:none; border:none; width:100%; height:6px; border-radius:4px; background:var(--line); margin:.85rem 0 1.25rem; overflow:hidden }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:var(--gold) }
+progress::-moz-progress-bar { background:var(--gold) }
+select,textarea { width:100%; border:1px solid #525558; background:var(--surface); padding:.75rem }
+select { margin-bottom:1.5rem; font-weight:700 }
+button { min-height:44px; font-size:.9375rem; font-weight:750 }
+#heading,#report { scroll-margin-top:1.25rem }
+article { display:grid; gap:.75rem; padding:1.25rem 0 .65rem; border-bottom:1px solid var(--line) }
+.hint { margin-top:.3rem; max-width:58ch }
+.choices { display:flex; gap:.5rem }
+.choices button { flex:1; border:1px solid #54575a; padding:.5rem; white-space:nowrap; background:var(--surface) }
+.choices button:hover, #next:hover { border-color:var(--gold) }
+.choices [aria-pressed=true] { color:var(--bg); background:#add4bb; border-color:transparent }
+.choices [data-state=defect][aria-pressed=true], #transfer { color:var(--bg); background:var(--gold); border-color:transparent }
+article .advice { color:var(--text); background:var(--surface); border-left:3px solid var(--gold); padding:.75rem 1rem }
+details { margin-top:-.6rem }
+summary { width:fit-content; color:var(--muted); font-size:.875rem; padding:.65rem 0; font-weight:700 }
+textarea { display:block; resize:vertical; margin-bottom:.55rem }
+.steps { margin:1.5rem 0 2.5rem; gap:.75rem }
+#next { border:1px solid #696b6d; padding:.65rem 1.1rem }
+#report { background:var(--surface); border-radius:var(--control); padding:clamp(1rem,3vw,2rem) }
+#report p { margin-top:.75rem }
+#findings { padding-left:1.25rem; color:var(--text) }
+#findings li::marker { color:var(--gold) }
+#findings li + li { margin-top:.4rem }
+#transfer { padding:.85rem 1.3rem; width:100%; margin-top:1.25rem }
+#transfer:enabled:hover { background:#ffd36b }
+#reset { display:block; margin:.6rem auto 0; color:var(--muted); text-decoration:underline; text-underline-offset:.25em }
+#report #error, aside #storageWarning { color:#ffcf77; margin-top:1rem }
+@media(min-width:620px) {
+  .subhead nav a:not(:first-child) { display:block }
+  article { grid-template-columns:1fr auto; column-gap:1.25rem; align-items:start }
+  .advice,details { grid-column:1/-1 }
+  .choices button { min-width:6.25rem }
+  #transfer { width:auto }
+  #reset { display:inline-block; margin-left:1.25rem }
+}
+@media(min-width:930px) {
+  .intro,.workspace { display:grid; align-items:start; gap:5% }
+  .intro { grid-template-columns:63% 32%; align-items:center; padding-block:clamp(2rem,3vw,3rem) }
+  .intro img { display:block; width:100%; height:auto }
+  h1 { font-size:clamp(2.6rem,4.45vw,4.5rem) }
+  .intro p:last-child { font-size:1.0625rem }
+  .workspace { grid-template-columns:29% 66%; padding-top:2.5rem }
+  aside { position:sticky; top:1.5rem }
+  #category { display:none }
+  #categories { display:grid; gap:4px }
+  #categories button { text-align:left; padding:.85rem .75rem; gap:.4rem; border-left:3px solid transparent; border-radius:4px }
+  #categories span { color:var(--muted); font-size:.8125rem; font-variant-numeric:tabular-nums; white-space:nowrap }
+  #categories [aria-current], #categories button:hover { background:var(--surface) }
+  #categories [aria-current] { border-color:var(--gold) }
+  h2 { font-size:2.125rem }
+  h3 { font-size:1.25rem }
+  article { padding-top:1.5rem }
+}

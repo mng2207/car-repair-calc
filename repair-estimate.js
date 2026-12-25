@@ -98,11 +98,14 @@ const RepairEstimate = (() => {
     if (!index.has(key)) index.set(key, new Set());
     index.get(key).add(word);
   }
-  for (const word of vocabulary) {
-    if (!/^[а-я]{4,24}$/.test(word)) continue;
-    indexWord(spellingIndex, spellingKey(word), word);
-    if (word.length >= 5) {
-      for (const key of deletionKeys(word)) indexWord(typoIndex, key, word);
+  function ensureSpellingIndex() {
+    if (spellingIndex.size) return;
+    for (const word of vocabulary) {
+      if (!/^[а-я]{4,24}$/.test(word)) continue;
+      indexWord(spellingIndex, spellingKey(word), word);
+      if (word.length >= 5) {
+        for (const key of deletionKeys(word)) indexWord(typoIndex, key, word);
+      }
     }
   }
 
@@ -119,6 +122,7 @@ const RepairEstimate = (() => {
 
   function correctWord(word) {
     if (vocabulary.has(word) || symptomWords.has(word) || !/^[а-я]{4,24}$/.test(word)) return word;
+    ensureSpellingIndex();
     const similar = spellingIndex.get(spellingKey(word));
     if (similar?.size === 1) return similar.values().next().value;
     if (word.length < 5) return word;
@@ -248,14 +252,19 @@ const RepairEstimate = (() => {
       const tokens = tokenizeClause(text);
       const hasPart = tokens.some(token => matchWholeWords(token, ALL_OTHER_WORDS));
       const phrase = tokens.map(t => t.raw).join(' ');
+      const glass = tokens.some(t => ['стекл', 'стекол', 'лобов'].includes(t.stem));
       const hasCondition = symptomPatterns.some(re => re.test(phrase)) || tokens.some(token =>
+        (glass && token.stem === 'цел') ||
         matchWholeWords(token, DEFECT_WORDS) || matchWholeWords(token, FIXED_WORDS) ||
         /^(?:цел(?:ый|ое|ая|ые)?|исправ[а-я]*|норме|порядке|идеале|родн[а-я]+|новый|новые|новая|новое|работает|нет|без|не)$/.test(token.raw)
       );
       const last = groups.at(-1);
       // Общее отрицание в перечислениях «без вмятин и царапин», «гнили и ржавчины нет».
+      // «Нет сколов и трещин на стекле», но «без трещин и разбито заднее стекло».
       const sharedNegation = last && (
-        (last.tokens.some(t => t.raw === 'без') && matchWholeWords(tokens[0] || {}, DEFECT_WORDS)) ||
+        (glass && /^(?:сколов|трещин|царапин|повреждений)$/.test(tokens[0]?.raw) &&
+          last.tokens.some(t => ['без', 'нет', 'нету'].includes(t.raw))) ||
+        (!glass && last.tokens.some(t => t.raw === 'без') && matchWholeWords(tokens[0] || {}, DEFECT_WORDS)) ||
         (tokens.at(-1)?.raw === 'нет' && matchWholeWords(last.tokens.at(-1) || {}, DEFECT_WORDS))
       );
       if (last && (sharedNegation || !(last.hasPart && hasPart && last.hasCondition && hasCondition))) {
@@ -274,7 +283,7 @@ const RepairEstimate = (() => {
         HEALTHY_PHRASE_PATTERNS.some(re => re.test(normalized)) ||
         WELD_NEGATED_PATTERNS.some(re => re.test(normalized))
       );
-      return { ...group, normalized, repaired };
+      return { ...group, normalized, phraseText: normalizeGlassPhrases(normalized), repaired };
     });
   }
 
@@ -283,7 +292,7 @@ const RepairEstimate = (() => {
     for (let j = Math.max(0, defectIdx - 2); j < defectIdx; j++) {
       if (['не', 'ни'].includes(tokens[j].raw)) return true;
     }
-    // «Нет бампера» — деталь отсутствует. «Нет повреждений бампера» — дефект отрицают.
+    // «Нет бампера», деталь отсутствует. «Нет повреждений бампера», дефект отрицают.
     return tokens.some((token, i) => i !== defectIdx && ['нет', 'нету'].includes(token.raw));
   }
 
@@ -320,6 +329,19 @@ const RepairEstimate = (() => {
     return null;
   }
 
+  // Сводим падежи к фразам справочника, включая исключения для двери и багажника.
+  // Исходные слова остаются для отрицаний, количества и текста в смете.
+  function normalizeGlassPhrases(text) {
+    if (!text.includes('стек')) return text;
+    return text
+      .replace(/(^| )стекл(?:о|а|е|у|ом) (?:передн|задн|лев|прав)[а-я]* двери(?= |$)/g, '$1стекло двери')
+      .replace(/(^| )стекл(?:а|е|у|ом) (?=(?:багажника|хлопушки|пятой двери|двери)(?: |$))/g, '$1стекло ')
+      .replace(/(^| )(?:передн|задн)[а-я]* стекло двери(?= |$)/g, '$1стекло двери')
+      .replace(/(^| )(?:лобов|ветров|передн)[а-я]* стекл(?:о|а|е|у|ом)(?= |$)/g, '$1лобовое стекло')
+      .replace(/(^| )задн[а-я]* стекл(?:о|а|е|у|ом)(?= |$)/g, '$1заднее стекло')
+      .replace(/(^| )(?:боков|дверн)[а-я]* (?:стекл(?:о|а|е|у|ом|ах|ам|ами)|стекол)(?= |$)/g, '$1боковое стекло');
+  }
+
   const glassKinds = {
     rear_trunk_glass: /задн[а-я]* стек|стек[а-я]* багажника/,
     side_glass: /(?:боков|дверн)[а-я]* (?:стек|окон|окн)/,
@@ -327,24 +349,32 @@ const RepairEstimate = (() => {
   };
 
   function analyzeClauseForCategory(item, cat) {
-    const { normalized: clauseLower, tokens } = item;
+    const { normalized: clauseLower, phraseText, tokens } = item;
+    if (glassKinds[cat.id] || cat.id === 'generic_glass') {
+      if (/(?:^| )стекл[а-я]* (?:(?:передн|задн|боков)[а-я]* )?(?:фар[а-я]*|зеркал[а-я]*)(?: |$)/.test(clauseLower)) return null;
+      if (/(?:^| )на (?:[а-я]+ ){0,2}стекл(?:е|ах)(?: |$)/.test(clauseLower) &&
+          /(?:^| )(?:нет|нету|отсутствует|отсутствуют)(?: |$)/.test(clauseLower)) return null;
+      if (/(?:обогрев|подогрев|стеклоподъемник|доводчик|дворник|омыватель)/.test(clauseLower) &&
+          !tokens.some(t => matchWholeWords(t, DIRECT_DAMAGE_WORDS))) return null;
+      // Отсутствовать может сам дефект, а не стекло.
+      if (/(?:^| )(?:отсутств[а-я]*|не (?:обнаруж[а-я]*|выяв[а-я]*|найден[а-я]*|видно))(?: |$)/.test(clauseLower) &&
+          /(?:^| )(?:трещин|скол|царапин|повреждени|дефект)[а-я]*(?: |$)/.test(clauseLower)) return null;
+    }
     if (glassKinds[cat.id] && !item.repaired) {
       const original = sanitizeHomoglyphs(item.text).toLowerCase().replace(/ё/g, 'е');
       const temporaryCover = /(?:вместо|проем|заклеен|затянут|замотан|закрыт)/.test(original) &&
         /пленк|скотч|полиэтилен/.test(original) &&
         !/(?:тониров|брониров|защитн|антиграв|не (?:закле|затянут|замотан|закрыт)|без пленки)/.test(original);
-      if (glassKinds[cat.id].test(original) &&
-          (temporaryCover || /(?:вообще нет|отсутствует|отсутствуют)/.test(original))) return { matched: true };
+      if (glassKinds[cat.id].test(original) && temporaryCover) return { matched: true };
     }
-    const symptom = DICTS.symptoms?.[cat.id]?.exec(clauseLower);
+    const symptom = DICTS.symptoms?.[cat.id]?.exec(clauseLower) ||
+      (glassKinds[cat.id] && DICTS.symptoms?.generic_glass?.exec(clauseLower));
     if (cat.id === 'battery' && /(?:^| )(?:без (?:акб|аккум(?:улятор)?а)|со своим (?:акб|аккум(?:улятор)?ом)|акб отсутствует)(?: |$)/.test(clauseLower)
         && !item.repaired && !/не (?:нужно|надо|приезжа)/.test(clauseLower)) return { matched: true };
     if (item.repaired || (cat.damageOnly && !symptom)) return null;
     if (cat.id === 'local_paint_rust' && /(?:стекл|лобов|лобаш|фар[а-я]*|зеркал)/.test(clauseLower)
         && !/(?:кузов|лкп|краск|капот|крыл|бампер)/.test(clauseLower)) return null;
-    if (cat.id === 'generic_glass' && /(?:обогрев|подогрев|стеклоподъемник|доводчик)/.test(clauseLower)) return null;
-
-    if (cat.excludePhrases && hasPhraseMatch(clauseLower, cat.excludePhrases)) {
+    if (cat.excludePhrases && hasPhraseMatch(phraseText, cat.excludePhrases)) {
       return null;
     }
 
@@ -353,7 +383,9 @@ const RepairEstimate = (() => {
       if (!hasDirectDamage) return null;
     }
 
-    const phraseMatched = hasPhraseMatch(clauseLower, cat.phrases);
+    const phraseMatched = hasPhraseMatch(phraseText, cat.phrases) ||
+      (cat.id === 'side_glass' && /(?:боков|дверн)[а-я]* (?:окн[а-я]*|окон)(?: |$)/.test(clauseLower) &&
+        /(?:^| )(?:нет|нету|отсутствует|отсутствуют)(?: |$)/.test(clauseLower));
     let partIndex = -1;
 
     if (!phraseMatched && cat.words && cat.words.length > 0) {
@@ -461,6 +493,37 @@ const RepairEstimate = (() => {
     return 1;
   }
 
+  // A published "from" rate is a labor component, not a quote for a completed repair.
+  // Compare equivalent Moscow jobs across models. Other cities are shown for reference only.
+  const rateBook = window.WORK_RATES || { sources:{}, rates:{} };
+  const vehicles = new Map(Object.entries(rateBook.sources)
+    .filter(([key]) => key !== 'best')
+    .map(([key,[name]]) => [name.toLowerCase(),key]));
+
+  function estimateCost(cat, make, model, seg, quantity, laborOnly) {
+    const samples = rateBook.rates[cat.id] || {};
+    const vehicle = vehicles.get((make + ' ' + model).trim().toLowerCase());
+    const source = samples[vehicle] ? vehicle : null;
+    const rates = Object.entries(samples).filter(([id]) => id !== 'best').map(([,row]) => row[1]).sort((a,b) => a-b);
+    const mid = Math.floor(rates.length / 2);
+    const median = rates.length ? (rates[mid] + rates[Math.floor((rates.length-1)/2)]) / 2 : 0;
+    const units = cat.id === 'shocks_springs' ? 2 : 1;
+    const labor = (source ? samples[source][1] : median) * units;
+    const diff = source && rates.length >= 3 ? labor - median * units : 0;
+    const step = cat.min >= 50000 ? 5000 : cat.min < 3000 || laborOnly ? 100 : 500;
+    const roundPrice = value => Math.max(step, Math.round(value/step) * step);
+    let low = cat.min * seg.mult + diff;
+    let high = cat.max * seg.mult + diff;
+    if (laborOnly) {
+      // Allow for small consumables above the advertised installation minimum.
+      low = labor || low * 0.5;
+      high = labor ? labor * 1.3 : high * 0.5;
+    }
+    const min = roundPrice(low);
+    const max = Math.max(min + step, roundPrice(high));
+    return { min:min * quantity, max:max * quantity, rateSource:source };
+  }
+
   function analyzeSingleSource(text, make, model, gen, sourceType = 'listing', detectedIds = []) {
     if (!text?.trim() && !detectedIds.length) {
       return { items: [], paintHint: null, weldHint: null };
@@ -479,7 +542,7 @@ const RepairEstimate = (() => {
     const rawFound = [];
     const sourceLabel = sourceType === 'photo'
       ? 'Найдено по фото'
-      : (sourceType === 'user' ? 'По твоему комментарию' : 'Найдено по фразе');
+      : (sourceType === 'user' ? 'По вашему комментарию' : 'Найдено по фразе');
 
     for (const cat of CATEGORIES) {
       // У локальной модели уже есть ID из каталога, повторный разбор текста не нужен.
@@ -496,10 +559,11 @@ const RepairEstimate = (() => {
       }
 
       if (matchedItem) {
+        let rateSource = null;
         let minCalc;
         let maxCalc;
         const alreadyBought = sourceType === 'listing' && cat.type === 'part' && isPartAlreadyBought(matchedItem, tokenizedClauses);
-          const pairCount = detectCount(matchedItem.text, cat);
+        const pairCount = detectCount(matchedItem.text, cat);
 
         let displayPhrase = matchedItem.text;
         if (matchedItem.hostId !== null) {
@@ -521,25 +585,25 @@ const RepairEstimate = (() => {
         }
 
         if (minCalc === undefined) {
-          const step = cat.min >= 50000 ? 5000 : 500;
-          const discountMult = alreadyBought ? 0.5 : 1;
-          const qtyMult = pairCount > 1 ? pairCount : 1;
-          minCalc = Math.max(500, Math.round((cat.min * seg.mult * discountMult * qtyMult) / step) * step);
-          maxCalc = Math.max(minCalc + step, Math.round((cat.max * seg.mult * discountMult * qtyMult) / step) * step);
+          ({min:minCalc, max:maxCalc, rateSource} = estimateCost(cat, make, model, seg, pairCount, alreadyBought));
         }
 
         if (pairCount > 1) {
-          reasonText += ` Количество в смете — ${pairCount} шт.`;
+          reasonText += ` В смете ${pairCount} шт.`;
         }
 
         if (alreadyBought) {
-          reasonText += ' Запчасть уже куплена продавцом — учтена только стоимость установки.';
+          reasonText += ' Запчасть куплена продавцом. Учтена только стоимость установки.';
         }
 
         if (sourceType === 'photo') reasonText = `По фото · ${seg.label}.`;
         rawFound.push({
           id: cat.id,
-            title: cat.title + (cat.id.endsWith('_glass') && pairCount > 1 ? ` × ${pairCount}` : ''),
+          scope: cat.scope,
+          quantity: pairCount,
+          rateSource,
+          laborOnly: alreadyBought,
+          title: cat.title + (pairCount > 1 ? ` × ${pairCount}` : ''),
           isPaint: Boolean(cat.isPaint),
           paintScope: cat.paintScope || 'local',
           displayPhrase: sourceType === 'photo' ? '' : displayPhrase,
@@ -631,5 +695,5 @@ const RepairEstimate = (() => {
     return { items: filtered, paintHint, weldHint };
   }
 
-  return { runPrioritizedRules, detectSegmentMultiplier, sanitizeHomoglyphs, PHOTO_SEVERE_RUST_PATTERN };
+  return { estimateCost, runPrioritizedRules, detectSegmentMultiplier, sanitizeHomoglyphs, PHOTO_SEVERE_RUST_PATTERN };
 })();

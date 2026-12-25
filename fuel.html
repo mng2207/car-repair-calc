@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Калькулятор расхода бензина и стоимости поездки по регионам России | Автосмета</title>
+  <meta name="description" content="Рассчитайте стоимость поездки по расстоянию и расходу автомобиля. Сравните цены на АИ-92, АИ-95 и дизель в регионах России. Разделите затраты между пассажирами.">
+
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="foundation.css">
+  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="fuel.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор стоимости поездки","url":"https://mng2207.github.io/car-repair-calc/fuel.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+  </script>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/fuel.html">
+  <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/fuel.html">
+</head>
+<body>
+  <header class="subhead"><a class="brand" href="./"><img src="assets/logo.svg" width="40" height="32" alt="">Автосмета</a><a href="./">Калькулятор ремонта</a></header>
+  <main>
+    <h1>Стоимость <span>поездки</span></h1>
+    <p class="lead">Выберите регион заправки. Уточните цену за литр по чеку с АЗС или используйте среднюю по региону.</p>
+    <div class="trip">
+      <form id="tripForm" onsubmit="return false">
+        <div class="fuel-fields">
+          <div class="wide"><label for="region">Регион заправки</label><select id="region"></select></div>
+          <div><label for="type">Топливо</label><select id="type"><option value="92">АИ-92</option><option value="95" selected>АИ-95</option><option value="98">АИ-98</option><option value="dt">Дизель</option><option value="ev">Электричество</option></select></div>
+          <div><label for="rate" id="rateLabel">Цена, ₽/л</label><input id="rate" type="number" step="0.01" min="0.01" max="2000" inputmode="decimal" required placeholder="Своя цена"></div>
+        </div>
+        <div class="origin"><span id="origin"></span> <button type="button" id="revert" hidden>Вернуть среднюю</button></div>
+        <div class="fuel-fields">
+          <div><label for="distance">В одну сторону, км</label><input type="number" step="any" min="0.1" max="100000" required inputmode="decimal" value="350" id="distance"></div>
+          <div><label for="burn" id="burnLabel">Расход, л/100 км</label><input type="number" step="any" min="0.1" max="500" required inputmode="decimal" value="8" id="burn"></div>
+          <div><label for="extra">Доплаты за весь путь, ₽</label><input id="extra" type="number" step="any" min="0" max="10000000" inputmode="decimal" placeholder="Например, за трассу"></div>
+          <div><label for="passengers">Человек с водителем</label><input id="passengers" type="number" inputmode="numeric" min="1" max="80" step="1" required value="1"></div>
+        </div>
+        <label class="direction"><input type="checkbox" id="returnTrip">Туда и обратно</label>
+        <details id="lookup"><summary>Подставить расход по автомобилю</summary>
+          <label for="vehicle">Марка и модель</label>
+          <input id="vehicle" placeholder="Например, Kia Rio" list="models" autocomplete="off">
+          <datalist id="models"></datalist>
+          <p id="specNote">Выберите модель из списка. Проверьте расход для вашего двигателя.</p>
+        </details>
+      </form>
+      <section class="receipt" aria-labelledby="estimateLabel">
+        <img src="assets/pass-sm.webp" alt="" width="1200" height="430">
+        <div class="receipt-body">
+          <h2 id="estimateLabel">За всю поездку</h2>
+          <div id="amount" role="status"></div>
+          <dl id="parts">
+            <div><dt>Расстояние</dt><dd id="totalKm"></dd></div>
+            <div><dt id="volumeLabel">Объём топлива</dt><dd id="totalLitres"></dd></div>
+            <div><dt id="energyLabel">На топливо</dt><dd id="cost"></dd></div>
+            <div><dt>За километр</dt><dd id="eachKm"></dd></div>
+            <div><dt>С человека</dt><dd id="each"></dd></div>
+          </dl>
+          <button type="button" id="use" class="btn-primary">Учесть в годовых расходах</button>
+          <p id="transfer">Перенесём цену и расход на 100 км в смету. Регион регистрации, годовой пробег и данные машины сохранятся.</p>
+          <p id="error" role="alert"></p>
+        </div>
+      </section>
+    </div>
+    <aside><div><small>Реклама · Демо</small><strong>Где заправиться в дороге</strong></div><a id="station" target="_blank" rel="noopener noreferrer sponsored" href="https://yandex.ru/maps/">Найти АЗС на карте</a></aside>
+    <section class="reference"><h2>Цены на бензин и дизель по регионам</h2>
+      <p id="stamp"></p>
+      <label for="filter">Поиск по городу или региону</label>
+      <input type="search" id="filter" placeholder="Например, Казань">
+      <p id="count" aria-live="polite"></p>
+      <table><thead><tr><th>Регион</th><th>АИ-92</th><th>АИ-95</th><th>ДТ</th></tr></thead><tbody id="prices"></tbody></table>
+      <button class="btn-secondary" type="button" id="expand">Все регионы</button>
+    </section>
+    <section class="formula"><h2>Как посчитать стоимость поездки</h2>
+      <p>Умножьте расстояние в километрах на расход топлива и разделите на 100. Умножьте полученные литры на цену за литр. Например, на 350 км при расходе 8 л/100 км понадобится 28 литров. При цене 70 ₽ за литр поездка обойдётся в 1 960 ₽ без доплат.</p>
+      <p>Для обратной дороги удваиваем расстояние. Платные участки и парковку впишите общей суммой за весь путь. Расходы делятся поровну между всеми, включая водителя. Для электромобиля укажите свой тариф и расход в кВт⋅ч на 100 км.</p>
+    </section>
+  </main>
+  <button id="jumpTrip" type="button" class="btn-primary" hidden>Итого</button><footer><a href="./">Оценка ремонта</a><a href="prices.html">Цены</a><a href="inspection.html">Осмотр</a></footer>
+  <script src="ownership.js?v=4.0"></script><script src="regions_db.js?v=4.0"></script><script src="car_specs_db.js"></script><script src="fuel-data.js"></script><script src="fuel.js"></script>
+</body></html>

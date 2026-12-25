@@ -1,0 +1,171 @@
+.spread {
+  width: var(--page);
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, .price {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.5rem, 4.65vw, 4.55rem); }
+h2 { font-size: clamp(1.875rem, 2.8vw, 2.75rem); }
+
+.intro {
+  display: grid;
+  grid-template-columns: 63% 32%;
+  gap: 5%;
+  align-items: end;
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+
+.label, thead {
+  font-size: .8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.label { color: var(--gold); margin-bottom: 1rem; }
+.label span { margin-left: 1rem; color: var(--muted); }
+.lead {
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.panorama {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3.2;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.glass { object-position: 50% 51%; }
+.body { object-position: 50% 77%; }
+.inspection { object-position: 50% 47%; }
+
+.columns {
+  display: grid;
+  grid-template-columns: 39% 54%;
+  justify-content: space-between;
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+
+.estimate, .related { background: var(--surface); }
+blockquote { margin: 0; font-size: 1.12em; line-height: 1.45; }
+.price {
+  display: block;
+  margin-block: 1rem 1.5rem;
+  font-size: clamp(2.25rem, 4.15vw, 4.0625rem);
+}
+
+.action {
+  display: inline-block;
+  padding: 1rem 1.5rem;
+  color: #000;
+  background: var(--gold);
+  font-size: .9375rem;
+  line-height: 1.4;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.instructions, .source {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+thead { color: var(--muted); }
+tbody th { font-weight: 500; }
+th:last-child, td {
+  padding-left: .75rem;
+  text-align: right;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter + .chapter { border-top: 1px solid var(--line); }
+.chapter p + p { margin-top: 1em; }
+.chapter ol { margin: 0; padding: 0; counter-reset: step; }
+.chapter li { counter-increment: step; }
+.chapter li, .related a {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: baseline;
+}
+.chapter li::before {
+  content: counter(step, decimal-leading-zero);
+}
+.chapter li::before, .related span {
+  color: var(--gold);
+  font: 600 1.25rem/1 var(--display);
+}
+.chapter li + li, .related a + a {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+}
+
+.related a {
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--muted);
+}
+
+.guide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.guide-footer a { padding-block: .625rem; }
+.guide-footer a:first-child { margin-right: auto; }
+
+@media (max-width: 850px) {
+  .intro, .columns { grid-template-columns: 100%; gap: 1.5rem; }
+  h1 { font-size: clamp(2.125rem, 8vw, 4rem); }
+  .lead { max-width: 60ch; }
+  .panorama { aspect-ratio: 2.4; }
+  .glass { object-position: 50% 56%; }
+  .estimate .columns { gap: 2.5rem; }
+  .price { font-size: clamp(2.125rem, 9.5vw, 3.5rem); }
+  .guide-footer { column-gap: 1.25rem; }
+}
+
+@media (max-width: 600px) {
+  .intro, .columns { padding-block: 2rem; gap: 1.25rem; }
+  h1 { font-size: clamp(2rem, 9.5vw, 3.25rem); }
+  .label, thead { font-size: .75rem; }
+  .panorama { aspect-ratio: 5 / 3; }
+  .glass { object-position: 50% 68%; }
+  .action { width: 100%; padding-inline: .75rem; }
+  table { font-size: .9375rem; margin-block: 1rem; }
+  .chapter li, .related a { grid-template-columns: 2.125rem 1fr; }
+  .guide-footer { flex-direction: column; align-items: start; gap: 0; }
+}

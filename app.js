@@ -1,5 +1,3 @@
-const photoService = document.querySelector('meta[name="photo-service"]').content;
-
 const SPECS_DB = window.CAR_SPECS_DB && typeof window.CAR_SPECS_DB === 'object'
   ? window.CAR_SPECS_DB
   : {};
@@ -57,6 +55,7 @@ const CATALOG = buildCatalog(SPECS_DB, window.CAR_CATALOG);
 const WELD_OVERLAPPING_IDS = new Set([
   'sills_arches_rust',
   'bottom_floor_rust',
+  'welding_sills_arches', 'welding_underbody',
   'frame_weld',
   'floor_frame_weld',
   'body_weld',
@@ -79,21 +78,21 @@ function isOverlappingWeldItem(item) {
 
 const PAINT_PRICING = {
   local: {
-    budget: { min: 8000, max: 18000, label: 'бюджетный уровень' },
-    medium: { min: 16000, max: 35000, label: 'средний уровень' },
-    expensive: { min: 30000, max: 65000, label: 'дорогой сервис / детейлинг' }
+    budget: { min: 6000, max: 9000, label: 'бюджетный уровень' },
+    medium: { min: 10000, max: 14000, label: 'средний уровень' },
+    expensive: { min: 17000, max: 24000, label: 'дорогой сервис / детейлинг' }
   },
   full: {
-    budget: { min: 55000, max: 95000, label: 'бюджетный уровень' },
-    medium: { min: 100000, max: 170000, label: 'средний уровень' },
-    expensive: { min: 180000, max: 320000, label: 'дорогой сервис / полный разбор' }
+    budget: { min: 60000, max: 80000, label: 'бюджетный уровень' },
+    medium: { min: 105000, max: 135000, label: 'средний уровень' },
+    expensive: { min: 180000, max: 235000, label: 'дорогой сервис / полный разбор' }
   }
 };
 
 const WELD_PRICING = {
-  budget: { min: 12000, max: 28000, label: 'бюджетный уровень' },
-  medium: { min: 28000, max: 65000, label: 'средний уровень' },
-  expensive: { min: 65000, max: 140000, label: 'дорогой сервис / сложная сварка' }
+  budget: { min: 10000, max: 14000, label: 'бюджетный уровень' },
+  medium: { min: 22000, max: 30000, label: 'средний уровень' },
+  expensive: { min: 56000, max: 78000, label: 'дорогой сервис / сложная сварка' }
 };
 
 let selectedMake = '';
@@ -106,6 +105,7 @@ let attachedPhotos = [];
 let photoAnalysis = null;
 let photoTask = null;
 let lastCalculation = '';
+let restoredPhotos = false;
 let currentStep = 1;
 let preparingPhotos = false;
 
@@ -188,12 +188,10 @@ function renderPhotoWindow() {
   const gridEl = el('photoGrid');
   el('photoActions').hidden = !count;
   el('photoPrivacy').hidden = Boolean(photoAnalysis);
-  if (photoService === 'openrouter') {
-    el('photoPrivacy').textContent = 'При переходе дальше фото отправятся в OpenRouter для анализа.';
-  }
-  el('photoNextNote').textContent = count ? '' : 'Можно продолжить без фотографий';
   el('photoNextNote').hidden = Boolean(count);
-  el('nextBtn').textContent = count && !photoAnalysis ? 'Разобрать фото и далее' : 'Далее';
+  el('nextBtn').hidden = !count;
+  el('heroUpload').disabled = count >= 6 || preparingPhotos;
+  el('nextBtn').textContent = count && !photoAnalysis ? 'Анализировать' : 'Далее';
   emptyEl.classList.toggle('hidden', count > 0);
   gridEl.classList.toggle('visible', count > 0);
   gridEl.replaceChildren();
@@ -238,6 +236,7 @@ function renderPhotoWindow() {
 }
 
 function resetPhotoAnalysis() {
+  restoredPhotos = false;
   cancelVision?.();
   showStatus('estimatePhotoError', '');
   photoTask = null;
@@ -262,6 +261,7 @@ function preparePhotoItem(file) {
     function loadImage(source) {
       const img = new Image();
       img.onload = () => {
+        try {
         const origW = img.width || 0;
         const origH = img.height || 0;
         const maxSide = 960;
@@ -290,6 +290,7 @@ function preparePhotoItem(file) {
           height: origH,
           sig
         });
+        } catch { resolve(null); }
       };
       img.onerror = () => resolve(null);
       img.src = source;
@@ -304,10 +305,13 @@ function preparePhotoItem(file) {
 async function addPhotoFiles(fileList) {
   if (preparingPhotos) return;
   const files = Array.from(fileList || []).filter((f) => f && f.type && f.type.startsWith('image/'));
-  if (files.length === 0) return;
+  if (!files.length) {
+    if (fileList?.length) setPhotoStatus('Выберите изображения JPG, PNG или WebP.', 'warn');
+    return;
+  }
 
   if (attachedPhotos.length >= 6) {
-    setPhotoStatus('Уже добавлено максимум 6 фотографий. Удали лишние кнопкой «×» на карточке.', 'warn');
+    setPhotoStatus('Уже добавлено максимум 6 фотографий. Удалите лишние кнопкой «×» на карточке.', 'warn');
     return;
   }
 
@@ -333,14 +337,7 @@ async function addPhotoFiles(fileList) {
   updateNavigation();
   if (addedCount > 0) resetPhotoAnalysis();
   if (duplicateCount) setPhotoStatus(`Пропущено повторяющихся фото: ${duplicateCount}.`, 'warn');
-  else if (!addedCount) setPhotoStatus('Не удалось прочитать файл. Попробуй другое фото.', 'err');
-}
-
-function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { ...options, signal: controller.signal })
-    .finally(() => clearTimeout(timer));
+  else if (!addedCount) setPhotoStatus('Не удалось открыть снимок. Попробуйте JPEG или PNG. На iPhone можно добавить снимок экрана.', 'err');
 }
 
 function matchCatalogMakeAndModel(rawMake, rawModel, rawGen) {
@@ -381,62 +378,6 @@ function matchCatalogMakeAndModel(rawMake, rawModel, rawGen) {
   return { make: matchedMake, model: matchedModel, gen: matchedGen };
 }
 
-async function requestVisionEndpoint(photos) {
-  if (photoService !== 'openrouter') return null;
-  const resp = await fetchWithTimeout('./api/photos', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ photos: photos.map(photo => photo.dataUrl) })
-  }, 20000);
-
-  if (!resp.ok) {
-    throw new Error(`HTTP ${resp.status}`);
-  }
-
-  const data = await resp.json();
-  const rawContent = data.content || '';
-  if (!rawContent.trim()) throw new Error('Пустой ответ модели');
-
-  const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
-  if (jsonMatch) {
-    const parsed = JSON.parse(jsonMatch[0]);
-    const commentText = String(parsed.visualComment || '');
-    const inferredWeld = Boolean(parsed.suggestWeld) || RepairEstimate.PHOTO_SEVERE_RUST_PATTERN.test(commentText);
-    const inferredFullPaint = parsed.paintScope === 'full' || /(?:полмашины|пол\s+авто|нескольк\w+\s+элемент|всю\s+красить|облив|полн\w+\s+окрас|порог\w*.*двер\w*.*багажник)/i.test(commentText);
-    const inferredPaint = Boolean(parsed.suggestPaint) || inferredFullPaint || /(?:покрас|перекрас|окрас|вмятин|царапин|облез|ржав|корроз)/i.test(commentText);
-
-    return {
-      make: String(parsed.make || ''),
-      model: String(parsed.model || ''),
-      generation: String(parsed.generation || ''),
-      visualComment: commentText,
-      city: String(parsed.city || ''),
-      price: parsed.price,
-      year: parsed.year,
-      description: String(parsed.description || '').slice(0, 10000),
-      suggestPaint: inferredPaint,
-      paintScope: inferredFullPaint ? 'full' : 'local',
-      paintReason: String(parsed.paintReason || ''),
-      suggestWeld: inferredWeld,
-      weldReason: String(parsed.weldReason || '')
-    };
-  }
-
-  const cleanText = rawContent.replace(/```[a-z]*|```/gi, '').trim();
-  const isFull = /(?:полмашины|пол\s+авто|полн\w+\s+окрас|облив|всю\s+красить|нескольк\w+\s+элемент)/i.test(cleanText);
-  return {
-    make: '',
-    model: '',
-    generation: '',
-    visualComment: cleanText,
-    suggestPaint: /(?:покрас|перекрас|окрас|разнотон|облез|вмятин|ржав)/i.test(cleanText),
-    paintScope: isFull ? 'full' : 'local',
-    paintReason: '',
-    suggestWeld: RepairEstimate.PHOTO_SEVERE_RUST_PATTERN.test(cleanText),
-    weldReason: ''
-  };
-}
-
 let visionWorker;
 let cancelVision;
 async function recognizeDamage(photos) {
@@ -472,15 +413,12 @@ async function recognizeDamage(photos) {
 function startPhotoAnalysis() {
   if (!attachedPhotos.length || photoAnalysis || photoTask) return;
   const photos = attachedPhotos.slice();
-  const task = requestVisionEndpoint(photos)
-    .catch(() => null)
-    .then(result => result || recognizeDamage(photos))
+  const task = recognizeDamage(photos)
     .then(result => {
       if (photoTask !== task) return;
       photoAnalysis = result;
       showStatus('estimatePhotoError', '');
-      if (!result.ids) fillListingFields(result);
-      const message = result.ids ? '' : 'Фото учтены. Проверь данные автомобиля.';
+      const message = result.ids.length ? 'Анализ фото завершён. Добавьте свои наблюдения.' : 'На фото не удалось уверенно определить дефекты. Уточните их в комментарии.';
       showStatus('detailsStatus', message, 'ok');
       setPhotoStatus(message, 'ok');
       renderPhotoWindow();
@@ -521,7 +459,7 @@ function refreshAllTextareas() {
 }
 
 function parseCarPrice() {
-  const digits = (el('carPrice').value || '').replace(/\D/g, '');
+  const digits = (el('carPrice').value || '').replace(/\D/g, '').slice(0, 9);
   return digits ? Number(digits) : 0;
 }
 
@@ -560,10 +498,34 @@ function calculateAnnualOwnership() {
   return Ownership.calculate({ insuranceYear, mileage, fuelPrice, fuelPer100, hp, region: selectedRegion });
 }
 
+let autoRate = true;
+function syncRate() {
+  const grade = el('grade').value;
+  const region = Ownership.resolveTaxRegion(selectedRegion);
+  const fuel = window.FUEL_DATA;
+  const price = fuel?.regions[region]?.[grade];
+  el('useRate').hidden = !price || autoRate;
+  const electric = grade === 'ev';
+  document.querySelector('[for="fuelPrice"]').textContent = electric ? 'Тариф, ₽/кВт⋅ч' : 'Цена за литр, ₽';
+  document.querySelector('[for="specFuel"]').textContent = electric ? 'Расход, кВт⋅ч/100 км' : 'Расход, л/100 км';
+  if(autoRate) el('fuelPrice').value = price || (electric || grade==='98' ? '' : 60);
+  el('regionalRate').textContent = price ?
+    (autoRate ? '' : 'Своя цена. ') + region + ' · ' + price.toLocaleString('ru-RU') + ' ₽/л по данным ППР на ' + fuel.date.split('-').reverse().join('.') :
+    (!autoRate && +el('fuelPrice').value>0 ? 'Используем вашу цену.' : electric ? 'Укажите тариф на зарядку.' : autoRate && grade!=='98' ? 'Для примера взято 60 ₽/л. Выберите регион или введите свою цену.' : 'Укажите свою цену. Средняя для этого топлива недоступна.');
+}
+el('fuelPrice').addEventListener('input',()=>{autoRate=false});
+el('grade').onchange = el('useRate').onclick = () => {
+  autoRate=true;
+  render();
+  saveState();
+};
 function refreshOwnershipUI() {
+  syncRate();
   el('includeOwnershipToggle').checked = includeOwnership;
+  el('ownershipControls').classList.toggle('open',includeOwnership);
   const own = calculateAnnualOwnership();
-  el('ownershipEstimateNote').textContent =
+  el('ownershipEstimateNote').textContent = Number(el('fuelPrice').value)<=0 && own.annualFuel===0 ?
+    'Укажите стоимость топлива или зарядки, чтобы учесть её. Страховка и налог за год составят '+formatRub(own.annualTotal) :
     `В год: ${formatRub(own.annualTotal)} (топливо ~${formatRub(own.annualFuel)} + страховка ${formatRub(own.insuranceYear)} + налог ${formatRub(own.annualTax)} · ${own.taxNote}, ${own.taxRate} ₽/л.с.)`;
 }
 
@@ -626,9 +588,9 @@ function updateSpeedometer(totalMin, totalMax, ownershipExtra = 0) {
   if (!carPrice || (totalMax === 0 && !ownershipExtra)) {
     needle.setAttribute('transform', 'translate(120, 118) rotate(-90)');
     verdictEl.className = 'meter-verdict idle';
-    verdictEl.textContent = !carPrice ? 'Укажи цену на шаге «Данные авто»' : 'Пока нет оценки затрат';
+    verdictEl.textContent = !carPrice ? 'Укажите цену на шаге «Данные авто»' : 'Пока нет оценки затрат';
     subEl.textContent = 'Здесь появится доля расходов от цены автомобиля.';
-    badgeEl.textContent = '—';
+    badgeEl.textContent = 'Нет данных';
     return;
   }
 
@@ -643,13 +605,13 @@ function updateSpeedometer(totalMin, totalMax, ownershipExtra = 0) {
 
   if (ratioPct <= 10) {
     verdictEl.className = 'meter-verdict green';
-    verdictEl.textContent = 'Стоит рассмотреть';
+    verdictEl.textContent = 'Небольшая доля расходов';
   } else if (ratioPct <= 35) {
     verdictEl.className = 'meter-verdict yellow';
-    verdictEl.textContent = 'Так себе вариант';
+    verdictEl.textContent = 'Предусмотрите резерв';
   } else {
     verdictEl.className = 'meter-verdict red';
-    verdictEl.textContent = 'Это того не стоит';
+    verdictEl.textContent = 'Высокая доля расходов';
   }
 
   if (includeOwnership && ownershipExtra > 0) {
@@ -676,6 +638,7 @@ function buildManualPaintItem() {
 
   return {
     id: 'manual_paint_job',
+    scope: paintScope === 'full' ? 'Наружная покраска без смены цвета' : 'Окраска одной стандартной детали с материалами',
     title: scopeTitle,
     min: minVal,
     max: maxVal,
@@ -695,6 +658,7 @@ function buildManualWeldItem() {
 
   return {
     id: 'manual_weld_job',
+    scope: {budget:'Локальная заплата с обработкой шва', medium:'Восстановление участка днища либо двух наружных порогов', expensive:'Сложный ремонт силовых элементов с разборкой'}[weldTier],
     title: 'Сварочные работы по кузову',
     min: minVal,
     max: maxVal,
@@ -734,9 +698,7 @@ function refreshPaintUI() {
   el('paintScopeGroup').querySelectorAll('.seg-btn').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.classList.toggle('active', btn.dataset.scope === paintScope));
   });
-  el('paintTierGroup').querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.setAttribute('aria-pressed', btn.classList.toggle('active', btn.dataset.tier === paintTier));
-  });
+  el('paintTierGroup').value = paintTier;
 
   if (paintEnabled) {
     const preview = buildManualPaintItem();
@@ -760,9 +722,7 @@ function refreshWeldUI() {
   el('weldToggle').checked = weldEnabled;
   el('weldControls').classList.toggle('open', weldEnabled);
 
-  el('weldTierGroup').querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.setAttribute('aria-pressed', btn.classList.toggle('active', btn.dataset.tier === weldTier));
-  });
+  el('weldTierGroup').value = weldTier;
 
   if (weldEnabled) {
     const preview = buildManualWeldItem();
@@ -773,7 +733,7 @@ function refreshWeldUI() {
 
   const alertBox = el('weldAlertBox');
   if (!weldEnabled && detectedWeldHint) {
-    el('weldAlertText').textContent = 'Возможна коррозия кузова. Проверь, нужна ли сварка.';
+    el('weldAlertText').textContent = 'Возможна коррозия кузова. Проверьте, нужна ли сварка.';
     el('weldAlertEnableBtn').textContent = 'Включить сварку';
     alertBox.classList.add('visible');
   } else {
@@ -795,6 +755,8 @@ function filterOptions(list, query) {
   if (!q) return list;
   const starts = list.filter((item) => item.toLowerCase().startsWith(q));
   const contains = list.filter((item) => !item.toLowerCase().startsWith(q) && item.toLowerCase().includes(q));
+  const exact = starts.findIndex(item => item.toLowerCase()===q);
+  if(exact>0) starts.unshift(...starts.splice(exact,1));
   return [...starts, ...contains];
 }
 
@@ -805,6 +767,10 @@ function updateClearButtons() {
 }
 
 function closeDropdowns() {
+  for (const id of ['carMake', 'carModel', 'carRegion']) {
+    el(id).setAttribute('aria-expanded', 'false');
+    el(id).removeAttribute('aria-activedescendant');
+  }
   el('carMakeList').classList.remove('open');
   el('carModelList').classList.remove('open');
   el('carRegionList').classList.remove('open');
@@ -827,6 +793,8 @@ function renderDropdown(type, filterText) {
   }
 
   const matches = filterOptions(source, filterText);
+  closeDropdowns();
+  el(listEl.id.slice(0,-4)).setAttribute('aria-expanded', 'true');
 
   listEl.innerHTML = '';
   activeDropdownType = type;
@@ -836,13 +804,15 @@ function renderDropdown(type, filterText) {
     const empty = document.createElement('div');
     empty.className = 'combo-empty';
     empty.textContent = type === 'region'
-      ? 'Нет в списке — можно оставить свой вариант'
+      ? 'Можно оставить свой вариант'
       : 'Ничего не найдено';
     listEl.appendChild(empty);
   } else {
     matches.forEach((item, idx) => {
       const div = document.createElement('div');
       div.className = 'combo-item';
+      div.id = listEl.id + '-' + idx;
+      div.setAttribute('role','option');
       div.textContent = item;
       div.dataset.value = item;
       div.dataset.index = String(idx);
@@ -860,9 +830,6 @@ function renderDropdown(type, filterText) {
     });
   }
 
-  if (type !== 'make') el('carMakeList').classList.remove('open');
-  if (type !== 'model') el('carModelList').classList.remove('open');
-  if (type !== 'region') el('carRegionList').classList.remove('open');
   listEl.classList.add('open');
 }
 
@@ -870,9 +837,10 @@ function highlightDropdownItem(listEl, newIndex) {
   const items = Array.from(listEl.querySelectorAll('.combo-item'));
   if (items.length === 0) return;
   items.forEach((elItem) => elItem.classList.remove('active'));
-  activeHighlightIndex = (newIndex + items.length) % items.length;
+  activeHighlightIndex = newIndex < 0 ? items.length - 1 : newIndex % items.length;
   const target = items[activeHighlightIndex];
   target.classList.add('active');
+  el(listEl.id.slice(0,-4)).setAttribute('aria-activedescendant',target.id);
   target.scrollIntoView({ block: 'nearest' });
 }
 
@@ -968,6 +936,10 @@ function formatRub(num) {
   return Math.round(num).toLocaleString('ru-RU') + ' ₽';
 }
 
+function formatEstimate(min, max) {
+  return min === max ? formatRub(min) : formatRub(min) + ' – ' + formatRub(max);
+}
+
 function formatCarForQuery(make, model, gen) {
   const cleanMake = (make || '').replace(/\([^)]*\)/g, '').split('/')[0].trim();
   const cleanModel = (model || '').replace(/\([^)]*\)/g, '').split('/')[0].trim();
@@ -1046,14 +1018,16 @@ function render() {
   const displayMax = repairMax + ownershipAdd;
 
   el('totalRangeLabel').textContent = includeOwnership
-    ? 'Вложения + годовое владение'
-    : 'Примерная вилка затрат на доведение до ума';
-  el('totalRange').textContent = `${formatRub(displayMin)} – ${formatRub(displayMax)}`;
+    ? 'Ремонт и первый год владения'
+    : 'Запчасти и работы';
+  el('totalRange').textContent = formatEstimate(displayMin, displayMax);
+  el('requestBar').hidden = !stateItems.length;
+  el('basisLink').hidden = !stateItems.length;
 
   const subLineEl = el('ownershipSummaryLine');
   if (includeOwnership) {
     subLineEl.style.display = 'block';
-    subLineEl.textContent = `В т.ч. вложения: ${formatRub(repairMin)} – ${formatRub(repairMax)} · Год владения: ${formatRub(ownershipAdd)} (налог ${formatRub(own.annualTax)})`;
+    subLineEl.textContent = `В т.ч. вложения: ${formatEstimate(repairMin,repairMax)} · Год владения: ${formatRub(ownershipAdd)} (налог ${formatRub(own.annualTax)})`;
   } else {
     subLineEl.style.display = 'none';
     subLineEl.textContent = '';
@@ -1063,7 +1037,14 @@ function render() {
   const regionLabel = region ? ` · Регион: ${region}` : '';
   el('carSummaryText').textContent = `Авто: ${carLabel}${regionLabel} · Позиций в расчёте: ${stateItems.length}`;
 
+  const price = parseCarPrice();
+  const purchase = el('purchaseTotal');
+  purchase.hidden = !price;
+  purchase.textContent = price
+    ? `С учётом покупки  ${formatEstimate(price+displayMin,price+displayMax)}`
+    : '';
   updateSpeedometer(repairMin, repairMax, ownershipAdd);
+  document.dispatchEvent(new CustomEvent('budget-update',{detail:{price,displayMax}}));
 
   const listEl = el('itemsList');
   const glassItems = stateItems.filter(i => ['windshield','rear_trunk_glass','side_glass','generic_glass'].includes(i.id));
@@ -1075,8 +1056,8 @@ function render() {
     const empty = document.createElement('p');
     empty.className = 'note';
     empty.textContent = detectedPaintHint && !paintEnabled
-      ? 'Покраска пока не включена в сумму. Проверь подсказку у переключателя покраски.'
-      : 'Пока нет позиций. Добавь их вручную или уточни описание на шаге «Данные авто».';
+      ? 'Покраска пока не включена в сумму. Проверьте подсказку у переключателя покраски.'
+      : 'Пока нет позиций. Добавьте их вручную или уточните описание на шаге «Данные авто».';
     listEl.appendChild(empty);
     return;
   }
@@ -1093,12 +1074,14 @@ function render() {
     card.innerHTML = `
       <div class="item-top">
         <div class="item-title"></div>
-        <div class="item-price">${formatRub(item.min)} – ${formatRub(item.max)}</div>
+        <div class="item-price">${formatEstimate(item.min,item.max)}</div>
       </div>
       <div class="item-reason"></div>
+      <details class="basis"><summary>Что входит в цену</summary><p></p></details>
       <div class="edit-row" id="editRow_${index}">
-        <input type="number" min="0" step="500" id="editMin_${index}" aria-label="Минимальная стоимость в рублях" value="${item.min}" placeholder="Мин, ₽" />
-        <input type="number" min="0" step="500" id="editMax_${index}" aria-label="Максимальная стоимость в рублях" value="${item.max}" placeholder="Макс, ₽" />
+        <button class="btn-small exact-mode" type="button" aria-pressed="false">Точная цена</button>
+        <input type="number" min="0" inputmode="numeric" step="1" id="editMin_${index}" aria-label="Минимальная стоимость в рублях" value="${item.min}" placeholder="Мин, ₽" />
+        <input type="number" min="0" inputmode="numeric" step="1" id="editMax_${index}" aria-label="Максимальная стоимость в рублях" value="${item.max}" placeholder="Макс, ₽" />
         <button class="btn-small" type="button" data-save="${index}">ОК</button>
       </div>
       <div class="links">
@@ -1109,6 +1092,38 @@ function render() {
     `;
     card.querySelector('.item-title').textContent = item.title;
     card.querySelector('.item-reason').textContent = item.reason;
+    const basis = card.querySelector('.basis');
+    const key = item.catalogId || item.id;
+    basis.hidden = !item.scope && !item.edited;
+    const hint = basis.querySelector('p');
+    if (item.edited) {
+      hint.textContent = 'Вы указали сумму вручную.';
+    } else if (item.scope) {
+      hint.textContent = 'Пример для расчёта. ' + item.scope + (item.quantity > 1 ? ' × ' + item.quantity : '') + '.';
+      if (item.laborOnly) hint.textContent += ' Учтена только работа.';
+      const rate = window.WORK_RATES?.rates[key]?.[item.rateSource];
+      if (rate) {
+        const [name, url] = window.WORK_RATES.sources[item.rateSource];
+        const link = document.createElement('a');
+        link.href = url;
+        link.rel = 'noopener noreferrer';
+        link.target = '_blank';
+        link.textContent = name + ', Москва';
+        hint.append(document.createElement('br'),rate[0] + ' от ' + formatRub(rate[1]) + ' за работу. Прайс для ',link,'.');
+      } else {
+        hint.append(' Ориентир из справочника. Сверьте его с предложением сервиса.');
+      }
+    }
+    const exact = card.querySelector('.exact-mode');
+    exact.addEventListener('click', () => {
+      const isExact = exact.getAttribute('aria-pressed') !== 'true';
+      exact.setAttribute('aria-pressed',String(isExact));
+      const first = el('editMin_' + index);
+      first.setAttribute('aria-label',isExact ? 'Точная цена в рублях' : 'Минимальная стоимость в рублях');
+      el('editMax_' + index).hidden = isExact;
+      first.focus();
+      first.select();
+    });
     listEl.appendChild(card);
   });
 
@@ -1123,7 +1138,8 @@ function render() {
     btn.addEventListener('click', () => {
       const idx = Number(btn.getAttribute('data-save'));
       const newMin = Math.max(0, Number(el(`editMin_${idx}`).value) || 0);
-      const newMax = Math.max(newMin, Number(el(`editMax_${idx}`).value) || newMin);
+      const maximum = el(`editMax_${idx}`);
+      const newMax = maximum.hidden ? newMin : Math.max(newMin, Number(maximum.value) || newMin);
       stateItems[idx].min = newMin;
       stateItems[idx].max = newMax;
       stateItems[idx].edited = true;
@@ -1156,8 +1172,9 @@ let restoring = false;
 function saveState() {
   if (restoring || el('listingText').defaultValue) return;
   try {
-    localStorage.setItem('car_calc_state_v29', JSON.stringify({
+    localStorage.setItem('avtosmeta_v4_draft', JSON.stringify({
       lastCalculation,
+      grade:el('grade').value, autoRate, limit:el('limitCash').value, reserve:el('reserveCash').value,
       coveredByWelding,
       make: selectedMake,
       model: selectedModel,
@@ -1187,18 +1204,13 @@ function saveState() {
 function loadState() {
   restoring = true;
   try {
-    const raw =
-      localStorage.getItem('car_calc_state_v29') ||
-      localStorage.getItem('car_calc_state_v28') ||
-      localStorage.getItem('car_calc_state_v27') ||
-      localStorage.getItem('car_calc_state_v26') ||
-      localStorage.getItem('car_calc_state_v25') ||
-      localStorage.getItem('car_calc_state_v24') ||
-      localStorage.getItem('car_calc_state_v23') ||
-      localStorage.getItem('car_calc_state_v22') ||
-      localStorage.getItem('car_calc_state_v21');
+    const raw = localStorage.getItem('avtosmeta_v4_draft');
     if (!raw) return;
     const saved = JSON.parse(raw);
+    el('limitCash').value=saved.limit || '';
+    el('reserveCash').value=saved.reserve || '';
+    if (['92','95','98','dt','ev'].includes(saved.grade)) el('grade').value=saved.grade;
+    autoRate=saved.autoRate !== false;
     if (saved.insuranceYear !== undefined) el('insuranceYear').value = saved.insuranceYear;
     if (saved.annualMileage !== undefined) el('annualMileage').value = saved.annualMileage;
     if (saved.fuelPrice !== undefined) el('fuelPrice').value = saved.fuelPrice;
@@ -1220,6 +1232,7 @@ function loadState() {
     if (saved.listingText !== undefined) el('listingText').value = saved.listingText;
     if (saved.userComment !== undefined) el('userComment').value = saved.userComment;
     lastCalculation = saved.lastCalculation || '';
+    try { restoredPhotos = JSON.parse(lastCalculation || '[]')[1] === true; } catch { lastCalculation=''; }
     if (Array.isArray(saved.coveredByWelding)) coveredByWelding = saved.coveredByWelding;
     if (typeof saved.paintEnabled === 'boolean') paintEnabled = saved.paintEnabled;
     if (saved.paintScope === 'local' || saved.paintScope === 'full') paintScope = saved.paintScope;
@@ -1241,13 +1254,38 @@ function handleCalculate() {
   const comment = el('userComment').value.trim();
   const gen = el('carGen').value;
   const inputs = JSON.stringify(['damage-v5', Boolean(photoAnalysis), selectedMake, selectedModel, gen, listing, comment, attachedPhotos.map(p => p.id)]);
+  // Keep the priced items when reopening a draft without its in-memory images.
+  // Changes to the vehicle or the descriptions require a new assessment.
+  if (restoredPhotos && !attachedPhotos.length) {
+    const [, ,make,model,generation,ad,notes] = JSON.parse(lastCalculation);
+    const same = make===selectedMake && model===selectedModel && generation===gen &&
+      listing===ad && notes===comment;
+    showStatus('estimatePhotoError', same ?
+      'Показана сохранённая оценка. Для повторного анализа загрузите снимки заново.' :
+      'Данные изменились. Расчёт обновлён по тексту. Чтобы учесть фото, добавьте их заново.', same ? 'ok' : 'warn');
+    if (same) { render(); return; }
+    restoredPhotos = false;
+  }
   if (inputs !== lastCalculation) {
     const result = RepairEstimate.runPrioritizedRules(photoAnalysis, comment, listing, selectedMake, selectedModel, gen);
     detectedPaintHint = result.paintHint;
     detectedWeldHint = result.weldHint;
     const previous = [...stateItems, ...coveredByWelding];
     const edits = new Map(previous.filter(item => item.edited).map(item => [item.id, item]));
-    const manual = stateItems.filter(item => item.id.startsWith('custom_') || item.id.startsWith('manual_'));
+    const manual = previous.filter(item => item.id.startsWith('custom_') || item.id.startsWith('manual_'));
+    for (const item of manual) {
+      if (!item.catalogId || item.edited) continue;
+      const cat = window.PARTS_DB.find(p => p.id === item.catalogId);
+      const seg = RepairEstimate.detectSegmentMultiplier(selectedMake, selectedModel);
+      if (cat) Object.assign(item, RepairEstimate.estimateCost(cat, selectedMake, selectedModel, seg, 1, false));
+    }
+    for (const found of result.items) {
+      const match = manual.findIndex(item => item.catalogId === found.id);
+      if (match >= 0) {
+        const [picked] = manual.splice(match, 1);
+        if (picked.edited) Object.assign(found, { min:picked.min, max:picked.max, edited:true });
+      }
+    }
     for (const item of result.items) {
       const edit = edits.get(item.id);
       if (edit && edit.reason === item.reason) {
@@ -1282,6 +1320,8 @@ function updateNavigation() {
   }
   el('calcBtn').textContent = waitingForEstimate ? 'Анализ фото…' : 'Рассчитать вложения';
   el('photoDropzone').inert = preparingPhotos;
+  el('photoDropzone').setAttribute('aria-busy',String(preparingPhotos));
+  el('heroUpload').disabled = preparingPhotos || attachedPhotos.length >= 6;
   el('clearAllPhotosBtn').disabled = preparingPhotos;
 }
 
@@ -1293,7 +1333,9 @@ function showStep(number) {
   updateNavigation();
   saveState();
   steps[number - 1].focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('calculator-step',{detail:number}));
+  if(number === 1 && attachedPhotos.length) el('calculator').scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 
 async function goToStep(number) {
@@ -1432,10 +1474,8 @@ el('paintScopeGroup').addEventListener('click', (e) => {
   render();
 });
 
-el('paintTierGroup').addEventListener('click', (e) => {
-  const btn = e.target.closest('.seg-btn');
-  if (!btn) return;
-  paintTier = btn.dataset.tier;
+el('paintTierGroup').addEventListener('change', (e) => {
+  paintTier = e.target.value;
   syncManualWorksInItems();
   refreshPaintUI();
   saveState();
@@ -1461,10 +1501,8 @@ el('weldToggle').addEventListener('change', (e) => {
   render();
 });
 
-el('weldTierGroup').addEventListener('click', (e) => {
-  const btn = e.target.closest('.seg-btn');
-  if (!btn) return;
-  weldTier = btn.dataset.tier;
+el('weldTierGroup').addEventListener('change', (e) => {
+  weldTier = e.target.value;
   syncManualWorksInItems();
   refreshWeldUI();
   saveState();
@@ -1523,15 +1561,13 @@ el('carMake').addEventListener('keydown', (e) => {
 });
 
 el('carMake').addEventListener('blur', () => {
-  setTimeout(() => {
-    if (!el('carMake').value.trim()) {
-      if (selectedMake) applyMakeSelection('');
-    } else if (el('carMake').value !== selectedMake) {
-      el('carMake').value = selectedMake;
-      updateClearButtons();
-    }
-    closeDropdowns();
-  }, 120);
+  if (!el('carMake').value.trim()) {
+    if (selectedMake) applyMakeSelection('');
+  } else if (el('carMake').value !== selectedMake) {
+    el('carMake').value = selectedMake;
+    updateClearButtons();
+  }
+  closeDropdowns();
 });
 
 el('clearMakeBtn').addEventListener('click', () => {
@@ -1586,15 +1622,13 @@ el('carModel').addEventListener('keydown', (e) => {
 });
 
 el('carModel').addEventListener('blur', () => {
-  setTimeout(() => {
-    if (!el('carModel').value.trim()) {
-      if (selectedModel) applyModelSelection('');
-    } else if (el('carModel').value !== selectedModel) {
-      el('carModel').value = selectedModel;
-      updateClearButtons();
-    }
-    closeDropdowns();
-  }, 120);
+  if (!el('carModel').value.trim()) {
+    if (selectedModel) applyModelSelection('');
+  } else if (el('carModel').value !== selectedModel) {
+    el('carModel').value = selectedModel;
+    updateClearButtons();
+  }
+  closeDropdowns();
 });
 
 el('clearModelBtn').addEventListener('click', () => {
@@ -1647,15 +1681,13 @@ el('carRegion').addEventListener('keydown', (e) => {
 });
 
 el('carRegion').addEventListener('blur', () => {
-  setTimeout(() => {
-    selectedRegion = el('carRegion').value.trim();
-    el('carRegion').value = selectedRegion;
-    updateClearButtons();
-    updateMarketPriceLink();
-    saveState();
-    render();
-    closeDropdowns();
-  }, 120);
+  selectedRegion = el('carRegion').value.trim();
+  el('carRegion').value = selectedRegion;
+  updateClearButtons();
+  updateMarketPriceLink();
+  saveState();
+  render();
+  closeDropdowns();
 });
 
 el('clearRegionBtn').addEventListener('click', () => {
@@ -1702,6 +1734,11 @@ for (const field of [el('listingText'), el('userComment')]) {
 }
 
 function clearCalculation() {
+  autoRate=true;
+  el('grade').value='95';
+  el('limitCash').value=el('reserveCash').value='';
+  el('budgetTool').open=false;
+  el('resumeRow').hidden=true;
   applyMakeSelection('', '', '', true);
   clearAllPhotos();
   el('carPrice').value = '';
@@ -1737,16 +1774,27 @@ function clearCalculation() {
   showStep(1);
 }
 
-el('clearBtn').addEventListener('click', clearCalculation);
+el('clearBtn').addEventListener('click', () => {
+  if (!stateItems.length || confirm('Очистить текущий расчёт? Сохранённые в гараже сметы останутся.')) clearCalculation();
+});
 
-el('addCustomBtn').addEventListener('click', () => {
+for (const amount of ['customMin','customMax']) {
+  el(amount).addEventListener('input', () => el('customMax').setCustomValidity(''));
+}
+el('customForm').addEventListener('submit', event => {
+  event.preventDefault();
   const title = el('customTitle').value.trim();
   const minVal = Number(el('customMin').value);
   const maxVal = Number(el('customMax').value);
+  if (el('customMax').value && maxVal < minVal) {
+    el('customMax').setCustomValidity('Максимальная стоимость должна быть не меньше минимальной.');
+    el('customMax').reportValidity();
+    return;
+  }
   if (!title) return;
 
-  const safeMin = Math.max(0, isNaN(minVal) ? 3000 : minVal);
-  const safeMax = Math.max(safeMin, isNaN(maxVal) ? safeMin + 5000 : maxVal);
+  const safeMin = Math.max(0, minVal);
+  const safeMax = Math.max(safeMin, maxVal);
 
   stateItems.push({
     id: `custom_${Date.now()}`,
@@ -1765,14 +1813,6 @@ el('addCustomBtn').addEventListener('click', () => {
   render();
 });
 
-// Автоматически активируем боковые колонки, если в них добавлен рекламный код
-function syncAdRails() {
-  const leftHasContent = el('ad-left-rail').children.length > 0;
-  const rightHasContent = el('ad-right-rail').children.length > 0;
-  el('pageLayout').classList.toggle('no-ads', !leftHasContent && !rightHasContent);
-}
-
-syncAdRails();
 updateNavigation();
 renderPhotoWindow();
 if (!el('listingText').defaultValue) loadState();
@@ -1783,4 +1823,4 @@ refreshOwnershipUI();
 updateClearButtons();
 updateMarketPriceLink();
 refreshAllTextareas();
-render();
+// Initial render follows registration of the budget listener in road.js.

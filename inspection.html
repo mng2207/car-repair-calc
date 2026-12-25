@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Чек-лист осмотра авто перед покупкой | Автосмета</title>
+  <meta name="description" content="Проверьте кузов, оптику, ходовую, двигатель и салон автомобиля с пробегом. Отметьте дефекты, запишите наблюдения и перенесите замечания в смету ремонта.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Чек-лист осмотра авто перед покупкой | Автосмета">
+  <meta property="og:description" content="Пошаговая проверка машины с рекомендациями и переносом дефектов в смету ремонта.">
+
+  <meta property="og:image" content="https://mng2207.github.io/car-repair-calc/assets/inspection.jpg">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="foundation.css">
+  <link rel="stylesheet" href="inspection.css">
+  <script defer src="inspection.js"></script>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/inspection.html">
+  <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/inspection.html">
+</head>
+<body>
+  <header class="subhead">
+    <a class="brand" href="./"><img src="assets/logo.svg" width="40" height="32" alt="">Автосмета</a>
+    <nav aria-label="Основное меню">
+      <a href="./">Калькулятор</a>
+      <a href="inspection.html" aria-current="page">Осмотр</a>
+      <a href="prices.html">Цены</a>
+      <a href="./#guides">Разборы</a>
+    </nav>
+  </header>
+  <main>
+    <header class="intro">
+      <div>
+        <p class="label">Перед покупкой</p>
+        <h1>Чек-лист осмотра авто</h1>
+        <p>Проверяйте машину при дневном свете. Если в чём-то не уверены, пропустите пункт и вернитесь к нему в сервисе.</p>
+      </div>
+      <img src="assets/sedan.webp" width="1860" height="846" alt="">
+    </header>
+    <noscript>Включите JavaScript для отметок и переноса в смету.</noscript>
+    <div class="workspace" hidden>
+      <aside aria-label="Ход осмотра">
+        <div class="stats" aria-live="polite">
+          <strong id="checked"></strong>
+          <a id="defects" href="#report"></a>
+        </div>
+        <progress aria-label="Прогресс осмотра" value="0" max="20"></progress>
+        <nav id="categories" aria-label="Разделы осмотра"></nav>
+        <select id="category" aria-label="Раздел осмотра"></select>
+        <p id="storageWarning" role="status" hidden>Браузер не сохраняет черновик. До закрытия страницы скопируйте нужные записи.</p>
+      </aside>
+      <div>
+        <section id="checks" aria-labelledby="heading">
+          <h2 id="heading" tabindex="-1"></h2>
+          <div id="rows"></div>
+          <div class="steps">
+            <button id="back">Назад</button>
+            <button id="next"></button>
+          </div>
+        </section>
+        <section id="report" aria-labelledby="result" tabindex="-1">
+          <h2 id="result">Итоги осмотра</h2>
+          <p id="summary"></p>
+          <ul id="findings"></ul>
+          <p id="privacy">В калькулятор попадут только фразы из списка. Заметки остаются в этой вкладке.</p>
+          <button id="transfer" disabled>Перенести в смету</button>
+          <p id="error" role="alert" hidden>Не удалось записать данные в хранилище вкладки. Скопируйте фразы из списка в поле «Ваш комментарий» в <a href="./">калькуляторе</a>.</p>
+          <button id="reset" disabled>Сбросить осмотр</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <template id="row">
+    <article>
+      <div>
+        <h3></h3>
+        <p class="hint"></p>
+      </div>
+      <div class="choices" role="group">
+        <button data-state="ok" aria-pressed="false">В норме</button>
+        <button data-state="defect" aria-pressed="false">Дефект</button>
+      </div>
+      <p class="advice" hidden></p>
+      <details>
+        <summary>Заметка</summary>
+        <textarea rows="2" maxlength="500" placeholder="Например, слева у колёсной арки"></textarea>
+      </details>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,50 @@
+@font-face {
+  font-family: Manrope; src:url("assets/manrope-latin.woff2") format("woff2");
+  font-display:swap; font-weight:400 800;
+}
+@font-face {
+  font-family: Manrope; src:url("assets/manrope.woff2") format("woff2");
+  font-display:swap; font-weight:400 800; unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: Oswald; src:url("assets/oswald-latin.woff2") format("woff2");
+  font-display:swap; font-weight:400 700;
+}
+@font-face {
+  font-family: Oswald; src:url("assets/oswald-cyrillic.woff2") format("woff2");
+  font-display:swap; font-weight:400 700; unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+:root {
+  color-scheme: dark;
+  --bg:#101112; --surface:#191b1d; --text:#f2f1e9; --muted:#b7bcc0; --control:9px; --panel:15px; --line:#343639;
+  --gold:#ffbe17; --display:Oswald,"Arial Narrow",sans-serif;
+  --page: min(86%,1350px);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--text); background:var(--bg); font:500 16px/1.53 Manrope,Arial,sans-serif }
+h1,h2,h3,p { margin:0 }
+[hidden] { display:none!important }
+button,input,textarea,select { font:inherit; border-radius:var(--control); color:inherit }
+button,summary { cursor:pointer }
+button { border:0; background:none; padding:0 }
+button:disabled, input:disabled, select:disabled { opacity:.58;cursor:default }
+a { color:inherit; text-underline-offset:.25em }
+img { display:block; max-width:100% }
+:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+::selection { background:var(--gold); color:#101112 }
+.subhead { display:flex; align-items:center; justify-content:space-between; min-height:76px; padding:0 7%; border-bottom:1px solid var(--line); font-size:14px; gap:12px }
+.brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; text-transform:uppercase; font:800 21px/1 Manrope,Arial,sans-serif; letter-spacing:-.055em; color:var(--text); transform:skewX(-8deg) }
+.brand img { width:42px; height:auto; transform:skewX(8deg) }
+@media(max-width:850px) { :root{--page:92%} }
+@media(max-width:600px) {
+  :root { --page:calc(100% - 36px) }
+  .subhead { padding:0 18px; min-height:60px }
+  .brand { font-size:16px; gap:7px }
+  .brand img { width:32px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+
+.action,dialog { border-radius:var(--panel) }
+button,summary { touch-action:manipulation }

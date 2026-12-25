@@ -2,27 +2,25 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="photo-service" content="local" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="yandex-verification" content="5b719faa810bb69f" />
 
-  <title>Калькулятор стоимости ремонта автомобиля по фото и описанию</title>
-  <meta name="description" content="Бесплатно оцени стоимость запчастей и работ перед покупкой авто с пробегом. Добавь фото и текст объявления, учти покраску кузова и сварку." />
-  <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/" />
-  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
-  <link rel="shortcut icon" href="./favicon.ico" />
+  <title>Калькулятор ремонта авто по фото и описанию | Автосмета</title>
+  <meta name="description" content="Рассчитайте стоимость ремонта машины по фотографиям и тексту объявления. Сравните цены деталей, затраты на кузовные работы и год владения." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 
   <!-- Open Graph / соцсети -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="Калькулятор стоимости ремонта автомобиля" />
   <meta property="og:title" content="Калькулятор стоимости ремонта автомобиля по фото и описанию" />
-  <meta property="og:description" content="Бесплатно оцени стоимость запчастей и работ перед покупкой авто с пробегом. Добавь фото и текст объявления, учти покраску кузова и сварку." />
-  <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:description" content="Рассчитайте стоимость ремонта машины по фотографиям и тексту объявления. Сравните цены деталей, затраты на кузовные работы и год владения." />
+  <meta property="og:image" content="https://mng2207.github.io/car-repair-calc/assets/pass.webp">
+  <meta property="og:image:alt" content="Автосмета. Оценка ремонта автомобиля по фото">
+
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Калькулятор стоимости ремонта автомобиля по фото и описанию" />
-  <meta name="twitter:description" content="Бесплатно оцени стоимость запчастей и работ перед покупкой авто с пробегом. Добавь фото и текст объявления, учти покраску кузова и сварку." />
+  <meta name="twitter:description" content="Рассчитайте стоимость ремонта машины по фотографиям и тексту объявления. Сравните цены деталей, затраты на кузовные работы и год владения." />
 
   <!-- Структурированные данные для Google и Яндекса -->
   <script type="application/ld+json">
@@ -31,7 +29,7 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "Калькулятор стоимости ремонта автомобиля",
+        "name": "Автосмета",
         "url": "https://mng2207.github.io/car-repair-calc/"
       },
       {
@@ -48,7 +46,7 @@
           "price": "0",
           "priceCurrency": "RUB"
         },
-        "description": "Бесплатно оцени стоимость запчастей и работ перед покупкой авто с пробегом. Добавь фото и текст объявления, учти покраску кузова и сварку."
+        "description": "Рассчитайте стоимость ремонта машины по фотографиям и тексту объявления. Сравните цены деталей, затраты на кузовные работы и год владения."
       },
       {
         "@type": "FAQPage",
@@ -58,7 +56,7 @@
             "name": "Как рассчитать стоимость ремонта авто перед покупкой?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Добавь фото, выбери марку и модель, вставь текст объявления. В поле «Твой комментарий» укажи, что заметил при осмотре. Нажми «Рассчитать вложения», чтобы получить список запчастей и работ с диапазоном цен в рублях."
+              "text": "Добавьте фото, выберите марку и модель, вставьте текст объявления. В поле «Ваш комментарий» укажите, что заметили при осмотре. Нажмите «Рассчитать вложения», чтобы получить список запчастей и работ с диапазоном цен в рублях."
             }
           },
           {
@@ -74,7 +72,7 @@
             "name": "Как учесть покраску и сварку кузова?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "На шаге «Оценка» включи «Покраска кузова» или «Сварочные работы». Если нужно, включи оба расчёта. Для покраски выбери тип «Локальная» или «Общая»."
+              "text": "На шаге «Смета» включите «Покраска кузова» или «Сварочные работы». Если нужно, включите оба расчёта. Для покраски выберите тип «Локальная» или «Общая»."
             }
           },
           {
@@ -82,7 +80,7 @@
             "name": "Как оценить расходы на год владения автомобилем?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Выбери регион и проверь мощность двигателя для расчёта транспортного налога. Укажи годовой пробег, расход, цену топлива и стоимость страховки. Чтобы добавить эти расходы к стоимости ремонта, включи «Учитывать годовое владение в итоге»."
+              "text": "Выберите регион и проверьте мощность двигателя для расчёта транспортного налога. Укажите годовой пробег, расход, цену топлива и стоимость страховки. Чтобы добавить эти расходы к стоимости ремонта, включите «Год владения»."
             }
           }
         ]
@@ -91,81 +89,125 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" href="assets/pass-sm.webp" as="image" media="(max-width:760px)" fetchpriority="high">
+  <link rel="preload" href="assets/pass.webp" as="image" media="(min-width:761px)" fetchpriority="high">
+  <link rel="preload" href="assets/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="foundation.css">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="beta.css">
+  <link rel="stylesheet" href="garage.css">
+  <link rel="stylesheet" href="road.css">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mng2207.github.io/car-repair-calc/">
+  <meta property="og:url" content="https://mng2207.github.io/car-repair-calc/">
 </head>
 <body>
-  <div class="page-layout no-ads" id="pageLayout">
-    <!-- Левая колонка: активируется при вставке рекламного кода -->
-    <aside class="ad-rail" id="ad-left-rail" aria-label="Рекламный блок слева"></aside>
-
-    <!-- Центральная колонка сайта -->
-    <main class="main-column">
+  <a class="jump" href="#calculator">К калькулятору</a>
+  <header class="masthead">
+    <div class="topbar wrap">
+      <a class="brand" href="./" aria-label="Автосмета, главная"><img src="assets/logo.svg" width="40" height="32" alt="">Автосмета</a>
+      <nav class="navigation" aria-label="Основное меню">
+        <a href="#calculator" class="selected">Калькулятор</a>
+        <a href="prices.html">Цены на ремонт</a>
+        <a href="fuel.html">Топливо</a>
+        <a href="inspection.html">Осмотр</a>
+        <a href="#guides">Журнал</a>
+      </nav>
+      <button type="button" id="openGarage" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V8l10-5 10 5v13M6 21V11h12v10M6 15h12M6 19h12"/></svg>Мой гараж<span id="garageCount" hidden></span>
+      </button>
+      <button id="openMenu" aria-expanded="false" aria-label="Меню" aria-controls="mobileLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+    </div>
+    <nav id="mobileLinks" class="wrap" aria-label="Меню на телефоне" hidden>
+      <a href="#calculator">Калькулятор</a><a href="prices.html">Цены на ремонт</a>
+      <a href="fuel.html">Топливо</a><a href="inspection.html">Осмотр авто</a>
+        <a href="#guides">Разборы</a>
+      <a href="#questions">Вопросы</a><button type="button" class="how-link">Как считаем</button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <div class="scene" role="group" aria-label="Выберите деталь на автомобиле для примера цены">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/pass-sm.webp">
+          <img alt="Жёлтое спортивное купе на горной дороге" src="assets/pass.webp" width="2094" height="751" fetchpriority="high">
+        </picture>
+        <button type="button" data-part="headlights" aria-label="Передняя фара" aria-expanded="false"></button>
+        <button type="button" data-part="windshield" aria-label="Лобовое стекло" aria-expanded="false"></button>
+        <button type="button" data-part="door_body" aria-label="Дверь" aria-expanded="false"></button>
+        <output id="partPrice" hidden></output>
+      </div>
+      <div class="hero-copy wrap">
+        <div class="overline"><i></i>Оценка по фото и описанию</div>
+        <h1 id="headline">Сколько стоит<br><span>ремонт авто?</span></h1>
+        <p>Узнайте, сколько заложить на запчасти и работу перед покупкой авто с пробегом.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" id="heroUpload">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg>
+            Загрузить фото
+          </button>
+          <button type="button" id="loadExample"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3.5 18 11 5 18.5Z"/></svg>Живой пример</button>
+        </div>
+      </div>
+    </section>
+    <section id="calculator" class="calculator wrap" aria-label="Калькулятор ремонта автомобиля">
       <nav class="step-nav" aria-label="Этапы оценки">
         <button type="button" data-step="1" aria-controls="photosStep" aria-current="step"><span>1</span>Фото</button>
         <button type="button" data-step="2" aria-controls="detailsStep"><span>2</span>Данные авто</button>
-        <button type="button" data-step="3" aria-controls="estimateStep"><span>3</span>Оценка</button>
+        <button type="button" data-step="3" aria-controls="estimateStep"><span>3</span>Смета</button>
       </nav>
-
+      <div id="resumeRow" hidden><div><strong id="resumeName"></strong><p id="resumeDetail"></p></div><button class="btn-secondary" type="button" id="resumeCalc">Продолжить</button></div>
       <div id="photosStep" class="step" tabindex="-1">
-        <header>
-          <h1>Калькулятор стоимости ремонта автомобиля</h1>
-          <p class="subtitle">Прикинь бюджет на ремонт перед покупкой авто с пробегом. Добавь фото и текст объявления, чтобы бесплатно оценить стоимость запчастей и работ. Покраску и сварку кузова можно учесть отдельно.</p>
-        </header>
-
-        <section class="panel photo-panel">
-          <div class="photo-panel-head">
-            <h2>Фотографии автомобиля</h2>
-            <span class="photo-badge" id="photoCountBadge">0 / 6</span>
-          </div>
+        <section class="panel photo-panel" aria-label="Фотографии автомобиля">
           <div class="photo-dropzone" id="photoDropzone">
             <div class="photo-empty-state" id="photoEmptyState">
-              <svg class="upload-picture" width="56" height="48" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4" y="9" width="43" height="32" rx="6" fill="#132c43"/>
-                <circle cx="16" cy="19" r="3.5"/>
-                <path d="m5 35 10-8 8 6 11-12 13 13"/>
-                <circle cx="44" cy="11" r="10" fill="#38bdf8" stroke="#0b1220"/>
-                <path d="M44 7v8m-4-4h8" stroke="#062033"/>
+              <svg class="upload-picture" width="56" height="50" viewBox="0 0 56 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M34 10H4v34h44V23"/><path d="m4 38 12-13 9 10 6-7 14 16M45 2v17M36.5 10.5h17"/><circle cx="27" cy="21" r="3.5"/>
               </svg>
-              <div class="photo-empty-title">Добавь до 6 фото или скриншотов</div>
-              <div class="photo-empty-sub">Добавь общий вид и крупные планы повреждений. Так лучше видны трещины и вмятины.</div>
-              <button type="button" class="btn-photo-secondary" id="selectPhotosEmptyBtn">Выбрать фотографии</button>
-              <div class="photo-empty-sub desktop-hint">Можно перетащить файлы сюда или вставить через Ctrl+V</div>
+              <div class="drop-copy">
+                <h2 class="photo-empty-title"><span class="desktop-hint">Перетащите фото автомобиля сюда</span><span class="phone-hint">Фотографии автомобиля</span></h2>
+                <p class="photo-empty-sub">До 6 снимков в формате JPG, PNG или WebP<span class="desktop-hint">. Можно вставить из буфера обмена.</span></p>
+              </div>
+              <button type="button" class="btn-secondary" id="selectPhotosEmptyBtn">Выбрать файлы</button>
             </div>
             <div class="photo-grid" id="photoGrid"></div>
+            <div class="skeleton-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
-
-          <input id="photoFilesInput" type="file" accept="image/*" multiple hidden />
+          <input id="photoFilesInput" type="file" accept="image/*" multiple hidden>
           <div class="photo-footer-bar" id="photoActions" hidden>
+            <span class="photo-badge" id="photoCountBadge">0 / 6</span>
+            <span class="note" id="photoPrivacy">При первом анализе браузер загрузит модели (около 42 МБ).</span>
             <button type="button" class="btn-photo-clear" id="clearAllPhotosBtn">Удалить все</button>
-            <span class="note" id="photoPrivacy">Фото остаются в браузере. Первая загрузка моделей — около 42 МБ.</span>
           </div>
           <div class="photo-status" role="status" id="photoStatusBox"></div>
         </section>
         <div class="actions">
-          <span class="note" id="photoNextNote">Можно продолжить без фотографий</span>
-          <button type="button" class="btn-primary next" id="nextBtn" data-step="2">Далее</button>
+          <span class="note privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Фото остаются в вашем браузере</span>
+          <button type="button" id="photoNextNote" data-step="2">Продолжить без фото</button>
+          <button type="button" class="btn-primary next" id="nextBtn" data-step="2" hidden>Далее</button>
         </div>
       </div>
-
       <div id="detailsStep" class="step" tabindex="-1" hidden>
         <section class="panel">
-          <h2>Данные об авто</h2>
+          <h2>Данные автомобиля</h2>
           <div id="detailsStatus" class="photo-status" role="status"></div>
+          <div class="estimate-loading" aria-hidden="true"><i></i><i></i></div>
           <div class="row-3">
             <div class="field">
               <label for="carMake">Марка</label>
               <div class="combo-wrap" id="makeCombo">
-                <input id="carMake" type="text" autocomplete="off" placeholder="Например: LADA, Kia, Toyota" />
+                <input id="carMake" type="text" role="combobox" aria-controls="carMakeList" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="Например: LADA, Kia, Toyota" />
                 <button type="button" class="combo-clear" id="clearMakeBtn" title="Очистить марку">×</button>
-                <div class="combo-list" id="carMakeList"></div>
+                <div class="combo-list" id="carMakeList" role="listbox"></div>
               </div>
             </div>
             <div class="field">
               <label for="carModel">Модель</label>
               <div class="combo-wrap" id="modelCombo">
-                <input id="carModel" type="text" autocomplete="off" placeholder="Сначала выбери марку" disabled />
+                <input id="carModel" type="text" role="combobox" aria-controls="carModelList" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="Сначала выберите марку" disabled />
                 <button type="button" class="combo-clear" id="clearModelBtn" title="Очистить модель">×</button>
-                <div class="combo-list" id="carModelList"></div>
+                <div class="combo-list" id="carModelList" role="listbox"></div>
               </div>
             </div>
             <div class="field">
@@ -178,9 +220,9 @@
             <div class="field">
               <label for="carRegion">Город или область РФ</label>
               <div class="combo-wrap" id="regionCombo">
-                <input id="carRegion" type="text" autocomplete="off" placeholder="Вся Россия (или введи город/область)" />
+                <input id="carRegion" type="text" role="combobox" aria-controls="carRegionList" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="Вся Россия или ваш город" />
                 <button type="button" class="combo-clear" id="clearRegionBtn" title="Очистить регион">×</button>
-                <div class="combo-list" id="carRegionList"></div>
+                <div class="combo-list" id="carRegionList" role="listbox"></div>
               </div>
             </div>
             <div class="field">
@@ -188,19 +230,21 @@
                 <label for="carPrice">Цена авто, ₽</label>
                 <a class="market-hint-link" id="marketPriceLink" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="noopener noreferrer">Цены на Авито</a>
               </div>
-              <input id="carPrice" type="text" inputmode="numeric" placeholder="Например: 650 000" />
+              <input id="carPrice" type="text" maxlength="13" inputmode="numeric" placeholder="Например: 650 000" />
             </div>
           </div>
 
           <div class="field">
             <label for="listingText">Текст объявления</label>
-            <textarea id="listingText" placeholder="Вставь сюда описание от продавца с Авито, Дрома или Авто.ру"></textarea>
+            <textarea maxlength="12000" id="listingText" placeholder="Вставьте описание продавца с Авито, Дрома или Авто.ру"></textarea>
           </div>
           <div class="field">
-            <label for="userComment">Твой комментарий</label>
-            <textarea id="userComment" placeholder="Что заметил сам при звонке или осмотре (имеет приоритет над текстом продавца)"></textarea>
+            <label for="userComment">Ваш комментарий</label>
+            <textarea maxlength="4000" id="userComment" placeholder="Например, передний бампер треснул, нужны два боковых стекла"></textarea>
           </div>
         </section>
+        <div class="quick-notes"><span>Частые дефекты</span><div id="presets"></div>
+        <a href="inspection.html">Пройти осмотр по пунктам</a></div>
         <div class="actions">
           <button class="btn-secondary back" data-step="1" type="button">Назад</button>
           <button class="btn-primary next" id="calcBtn" data-step="3" type="button">Рассчитать вложения</button>
@@ -209,23 +253,53 @@
 
       <div id="estimateStep" class="step stack-panels" tabindex="-1" hidden>
         <section class="panel">
-          <h2>Ориентировочная оценка</h2>
+          <h2>Смета ремонта</h2>
           <div class="photo-status" role="status" id="estimatePhotoError"></div>
+          <div class="report">
           <div class="summary-box">
-            <div class="note" id="totalRangeLabel">Примерная вилка затрат на доведение до ума</div>
+            <div class="note" id="totalRangeLabel">Запчасти и работы</div>
             <div class="total-range" id="totalRange">0 – 0 ₽</div>
+            <button type="button" class="how-link basis-link" id="basisLink">Откуда взялись цены</button>
             <div class="summary-subline" id="ownershipSummaryLine" style="display: none;"></div>
-            <div class="note" id="carSummaryText">Авто: —</div>
-            <p class="note" id="glassReview" hidden>В объявлении упомянуты несколько стёкол. Уточни в комментарии, какие окна требуют замены и сколько их.</p>
-            <div class="note" style="margin-top: 6px;">Цену любой позиции можно уточнить вручную по кнопке «Изменить сумму» после проверки по ссылкам.</div>
+            <div class="note" id="carSummaryText">Автомобиль не указан</div>
+            <div class="purchase-total" id="purchaseTotal" hidden></div>
+            <div class="estimate-actions">
+              <button type="button" id="saveEstimate" class="btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5z"/></svg>Сохранить в гараж</button>
+              <button type="button" class="btn-secondary" id="printEstimate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zm11-2h1"/></svg>Печать / PDF</button>
+            </div>
+            <p class="note" id="glassReview"  hidden>В объявлении упомянуты несколько стёкол. Уточните в комментарии, какие окна требуют замены и сколько их.</p>
+
           </div>
 
+          <div class="meter-box">
+            <div class="meter-header">
+              <span>Доля расходов в цене авто</span>
+              <span id="meterRatioBadge">Нет данных</span>
+            </div>
+            <svg class="meter-svg" viewBox="0 0 240 135" aria-label="Доля расходов в цене авто">
+              <path d="M 28 118 A 92 92 0 0 1 212 118" fill="none" stroke="#262728" stroke-width="18" stroke-linecap="butt" />
+              <path d="M 28 118 A 92 92 0 0 1 37.11 78.08" fill="none" stroke="#65676b" stroke-width="18" />
+              <path d="M 37.11 78.08 A 92 92 0 0 1 120 26" fill="none" stroke="#b89b4c" stroke-width="18" />
+              <path d="M 120 26 A 92 92 0 0 1 212 118" fill="none" stroke="#ffbe17" stroke-width="18" />
+              <line x1="29.00" y1="74.18" x2="45.22" y2="81.99" stroke="#191b1d" stroke-width="2.5" />
+              <line x1="120" y1="17" x2="120" y2="35" stroke="#191b1d" stroke-width="2.5" />
+              <g id="gaugeNeedle" transform="translate(120, 118) rotate(-90)">
+                <polygon points="-4,0 0,-78 4,0" fill="#f2f1e9" />
+                <circle cx="0" cy="0" r="8" fill="#f2f1e9" />
+                <circle cx="0" cy="0" r="3.5" fill="#202122" />
+              </g>
+            </svg>
+            <div class="meter-verdict idle" id="meterVerdict">Укажите цену на шаге «Данные авто»</div>
+            <div class="meter-sub" id="meterSub">Сравним средние вложения с указанной ценой автомобиля</div>
+          </div>
+
+          </div>
           <!-- Тумблер покраски -->
           <div class="work-box">
             <div class="work-header">
               <div class="work-title-wrap">
                 <label class="work-title" for="paintToggle">Покраска кузова</label>
-                <span class="work-sub">Включи, если по фото или вживую видно, что нужен окрас</span>
+                <span class="work-sub">Локальный окрас или полная покраска</span>
               </div>
               <label class="switch" aria-label="Включить расчёт покраски">
                 <input type="checkbox" id="paintToggle" />
@@ -243,12 +317,8 @@
                   </div>
                 </div>
                 <div>
-                  <label>Ценовой сегмент</label>
-                  <div class="seg-group" id="paintTierGroup">
-                    <button type="button" class="seg-btn" data-tier="budget">Бюджетно</button>
-                    <button type="button" class="seg-btn active" data-tier="medium">Средне</button>
-                    <button type="button" class="seg-btn" data-tier="expensive">Дорого</button>
-                  </div>
+                  <label for="paintTierGroup">Уровень цен</label>
+                <select id="paintTierGroup"><option value="budget">Бюджетно</option><option value="medium" selected>Средне</option><option value="expensive">Дорого</option></select>
                 </div>
               </div>
               <div class="work-estimate-note" id="paintEstimateNote"></div>
@@ -265,7 +335,7 @@
             <div class="work-header">
               <div class="work-title-wrap">
                 <label class="work-title" for="weldToggle">Сварочные работы</label>
-                <span class="work-sub">Включи, если нужна сварка кузова, порогов, арок или есть гниль</span>
+                <span class="work-sub">Восстановление порогов, арок и днища при сквозной коррозии</span>
               </div>
               <label class="switch" aria-label="Включить расчёт сварочных работ">
                 <input type="checkbox" id="weldToggle" />
@@ -275,12 +345,8 @@
 
             <div class="work-controls" id="weldControls">
               <div>
-                <label>Ценовой сегмент</label>
-                <div class="seg-group" id="weldTierGroup">
-                  <button type="button" class="seg-btn" data-tier="budget">Бюджетно</button>
-                  <button type="button" class="seg-btn active" data-tier="medium">Средне</button>
-                  <button type="button" class="seg-btn" data-tier="expensive">Дорого</button>
-                </div>
+                <label for="weldTierGroup">Уровень цен</label>
+                <select id="weldTierGroup"><option value="budget">Бюджетно</option><option value="medium" selected>Средне</option><option value="expensive">Дорого</option></select>
               </div>
               <div class="work-estimate-note" id="weldEstimateNote"></div>
             </div>
@@ -295,7 +361,7 @@
           <div class="work-box">
             <div class="work-header">
               <div class="work-title-wrap">
-                <label class="work-title" for="includeOwnershipToggle">Учитывать годовое владение в итоге</label>
+                <label class="work-title" for="includeOwnershipToggle">Год владения</label>
                 <span class="work-sub">Топливо, страховка и транспортный налог за 1 год</span>
               </div>
               <label class="switch" aria-label="Учитывать годовое владение в итоговой стоимости">
@@ -304,7 +370,11 @@
               </label>
             </div>
 
-            <div class="work-controls open" id="ownershipControls">
+            <div class="work-controls" id="ownershipControls">
+              <div class="fuel-sync"><div><label for="grade">Тип топлива</label><select id="grade"><option value="92">АИ-92</option><option value="95" selected>АИ-95</option><option value="98">АИ-98 и выше</option><option value="dt">Дизель</option><option value="ev">Электричество</option></select></div>
+              <p class="note" id="regionalRate" aria-live="polite"></p>
+              <button type="button" class="btn-secondary" id="useRate">Взять цену региона</button></div>
+              <p class="note trip-link"><a href="fuel.html">Калькулятор стоимости поездки</a></p>
               <div class="row-3">
                 <div class="field">
                   <label for="insuranceYear">Страховка в год, ₽</label>
@@ -316,7 +386,7 @@
                 </div>
                 <div class="field">
                   <label for="fuelPrice">Цена топлива / кВт⋅ч, ₽</label>
-                  <input id="fuelPrice" type="number" min="0" step="0.5" value="60" />
+                  <input id="fuelPrice" inputmode="decimal" type="number" min="0" step="0.01" value="60" />
                 </div>
               </div>
               <div class="row-2" style="margin-bottom: 0;">
@@ -333,36 +403,23 @@
             </div>
           </div>
 
-          <div class="meter-box">
-            <div class="meter-header">
-              <span>Смыслометр покупки</span>
-              <span id="meterRatioBadge">—</span>
-            </div>
-            <svg class="meter-svg" viewBox="0 0 240 135" aria-label="Смыслометр целесообразности покупки">
-              <path d="M 28 118 A 92 92 0 0 1 212 118" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
-              <path d="M 28 118 A 92 92 0 0 1 37.11 78.08" fill="none" stroke="#22c55e" stroke-width="18" />
-              <path d="M 37.11 78.08 A 92 92 0 0 1 120 26" fill="none" stroke="#f59e0b" stroke-width="18" />
-              <path d="M 120 26 A 92 92 0 0 1 212 118" fill="none" stroke="#ef4444" stroke-width="18" />
-              <line x1="29.00" y1="74.18" x2="45.22" y2="81.99" stroke="#0b1220" stroke-width="2.5" />
-              <line x1="120" y1="17" x2="120" y2="35" stroke="#0b1220" stroke-width="2.5" />
-              <g id="gaugeNeedle" transform="translate(120, 118) rotate(-90)">
-                <polygon points="-4,0 0,-78 4,0" fill="#f8fafc" />
-                <circle cx="0" cy="0" r="8" fill="#f8fafc" />
-                <circle cx="0" cy="0" r="3.5" fill="#0b1220" />
-              </g>
-            </svg>
-            <div class="meter-verdict idle" id="meterVerdict">Укажи цену на шаге «Данные авто»</div>
-            <div class="meter-sub" id="meterSub">Сравним среднюю сумму вложений со стоимостью машины на рынке</div>
-          </div>
-
-          <h3 class="items-heading">Позиции сметы</h3>
+          <details id="budgetTool">
+            <summary><span>Хватит ли бюджета?</span><small>Рассчитать цену для торга</small></summary>
+            <div class="row-2"><div><label for="limitCash">Весь бюджет, ₽</label><input id="limitCash" type="text" inputmode="numeric" placeholder="Например, 600 000"></div>
+            <div><label for="reserveCash">Оставить в запасе, ₽</label><input id="reserveCash" type="text" inputmode="numeric" placeholder="0"></div></div>
+            <div id="limitResult" aria-live="polite"></div></details>
+          <section class="service-request" id="requestBar" hidden>
+            <div><h3>Уточните цену в сервисе</h3><p>Соберём список работ без ваших фото и бюджета. Сравните ответы нескольких мастерских.</p></div>
+            <button type="button" id="prepareQuote" class="btn-secondary">Подготовить запрос</button>
+          </section>
+          <div class="items-top"><h3 class="items-heading">Позиции сметы</h3><button type="button" class="btn-secondary" id="browsePrices">Из справочника</button></div>
           <div id="itemsList"></div>
-          <div class="custom-add">
-            <input id="customTitle" type="text" aria-label="Название своей позиции" placeholder="Своя позиция" />
-            <input id="customMin" type="number" min="0" step="500" aria-label="Минимальная стоимость своей позиции в рублях" placeholder="Мин, ₽" />
-            <input id="customMax" type="number" min="0" step="500" aria-label="Максимальная стоимость своей позиции в рублях" placeholder="Макс, ₽" />
-            <button class="btn-secondary" id="addCustomBtn" type="button">+ Добавить</button>
-          </div>
+          <form class="custom-add" id="customForm">
+            <input id="customTitle" type="text" maxlength="120" required aria-label="Название своей позиции" placeholder="Своя позиция" />
+            <input id="customMin" required type="number" min="0" step="1" aria-label="Минимальная стоимость своей позиции в рублях" placeholder="Мин, ₽" />
+            <input id="customMax" type="number" min="0" step="1" aria-label="Максимальная стоимость своей позиции в рублях" placeholder="Макс, ₽" />
+            <button class="btn-secondary" id="addCustomBtn" type="submit">+ Добавить</button>
+          </form>
         </section>
 
         <div class="actions">
@@ -375,41 +432,137 @@
         </footer>
       </div>
 
-      <section class="panel" aria-labelledby="faq-title">
-        <h2 id="faq-title">Частые вопросы о расчёте стоимости ремонта</h2>
+    </section>
+    <div class="access wrap" aria-label="Инструменты покупателя">
+      <a href="fuel.html"><svg viewBox="0 0 32 32"><path d="M3 28h17M6 28V5q0-2 2-2h9q2 0 2 2v23M6 13h13M19 17h2q2 0 2 2v4a3 3 0 0 0 6 0V10l-6-6m2 3v4q0 2 4 2"/></svg><div><strong>Стоимость поездки</strong><small>Цены на топливо по регионам</small></div></a>
+      <a href="inspection.html"><svg viewBox="0 0 32 32"><path d="M10 6H5v23h22V6h-5M11 3h10v6H11zM10 18l4 4 8-9"/></svg><div><strong>Осмотр автомобиля</strong><small>Проверки перед покупкой</small></div></a>
+    </div>
+    <aside class="partner wrap" aria-label="Демонстрационная реклама">
+      <a id="sponsor" href="https://www.avito.ru/all/avtomobili" target="_blank" rel="sponsored noopener noreferrer">
+        <img id="sponsorPic" src="assets/market.jpg" width="340" height="120" alt="" loading="lazy">
+        <span class="sponsor-copy"><small>Реклама · Демо</small><strong id="sponsorTitle">Сравните цены на авто с пробегом</strong></span>
+        <span class="sponsor-link"><span id="sponsorCta">Авито Авто</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></span>
+      </a>
+    </aside>
+    <aside class="road-ads" aria-label="Рекламные примеры">
+      <a href="https://www.mosautoshina.ru/" target="_blank" rel="noopener noreferrer sponsored"><small>Реклама · Демо</small><span>Подберите шины по размеру</span><b>Мосавтошина</b></a>
+      <a href="https://akb.ru/" target="_blank" rel="noopener noreferrer sponsored"><small>Реклама · Демо</small><span>Подбор АКБ под вашу модель</span><b>АКБ.ру</b></a>
+    </aside>
+    <section id="guides" class="journal wrap" aria-labelledby="guidesTitle">
+      <h2 id="guidesTitle">Журнал покупателя</h2>
+      <div class="guide-list">
+        <a href="guides/glass.html">
+          <img src="assets/glass.jpg" alt="" loading="lazy" width="218" height="120">
+          <span><small>Стёкла</small><strong>Сколько стоит заменить боковые стёкла</strong>
+          <span>Учитываем количество окон и разбираемся, что может скрывать плёнка.</span></span>
+        </a>
+        <a href="guides/body.html">
+          <img src="assets/body.jpg" alt="" loading="lazy" width="218" height="120">
+          <span><small>Кузов</small><strong>Когда нужна покраска, а когда сварка</strong>
+          <span>Разделяем работы, чтобы дважды не заплатить за один участок кузова.</span></span>
+        </a>
+        <a href="guides/buying.html">
+          <img src="assets/inspection.jpg" alt="" loading="lazy" width="218" height="120">
+          <span><small>Осмотр</small><strong>Что проверить у машины с пробегом</strong>
+          <span>От холодного пуска до торга с продавцом. Пример расчёта для Ford Focus.</span></span>
+        </a>
+      </div>
+    </section>
+      <section class="faq wrap" id="questions" aria-labelledby="faq-title">
+        <h2 id="faq-title">Частые вопросы</h2>
         <div class="faq-list">
-          <article class="faq-item">
-            <h3>Как рассчитать стоимость ремонта авто перед покупкой?</h3>
-            <p>Добавь фото, выбери марку и модель, вставь текст объявления. В поле «Твой комментарий» укажи, что заметил при осмотре. Нажми «Рассчитать вложения», чтобы получить список запчастей и работ с диапазоном цен в рублях.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Можно ли точно оценить ремонт по фото?</h3>
+          <details class="faq-item">
+            <summary>Как рассчитать стоимость ремонта авто перед покупкой?</summary>
+            <p>Добавьте фото, выберите марку и модель, вставьте текст объявления. В поле «Ваш комментарий» укажите, что заметили при осмотре. Нажмите «Рассчитать вложения», чтобы получить список запчастей и работ с диапазоном цен в рублях.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли точно оценить ремонт по фото?</summary>
             <p>Нет. На фото могут быть видны вмятины или следы коррозии, но по снимкам трудно определить глубину повреждений. После диагностики на СТО можно изменить цены в расчёте и добавить недостающие работы.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Как учесть покраску и сварку кузова?</h3>
-            <p>На шаге «Оценка» включи «Покраска кузова» или «Сварочные работы». Если нужно, включи оба расчёта. Для покраски выбери тип «Локальная» или «Общая».</p>
-          </article>
-          <article class="faq-item">
-            <h3>Как оценить расходы на год владения автомобилем?</h3>
-            <p>Выбери регион и проверь мощность двигателя для расчёта транспортного налога. Укажи годовой пробег, расход, цену топлива и стоимость страховки. Чтобы добавить эти расходы к стоимости ремонта, включи «Учитывать годовое владение в итоге».</p>
-          </article>
+          </details>
+          <details class="faq-item">
+            <summary>Как учесть покраску и сварку кузова?</summary>
+            <p>На шаге «Смета» включите «Покраска кузова» или «Сварочные работы». Если нужно, включите оба расчёта. Для покраски выберите тип «Локальная» или «Общая».</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как оценить расходы на год владения автомобилем?</summary>
+            <p>Выберите регион и проверьте мощность двигателя для расчёта транспортного налога. Укажите годовой пробег, расход, цену топлива и стоимость страховки. Чтобы добавить эти расходы к стоимости ремонта, включите «Год владения».</p>
+          </details>
         </div>
       </section>
-    </main>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="40" height="32">Автосмета</a>
+      <a href="prices.html">Цены на ремонт</a>
+      <button type="button" class="how-link">Методика расчёта</button>
 
-    <!-- Правая колонка: активируется при вставке рекламного кода -->
-    <aside class="ad-rail" id="ad-right-rail" aria-label="Рекламный блок справа"></aside>
-  </div>
+    </div>
+  </footer>
+
+  <dialog id="catalogDialog" aria-labelledby="catalogTitle">
+    <form method="dialog"><button class="close-x" aria-label="Закрыть">×</button></form>
+    <h2 id="catalogTitle">Справочник ремонта</h2>
+    <p>Ориентировочная цена за одну позицию с учётом выбранного автомобиля.</p>
+    <label for="partSearch">Деталь или работа</label>
+    <input type="search" id="partSearch" autocomplete="off" placeholder="Например, боковое стекло или АКБ" autofocus>
+    <div id="priceResults"></div>
+    <p id="catalogHelp">Выберите нужную строку, чтобы добавить её в смету.</p>
+  </dialog>
+  <dialog id="quoteDialog" aria-labelledby="quoteTitle">
+    <form method="dialog"><button class="close-x" aria-label="Закрыть" value="close">×</button></form>
+    <h2 id="quoteTitle">Запрос в автосервис</h2>
+    <p>Проверьте список и оставьте только нужные работы. Вы сами выбираете, кому отправить сообщение.</p>
+    <label for="quoteMessage">Текст сообщения</label>
+    <textarea id="quoteMessage" rows="8"></textarea>
+    <div class="estimate-actions">
+      <button class="btn-primary" type="button" id="shareQuote" hidden>Поделиться</button>
+      <button class="btn-secondary" type="button" id="copyQuote">Копировать текст</button>
+    </div>
+    <p id="quoteStatus" role="status"></p>
+    <a class="shop-link" id="shopLink" target="_blank" rel="sponsored noopener noreferrer">
+      <small>Реклама · Демо</small>
+      <span>Найти автосервисы на Яндекс Картах</span>
+      <span class="note" id="shopPlace"></span>
+    </a>
+  </dialog>
+  <dialog id="method" aria-labelledby="methodTitle">
+    <form method="dialog"><button class="close-x" aria-label="Закрыть" value="close">×</button></form>
+    <h2 id="methodTitle">Как считаем стоимость ремонта</h2>
+    <h3>1. Фотографии</h3>
+    <p>Две модели распознают детали и видимые повреждения в вашем браузере. Для первого запуска понадобится около 42 МБ. Добавьте общий вид автомобиля и крупные планы дефектов. Шаг можно пропустить.</p>
+    <h3>2. Описание и осмотр</h3>
+    <p>Дополните объявление своими наблюдениями. Если стекло закрыто плёнкой, уточните, какое именно и сколько стёкол разбито. Неисправности двигателя и скрытую коррозию по снимку определить нельзя.</p>
+    <h3 id="costMethod">3. Цены на ремонт</h3>
+    <p>Объединяем находки по фото, комментарию и объявлению. Повтор одной категории учитываем один раз. Диапазон рассчитан для типового ремонта и доступных аналогов. В нём нет скрытых дефектов и доплат за редкие комплектации. Для одной позиции с несколькими вариантами ремонта берём один пример. Его можно проверить в смете.</p>
+    <p>Основа расчёта для части работ взята из открытых прайсов. Если есть ставки минимум для трёх моделей, корректируем цену на разницу между ставкой выбранной модели и медианой. Если точного совпадения нет, используем базовый диапазон с поправкой на класс машины. Стоимость деталей и цены без открытого прайса оценочные. <a href="prices.html#sources" target="_blank" rel="noopener">Посмотреть прайсы и методику</a>.</p>
+    <p>Покраска, сварка и год владения включаются отдельно. Регион влияет на транспортный налог и ссылки поиска. Проверьте стоимость запчастей и работ перед сделкой.</p>
+    <h3>Где хранятся данные</h3>
+    <p>Снимки остаются в открытой вкладке. Черновик и сохранённые сметы хранятся в этом браузере. Смету можно сохранить в PDF через меню печати. Рекламные баннеры демонстрационные, без сторонних скриптов.</p>
+  </dialog>
+  <dialog id="replaceDialog" aria-labelledby="replaceTitle">
+    <h2 id="replaceTitle">Загрузить пример вместо черновика?</h2>
+    <p>Фотографии и поля текущего расчёта заменятся. Сохранённые в гараже сметы останутся.</p>
+    <form method="dialog" class="actions">
+      <button value="cancel" class="btn-secondary" autofocus>Отмена</button>
+      <button value="replace" class="btn-primary">Загрузить пример</button>
+    </form>
+  </dialog>
 
   <!-- Подключение локальных баз данных -->
-  <script src="car_specs_db.js"></script>
-  <script src="parts_db.js?v=5"></script>
-  <script src="regions_db.js"></script>
-  <script src="parser_dicts.js?v=5"></script>
-  <script src="listing_import.js"></script>
-  <script src="repair-estimate.js"></script>
-  <script src="ownership.js"></script>
-  <script src="app.js"></script>
+  <dialog id="toolWindow" aria-label="Инструменты"><form method="dialog"><button class="btn-small">Вернуться к расчёту</button></form><iframe id="toolFrame" title="Инструмент покупателя"></iframe></dialog>
+  <script defer fetchpriority="low" src="car_specs_db.js"></script>
+  <script defer fetchpriority="low" src="parts_db.js?v=4.0"></script>
+  <script defer fetchpriority="low" src="regions_db.js?v=4.0"></script>
+  <script defer fetchpriority="low" src="parser_dicts.js?v=5"></script>
+  <script defer fetchpriority="low" src="listing_import.js"></script>
+  <script defer fetchpriority="low" src="work-rates.js"></script>
+  <script defer fetchpriority="low" src="repair-estimate.js?v=4.0"></script>
+  <script defer fetchpriority="low" src="ownership.js?v=4.0"></script>
+  <script defer fetchpriority="low" src="fuel-data.js"></script>
+  <script defer fetchpriority="low" src="app.js?v=4.0"></script>
+  <script defer fetchpriority="low" src="beta.js"></script>
+  <script defer fetchpriority="low" src="garage.js"></script>
+  <script defer fetchpriority="low" src="quote.js"></script>
+  <script defer fetchpriority="low" src="road.js"></script>
 </body>
 </html>
